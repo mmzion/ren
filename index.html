@@ -2,913 +2,1645 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>বায়ু শক্তি (Wind Energy) – বিস্তারিত ভিডিও ব্যাখ্যা ও MCQ সাজেশন</title>
-<meta name="claude:search" content="বায়ু শক্তি অধ্যায়ের বাংলা ভাষায় স্বয়ংক্রিয় অ্যানিমেটেড ভিডিও-ধাঁচের ব্যাখ্যা। এমসিকিউ-গুরুত্বপূর্ণ সব তথ্য গোল্ড ব্যাজে চিহ্নিত। বাতাস কীভাবে তৈরি হয়, এয়ারফয়েল, লিফট-ড্র্যাগ, বিদ্যুৎ-সূত্র, বেটজ সীমা, রোটর, সাভোনিয়াস-ডারিয়াস, পাওয়ার কার্ভ, নাসেল, বায়ুর ঘনত্ব, থ্রাস্ট, ব্যবহার ও সুবিধা-অসুবিধা। বাংলা + English পরিভাষা, ২৭টি ধাপে ধাপে স্লাইড + MCQ র‍্যাপিড রিভিউ।">
+<title>বায়ু শক্তি (Wind Energy) — সম্পূর্ণ অধ্যায় + MCQ</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Georgia&display=swap">
 <style>
 :root{
-  --bg:#071a2e;--bg2:#0f2a43;--panel:#0f2540;--ink:#f3f9ff;--mute:#a9c4da;
+  --bg:#071a2e;--panel:#0f2540;--ink:#f3f9ff;--mute:#a9c4da;
   --sun:#f2b632;--gold:#ffd24a;--leaf:#6fcf8a;--red:#ff7a6b;--sky:#7cc4ec;--violet:#b48ce8;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{
   background:radial-gradient(ellipse at top, #0f2a43 0%, #071a2e 70%);
   color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",sans-serif;
-  display:flex;justify-content:center;min-height:100%;
+  display:flex;justify-content:center;min-height:100vh;min-height:100dvh;overflow:hidden;
 }
-#stage{width:100%;max-width:1020px;display:flex;flex-direction:column;padding:10px 16px 0;height:100%}
-.title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
-h1{font-size:clamp(21px,4vw,34px);margin:0;font-weight:700;line-height:1.25;flex:1 1 auto}
+#stage{
+  width:100%;max-width:1080px;display:flex;flex-direction:column;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 14px calc(8px + env(safe-area-inset-bottom,0px));
+  height:100vh;height:100dvh;
+}
+.title-row{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-top:2px}
+h1{font-size:clamp(16px,3.4vw,26px);margin:0;font-weight:700;line-height:1.3;flex:1 1 auto;min-width:0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
 .badge{
-  display:inline-flex;align-items:center;gap:4px;
-  background:linear-gradient(135deg,#ffd24a,#f2b632);
-  color:#0a1f33;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;
-  letter-spacing:.6px;box-shadow:0 0 12px rgba(255,210,74,.35);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:3px;
+  background:linear-gradient(135deg,#ffd24a,#f2b632);color:#0a1f33;
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;
+  letter-spacing:.4px;white-space:nowrap;
 }
-.badge.mcq-badge{animation:badgePulse 2.2s ease-in-out infinite}
-@keyframes badgePulse{0%,100%{box-shadow:0 0 12px rgba(255,210,74,.35)}50%{box-shadow:0 0 22px rgba(255,210,74,.75)}}
-.sub{color:var(--mute);font-size:14.5px;margin:4px 0 10px;line-height:1.5}
+.badge.mcq-badge{animation:bp 2.2s ease-in-out infinite}
+.badge.part-badge{background:linear-gradient(135deg,#7cc4ec,#4a9bd1);color:#0a1f33}
+@keyframes bp{0%,100%{box-shadow:0 0 8px rgba(255,210,74,.3)}50%{box-shadow:0 0 18px rgba(255,210,74,.7)}}
+.sub{color:var(--mute);font-size:clamp(11px,2vw,13px);margin:2px 0 6px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* --- VISUAL AREA --- */
 #vis{
-  flex:1;min-height:200px;background:linear-gradient(180deg,#0d2842,#0a2038);
-  border-radius:14px;display:flex;align-items:center;justify-content:center;
-  padding:10px;overflow:auto;border:1px solid rgba(124,196,236,.15);
-  box-shadow:inset 0 0 40px rgba(0,0,0,.25);
+  position:relative;flex:1 1 auto;min-height:140px;max-height:48vh;
+  background:linear-gradient(180deg,#0d2842,#0a2038);
+  border-radius:12px;padding:4px;overflow:hidden;
+  border:1px solid rgba(124,196,236,.15);box-shadow:inset 0 0 40px rgba(0,0,0,.25);
 }
-#vis svg{width:100%;height:100%;max-height:100%;display:block}
+#vis svg{width:100%;height:100%;display:block}
+#zoomBtn{
+  position:absolute;top:8px;right:8px;z-index:5;
+  background:rgba(15,37,64,.9);color:var(--gold);border:1px solid rgba(255,210,74,.4);
+  width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:17px;
+  display:flex;align-items:center;justify-content:center;padding:0;
+  backdrop-filter:blur(4px);
+}
+#zoomBtn:hover{background:rgba(30,74,114,.95);transform:scale(1.05)}
+#zoomBtn:active{transform:scale(.95)}
+
+/* --- CAPTION --- */
 #cap{
-  margin:10px 0;background:rgba(0,0,0,.45);border-radius:10px;padding:12px 16px;
-  font-size:clamp(15.5px,2.4vw,20px);line-height:1.72;min-height:120px;max-height:38vh;overflow:auto;
+  margin:8px 0;background:rgba(0,0,0,.45);border-radius:10px;
+  padding:10px 14px;font-size:clamp(13.5px,2.1vw,17px);
+  line-height:1.65;min-height:90px;max-height:32vh;overflow-y:auto;
   border-left:3px solid rgba(124,196,236,.5);
+  -webkit-overflow-scrolling:touch;
 }
+#cap::-webkit-scrollbar{width:5px}
+#cap::-webkit-scrollbar-thumb{background:rgba(124,196,236,.4);border-radius:3px}
 #cap i{color:var(--sky);font-style:normal;font-weight:600}
-#cap .num{color:var(--gold);font-weight:700;font-size:1.05em}
+#cap b{color:var(--ink)}
+#cap .num{color:var(--gold);font-weight:700}
 #cap .mcq-inline{
-  display:inline-block;background:linear-gradient(135deg,#ffd24a,#f2b632);color:#0a1f33;
-  font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;margin-right:5px;
-  letter-spacing:.5px;vertical-align:middle;
+  display:inline-block;background:linear-gradient(135deg,#ffd24a,#f2b632);
+  color:#0a1f33;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;
+  margin-right:5px;letter-spacing:.4px;vertical-align:middle;
 }
-#bar{height:5px;background:#ffffff22;border-radius:3px;overflow:hidden}
-#fill{height:100%;width:0;background:linear-gradient(90deg,#f2b632,#ffd24a);box-shadow:0 0 10px rgba(255,210,74,.6)}
-#ctl{display:flex;gap:8px;align-items:center;padding:10px 0 14px;flex-wrap:wrap}
+
+/* --- PROGRESS BAR --- */
+#bar{height:4px;background:#ffffff22;border-radius:2px;overflow:hidden;flex-shrink:0}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#f2b632,#ffd24a);box-shadow:0 0 8px rgba(255,210,74,.5);transition:width .2s linear}
+
+/* --- CONTROLS --- */
+#ctl{display:flex;gap:6px;align-items:center;padding:8px 0;flex-wrap:wrap;flex-shrink:0}
 button{
-  background:linear-gradient(180deg,#1e4a72,#163a5c);color:var(--ink);border:1px solid rgba(255,255,255,.2);
-  border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer;font-family:inherit;
-  transition:all .18s ease;
+  background:linear-gradient(180deg,#1e4a72,#163a5c);color:var(--ink);
+  border:1px solid rgba(255,255,255,.2);border-radius:8px;
+  padding:7px 12px;font-size:clamp(12px,1.8vw,14px);cursor:pointer;
+  font-family:inherit;transition:all .15s;white-space:nowrap;
 }
-button:hover{background:linear-gradient(180deg,#2a5c8a,#1e4a72);transform:translateY(-1px)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#cnt{margin-left:auto;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%;align-self:flex-start}
+button:hover{background:linear-gradient(180deg,#2a5c8a,#1e4a72)}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#cnt{margin-left:auto;color:var(--mute);font-size:clamp(11px,1.7vw,13px);font-variant-numeric:tabular-nums}
+
+/* --- CARDS --- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;width:100%;align-self:flex-start;padding:4px}
 .card{
-  background:linear-gradient(135deg,#123352,#0e2a45);border-radius:10px;padding:11px 14px;
-  border-left:4px solid var(--sun);animation:pp .7s ease-out both;
-  box-shadow:0 2px 8px rgba(0,0,0,.2);
+  background:linear-gradient(135deg,#123352,#0e2a45);border-radius:9px;padding:9px 12px;
+  border-left:4px solid var(--sun);box-shadow:0 2px 6px rgba(0,0,0,.2);
 }
-.card b{display:block;color:var(--sun);font-size:17px;margin-bottom:2px;line-height:1.3}
-.card span{font-size:14.5px;color:var(--ink);line-height:1.55}
+.card b{display:block;color:var(--sun);font-size:clamp(13px,1.9vw,15px);margin-bottom:2px;line-height:1.3}
+.card span{font-size:clamp(12px,1.7vw,13.5px);color:var(--ink);line-height:1.5}
 .card.g{border-left-color:var(--leaf)}.card.g b{color:var(--leaf)}
 .card.r{border-left-color:var(--red)}.card.r b{color:var(--red)}
 .card.v{border-left-color:var(--violet)}.card.v b{color:var(--violet)}
 .card.mcq{
   border-left-color:var(--gold);
   background:linear-gradient(135deg,#2a2416,#1a1f30 60%,#0e2a45);
-  box-shadow:0 2px 12px rgba(255,210,74,.15), inset 0 0 0 1px rgba(255,210,74,.18);
+  box-shadow:0 2px 10px rgba(255,210,74,.18), inset 0 0 0 1px rgba(255,210,74,.15);
 }
 .card.mcq b{color:var(--gold)}
-.card.mcq b::after{
-  content:"MCQ";display:inline-block;background:linear-gradient(135deg,#ffd24a,#f2b632);
-  color:#0a1f33;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;
-  margin-left:7px;letter-spacing:.6px;vertical-align:middle;
+
+/* --- MCQ LIST --- */
+.mcql{display:flex;flex-direction:column;gap:7px;width:100%;padding:4px}
+.mcq-item{
+  background:linear-gradient(135deg,#122a45,#0d2238);border-radius:8px;padding:8px 12px;
+  border-left:3px solid #7cc4ec;
 }
-.spin{transform-box:fill-box;transform-origin:center;animation:sp 3s linear infinite}
-.spin.fast{animation-duration:1.1s}
+.mcq-item b{color:var(--sky);font-size:clamp(12px,1.8vw,14px);line-height:1.4}
+.mcq-item .opts{color:var(--mute);font-size:clamp(11.5px,1.6vw,13px);margin-top:3px;line-height:1.5}
+.mcq-item .ans{color:var(--gold);font-weight:700;margin-top:4px;font-size:clamp(12px,1.7vw,14px)}
+.mcq-item .ans::before{content:"✓ ";color:var(--leaf)}
+
+/* --- TOC --- */
+#toc{position:fixed;inset:0;background:#040f1cf5;z-index:60;display:none;padding:16px;overflow-y:auto}
+#toc.on{display:block}
+#toc h3{margin:0 0 10px;font-size:20px;color:var(--gold)}
+.tocgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:7px;max-width:1080px}
+.tocitem{
+  background:linear-gradient(180deg,#17395a,#0f2540);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:8px 11px;cursor:pointer;font-size:13px;
+  display:flex;gap:7px;align-items:baseline;transition:all .15s;
+}
+.tocitem:hover,.tocitem:active{background:linear-gradient(180deg,#1e4a72,#163a5c);border-color:var(--gold)}
+.tocitem em{color:var(--gold);font-style:normal;font-weight:700;min-width:24px;font-size:12px}
+.tocitem small{display:block;color:var(--mute);font-size:11px;line-height:1.3}
+.tocitem.mcq-row em::before{content:"★ ";color:var(--gold)}
+.tocsec{margin:12px 0 6px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.4px;border-bottom:1px solid rgba(255,210,74,.25);padding-bottom:4px}
+
+/* --- FORMULA TABLE --- */
+.ftable{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:7px;width:100%;padding:4px}
+.frow{background:linear-gradient(135deg,#123352,#0e2a45);border-radius:8px;padding:8px 12px;border-left:3px solid var(--sky)}
+.frow b{display:block;color:var(--sky);font-size:clamp(11.5px,1.7vw,13px);font-weight:600}
+.frow span{font-size:clamp(13px,1.9vw,14.5px);color:var(--ink);font-family:Georgia,serif}
+.frow.hot{border-left-color:var(--gold)}
+.frow.hot b{color:var(--gold)}
+
+/* --- ZOOM MODAL --- */
+#zoomModal{
+  position:fixed;inset:0;background:#000000f5;z-index:80;
+  display:none;padding:10px;overflow:auto;
+  align-items:center;justify-content:center;
+  touch-action:pinch-zoom;
+}
+#zoomModal.on{display:flex}
+#zoomModal .close-zm{
+  position:fixed;top:14px;right:14px;z-index:81;
+  background:rgba(255,210,74,.95);color:#0a1f33;border:none;
+  width:44px;height:44px;border-radius:50%;font-size:22px;font-weight:700;
+  cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.6);
+}
+#zoomModal svg{width:100%;height:auto;max-width:100%;background:#0d2842;border-radius:12px}
+
+/* --- SVG ANIMATIONS --- */
+.spin{transform-origin:center;transform-box:fill-box;animation:sp 3s linear infinite}
+.spin.fast{animation-duration:1s}
 .spin.slow{animation-duration:6s}
 @keyframes sp{to{transform:rotate(360deg)}}
 .flow{stroke-dasharray:10 8;animation:fl 1.2s linear infinite}
 @keyframes fl{to{stroke-dashoffset:-18}}
+.wav{animation:wv 3s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 .grow{transform-origin:bottom;transform-box:fill-box;animation:gr 1.4s ease-out both}
 @keyframes gr{from{transform:scaleY(0.02)}}
-.pop{animation:pp .8s ease-out both}
-@keyframes pp{from{opacity:0;transform:translateY(10px)}}
-.blink{animation:bk 1.6s ease-in-out infinite}
-@keyframes bk{0%,100%{opacity:1}50%{opacity:.4}}
-.pulse-ring{animation:pr 2.4s ease-out infinite}
-@keyframes pr{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-.float{animation:flt 4s ease-in-out infinite}
-@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-#toc{position:fixed;inset:0;background:#040f1cf2;z-index:60;display:none;padding:18px;overflow:auto}
-#toc.on{display:block}
-#toc h3{margin:0 0 12px;font-size:22px;color:var(--gold)}
-.tocgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;max-width:1020px}
-.tocitem{
-  background:linear-gradient(180deg,#17395a,#0f2540);border:1px solid rgba(255,255,255,.12);
-  border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.5px;display:flex;gap:8px;align-items:baseline;
-  transition:all .15s;
-}
-.tocitem:hover{background:linear-gradient(180deg,#1e4a72,#163a5c);border-color:var(--gold)}
-.tocitem em{color:var(--gold);font-style:normal;font-weight:700;min-width:28px}
-.tocitem small{display:block;color:var(--mute);font-size:11.5px}
-.tocitem.mcq-row em{color:var(--gold)}
-.tocitem.mcq-row em::before{content:"★ ";color:var(--gold)}
-.ftable{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-.frow{
-  background:linear-gradient(135deg,#123352,#0e2a45);border-radius:9px;padding:9px 13px;
-  border-left:4px solid var(--sky);
-}
-.frow b{display:block;color:var(--sky);font-size:14.5px;font-weight:600}
-.frow span{font-size:15.5px;letter-spacing:.3px;color:var(--ink)}
-.frow.hot{border-left-color:var(--gold)}
-.frow.hot b{color:var(--gold)}
-@media(max-width:640px){.ftable{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
-  .spin,.flow,.card,.pop,.grow,.blink,.pulse-ring,.float,.badge.mcq-badge{animation:none}
+  .spin,.flow,.wav,.grow,.badge.mcq-badge{animation:none}
 }
-text{font-family:inherit}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 640px){
+  #vis{max-height:44vh;min-height:150px}
+  #cap{max-height:36vh;font-size:14px}
+  #ctl{gap:5px;padding:6px 0}
+  button{padding:8px 10px;font-size:13px}
+  #toc{padding:12px}
+  .tocgrid{grid-template-columns:1fr}
+}
+@media (min-width: 1200px){
+  #vis{max-height:52vh}
+  #cap{max-height:30vh}
+}
+/* Landscape phone */
+@media (max-height: 500px){
+  #vis{max-height:56vh;min-height:120px}
+  #cap{max-height:24vh;min-height:60px;padding:6px 12px}
+  #ctl{padding:4px 0}
+  button{padding:5px 9px;font-size:12px}
+  h1{font-size:15px}
+  .sub{font-size:10.5px;margin:1px 0 4px}
+}
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="title-row">
-    <h1 id="t"></h1>
-    <span class="badge mcq-badge" id="mcqBadge" style="display:none">★ MCQ জরুরি</span>
+    <h1 id="t">লোড হচ্ছে...</h1>
+    <div class="badges">
+      <span class="badge part-badge" id="partBadge" style="display:none"></span>
+      <span class="badge mcq-badge" id="mcqBadge" style="display:none">★ MCQ</span>
+    </div>
   </div>
   <p class="sub" id="s"></p>
-  <div id="vis" aria-live="polite"></div>
+  <div id="vis">
+    <button id="zoomBtn" title="বড় করুন">🔍</button>
+  </div>
   <div id="cap"></div>
   <div id="bar"><div id="fill"></div></div>
   <div id="ctl">
-    <button id="prev">◀ পেছনে</button>
+    <button id="prev">◀</button>
     <button id="pp">থামান</button>
-    <button id="next">পরের ▶</button>
-    <button id="rs">শুরু থেকে</button>
+    <button id="next">▶</button>
+    <button id="rs">⟲ শুরু</button>
     <button id="tocBtn">☰ সূচি</button>
     <span id="cnt"></span>
   </div>
 </div>
 
 <div id="toc">
-  <button id="tocClose">✕ বন্ধ করুন</button>
+  <button id="tocClose" style="margin-bottom:10px">✕ বন্ধ</button>
   <h3>সূচি / Contents</h3>
-  <div class="tocgrid" id="tocGrid"></div>
+  <div id="tocGrid"></div>
+</div>
+
+<div id="zoomModal">
+  <button class="close-zm" id="zoomClose">✕</button>
+  <div id="zoomContent" style="width:100%;max-width:1400px"></div>
 </div>
 
 <script>
-/* ---------- helpers ---------- */
-var B='<rect x="-4" y="-70" width="8" height="70" rx="4" fill="#f3f9ff" stroke="#cfe3f2" stroke-width=".5"';
-function turbine(x,y,sc,bladeClass){
-  bladeClass=bladeClass||'';
-  return '<g transform="translate('+x+','+y+') scale('+sc+')">'+
-    '<rect x="-3" y="0" width="6" height="150" fill="url(#towerGrad)"/>'+
-    '<g class="spin '+bladeClass+'">'+B+'/>'+B+' transform="rotate(120)"/>'+B+' transform="rotate(240)"/>'+
-    '<circle r="8" fill="url(#hubGrad)"/><circle r="4" fill="#fff" opacity=".6"/></g></g>';
+/* ============================================================
+   SVG DEFS — shared gradients & filters
+   ============================================================ */
+var DEFS = `
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="towerGrad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#9ebdd6"/><stop offset=".35" stop-color="#f0f8ff"/>
+  <stop offset=".55" stop-color="#e0eef8"/><stop offset="1" stop-color="#7a9ab5"/>
+</linearGradient>
+<radialGradient id="hubGrad" cx=".35" cy=".35" r=".75">
+  <stop offset="0" stop-color="#fff5b8"/><stop offset=".7" stop-color="#f2b632"/><stop offset="1" stop-color="#b87f15"/>
+</radialGradient>
+<radialGradient id="sunGrad" cx=".4" cy=".35" r=".75">
+  <stop offset="0" stop-color="#fffcd8"/><stop offset=".5" stop-color="#ffe36b"/><stop offset="1" stop-color="#e09a17"/>
+</radialGradient>
+<radialGradient id="sunHalo" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#ffe36b" stop-opacity=".55"/>
+  <stop offset=".7" stop-color="#f2b632" stop-opacity=".15"/>
+  <stop offset="1" stop-color="#f2b632" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="moonGrad" cx=".4" cy=".4" r=".65">
+  <stop offset="0" stop-color="#f8fbfd"/><stop offset="1" stop-color="#b9c9d6"/>
+</radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3b9ed4"/><stop offset=".55" stop-color="#1f6ea3"/><stop offset="1" stop-color="#0c3555"/>
+</linearGradient>
+<linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#a08053"/><stop offset=".4" stop-color="#7a5a34"/><stop offset="1" stop-color="#3d2a14"/>
+</linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#5c9a55"/><stop offset="1" stop-color="#2e5a2a"/>
+</linearGradient>
+<linearGradient id="airGrad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#f8fcff"/><stop offset=".5" stop-color="#dbeaf5"/><stop offset="1" stop-color="#a4c4dc"/>
+</linearGradient>
+<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#5fb0e0"/><stop offset=".7" stop-color="#2a7fb8"/><stop offset="1" stop-color="#164a72"/>
+</linearGradient>
+<linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0a1e33"/><stop offset=".7" stop-color="#08182b"/><stop offset="1" stop-color="#02080f"/>
+</linearGradient>
+<linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#f0f8ff"/><stop offset=".6" stop-color="#d5e6f3"/><stop offset="1" stop-color="#9bb9d1"/>
+</linearGradient>
+<linearGradient id="coolGrad" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#8fd0f0"/><stop offset="1" stop-color="#2a7fb8"/>
+</linearGradient>
+<linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#d59a10"/>
+</linearGradient>
+<radialGradient id="globe" cx=".35" cy=".3" r=".85">
+  <stop offset="0" stop-color="#3e96c9"/><stop offset=".5" stop-color="#1e5f92"/><stop offset="1" stop-color="#062a45"/>
+</radialGradient>
+<linearGradient id="mnt" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4a7ba0"/><stop offset=".7" stop-color="#1a3a54"/><stop offset="1" stop-color="#0a1e30"/>
+</linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="softGlow"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="1" dy="2" result="o"/>
+  <feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs></svg>`;
+document.body.insertAdjacentHTML('afterbegin', DEFS);
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+
+// Turbine — uses SMIL animateTransform (bulletproof rotation)
+function turbine(cx, cy, scale, dur){
+  dur = dur || 3;
+  return `<g transform="translate(${cx},${cy}) scale(${scale})">
+    <ellipse cx="0" cy="2" rx="14" ry="4" fill="#000" opacity=".25"/>
+    <rect x="-4" y="0" width="8" height="150" fill="url(#towerGrad)" filter="url(#dropShadow)"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="${dur}s" repeatCount="indefinite"/>
+      <rect x="-4" y="-70" width="8" height="70" rx="4" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width=".6"/>
+      <rect x="-4" y="-70" width="8" height="70" rx="4" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width=".6" transform="rotate(120)"/>
+      <rect x="-4" y="-70" width="8" height="70" rx="4" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width=".6" transform="rotate(240)"/>
+    </g>
+    <circle r="9" fill="url(#hubGrad)" filter="url(#dropShadow)"/>
+    <circle r="3.5" fill="#fff" opacity=".6"/>
+  </g>`;
 }
+
+// VAWT egg-beater (Darrieus)
+function darrieus(cx, cy, scale, dur){
+  dur = dur || 6;
+  return `<g transform="translate(${cx},${cy}) scale(${scale})">
+    <line x1="0" y1="-110" x2="0" y2="110" stroke="url(#towerGrad)" stroke-width="6"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="${dur}s" repeatCount="indefinite"/>
+      <path d="M0 -100 C-70 -50 -70 50 0 100 C70 50 70 -50 0 -100" fill="none" stroke="#ffd24a" stroke-width="7" stroke-linecap="round" filter="url(#softGlow)"/>
+      <path d="M0 -100 C-40 -50 -40 50 0 100" fill="none" stroke="#f3f9ff" stroke-width="4" opacity=".85"/>
+      <path d="M0 -100 C40 -50 40 50 0 100" fill="none" stroke="#f3f9ff" stroke-width="4" opacity=".85"/>
+    </g>
+    <circle r="8" fill="url(#hubGrad)"/>
+  </g>`;
+}
+
+// Savonius (2-blade vertical rotor)
+function savonius(cx, cy, scale, dur){
+  dur = dur || 1.5;
+  return `<g transform="translate(${cx},${cy}) scale(${scale})">
+    <rect x="-4" y="-90" width="8" height="180" fill="url(#towerGrad)"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="${dur}s" repeatCount="indefinite"/>
+      <path d="M-55 22 a55 55 0 0 1 55 55 v30 a55 55 0 0 1 -55 -55z" fill="#f3f9ff" stroke="#7a9ab5" stroke-width="1.5" filter="url(#dropShadow)"/>
+      <path d="M55 157 a55 55 0 0 1 -55 -55 v-30 a55 55 0 0 1 55 55z" fill="#f3f9ff" stroke="#7a9ab5" stroke-width="1.5" filter="url(#dropShadow)"/>
+    </g>
+    <circle r="9" fill="url(#hubGrad)"/>
+  </g>`;
+}
+
+// Anemometer spinning
+function anemometer(cx, cy, dur){
+  dur = dur || 1;
+  return `<g transform="translate(${cx},${cy})">
+    <circle r="42" fill="none" stroke="#7cc4ec" stroke-width="1" opacity=".35"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="${dur}s" repeatCount="indefinite"/>
+      <line x1="-38" y1="0" x2="38" y2="0" stroke="#f3f9ff" stroke-width="4"/>
+      <line x1="0" y1="-38" x2="0" y2="38" stroke="#f3f9ff" stroke-width="4"/>
+      <circle cx="-38" cy="0" r="9" fill="url(#coolGrad)" stroke="#0f2a43"/>
+      <circle cx="38" cy="0" r="9" fill="url(#coolGrad)" stroke="#0f2a43"/>
+      <circle cx="0" cy="-38" r="9" fill="url(#coolGrad)" stroke="#0f2a43"/>
+      <circle cx="0" cy="38" r="9" fill="url(#coolGrad)" stroke="#0f2a43"/>
+    </g>
+    <circle r="7" fill="url(#hubGrad)" filter="url(#dropShadow)"/>
+  </g>`;
+}
+
+// Cards HTML
 function cards(a){
-  return '<div class="cards">'+a.map(function(c,k){
-    return '<div class="card '+(c[2]||'')+'" style="animation-delay:'+(k*0.15)+'s"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>';
-  }).join('')+'</div>';
+  return '<div class="cards">' + a.map(function(c,k){
+    return '<div class="card '+(c[2]||'')+'" style="animation-delay:'+(k*0.1)+'s"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>';
+  }).join('') + '</div>';
 }
+
+// Formula table
 function ftable(a){
-  return '<div class="ftable">'+a.map(function(r){
+  return '<div class="ftable">' + a.map(function(r){
     return '<div class="frow '+(r[2]||'')+'"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';
-  }).join('')+'</div>';
+  }).join('') + '</div>';
 }
-/* shared defs (must exist somewhere in DOM) */
-var DEFS='<svg width="0" height="0" style="position:absolute"><defs>'+
-  '<linearGradient id="towerGrad" x1="0" y1="0" x2="1" y2="0">'+
-    '<stop offset="0" stop-color="#cfe3f2"/><stop offset=".5" stop-color="#eaf4fb"/><stop offset="1" stop-color="#a9c4da"/>'+
-  '</linearGradient>'+
-  '<radialGradient id="hubGrad" cx=".4" cy=".4" r=".7">'+
-    '<stop offset="0" stop-color="#ffe88a"/><stop offset="1" stop-color="#f2b632"/>'+
-  '</radialGradient>'+
-  '<radialGradient id="sunGrad" cx=".4" cy=".4" r=".7">'+
-    '<stop offset="0" stop-color="#fff4b0"/><stop offset=".7" stop-color="#f2b632"/><stop offset="1" stop-color="#e09a17"/>'+
-  '</radialGradient>'+
-  '<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">'+
-    '<stop offset="0" stop-color="#1c4a73"/><stop offset="1" stop-color="#0d3050"/>'+
-  '</linearGradient>'+
-  '<linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">'+
-    '<stop offset="0" stop-color="#0a1e33"/><stop offset="1" stop-color="#050f1c"/>'+
-  '</linearGradient>'+
-  '<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">'+
-    '<stop offset="0" stop-color="#2a7fb8"/><stop offset="1" stop-color="#145184"/>'+
-  '</linearGradient>'+
-  '<linearGradient id="land" x1="0" y1="0" x2="0" y2="1">'+
-    '<stop offset="0" stop-color="#8a6b3f"/><stop offset="1" stop-color="#5e4526"/>'+
-  '</linearGradient>'+
-  '<filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
-  '<filter id="softGlow"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
-'</defs></svg>';
-document.body.insertAdjacentHTML('afterbegin',DEFS);
 
-/* ---------- slides ---------- */
-var S=[
+// MCQ list
+function mcql(a){
+  return '<div class="mcql">' + a.map(function(q,k){
+    return '<div class="mcq-item"><b>Q'+(k+1)+'. '+q.q+'</b><div class="opts">'+q.o+'</div><div class="ans">'+q.a+'</div></div>';
+  }).join('') + '</div>';
+}
 
-/* 1 */
-{t:"বাতাস আসে কোথা থেকে? (Where Does Wind Come From?)",
- s:"Introduction · 2% of solar flux becomes wind energy",
+// Equation block via foreignObject — clean math rendering
+function eqBlock(lines){
+  var inner = lines.map(function(l){
+    return '<div style="' + (l.style||'') + '">' + l.text + '</div>';
+  }).join('');
+  return '<foreignObject x="0" y="0" width="800" height="340">' +
+    '<div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px 24px;box-sizing:border-box;font-family:Georgia,\'Times New Roman\',serif;color:#f3f9ff;text-align:center;line-height:1.55;font-size:20px;gap:2px;">' +
+    inner + '</div></foreignObject>';
+}
+
+/* ============================================================
+   SLIDES
+   ============================================================ */
+var S = [
+
+/* ---- 1. COVER ---- */
+{t:"বায়ু শক্তি (Wind Energy) — সম্পূর্ণ অধ্যায়",
+ s:"Arif Zakaria · Dept. of EEE · Daffodil International University",
+ d:22, mcq:false,
+ c:"<b>বায়ু শক্তি</b> — সম্পূর্ণ অধ্যায়ের অ্যানিমেটেড ব্যাখ্যা + <b>★ ১৫টি নমুনা MCQ</b> উত্তরসহ।<br><br>উপস্থাপিত: <b>Arif Zakaria</b>, Lecturer, Department of Electrical & Electronic Engineering, Daffodil International University, Daffodil Smart City, Birulia, Savar, Dhaka-1216।<br><br><b>কীভাবে পড়বেন:</b> নিচের ▶ বাটনে চাপ দিয়ে ধাপে ধাপে এগিয়ে যান। প্রতিটি স্লাইডে <b>★ MCQ</b> ব্যাজ = পরীক্ষায় আসার মতো তথ্য। সবচেয়ে নিচের <b>★★ ১৫টি নমুনা MCQ</b> স্লাইডটি বারবার দেখুন — ১–২ ঘণ্টায় ১৫/১৫ পাওয়ার জন্য।",
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="url(#skyDay)"/>
+   <g opacity=".5" fill="#a9c4da">
+     <circle cx="60" cy="40" r="1.5"/><circle cx="140" cy="70" r="1"/><circle cx="220" cy="30" r="1.2"/>
+     <circle cx="300" cy="55" r="1"/><circle cx="380" cy="38" r="1.5"/><circle cx="460" cy="60" r="1"/>
+     <circle cx="540" cy="32" r="1.2"/><circle cx="620" cy="55" r="1"/><circle cx="700" cy="40" r="1.5"/>
+     <circle cx="760" cy="70" r="1"/>
+   </g>
+   <circle cx="640" cy="80" r="55" fill="url(#sunHalo)"/>
+   <circle cx="640" cy="80" r="34" fill="url(#sunGrad)" filter="url(#glow)"/>
+   ${turbine(180, 190, 1.2, 4)}
+   <rect x="0" y="300" width="800" height="40" fill="url(#grass)"/>
+   <text x="400" y="55" text-anchor="middle" fill="#ffd24a" font-size="34" font-weight="700">বায়ু শক্তি</text>
+   <text x="400" y="88" text-anchor="middle" fill="#7cc4ec" font-size="19" letter-spacing="2">WIND ENERGY</text>
+   <text x="480" y="200" fill="#f3f9ff" font-size="17" font-weight="700">Arif Zakaria</text>
+   <text x="480" y="222" fill="#a9c4da" font-size="13">Lecturer, Dept. of EEE</text>
+   <text x="480" y="242" fill="#a9c4da" font-size="13">Daffodil International University</text>
+   <text x="480" y="262" fill="#a9c4da" font-size="12">Daffodil Smart City, Savar, Dhaka-1216</text>
+   <text x="400" y="326" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">★ ৩৫ স্লাইড · ৭ PART · ১৫ নমুনা MCQ — ১–২ ঘণ্টায় সম্পূর্ণ প্রস্তুতি</text>
+ </svg>`},
+
+/* ---- 2. WIND CYCLE ---- */
+{part:"PART 1 — বেসিক",
+ t:"বাতাস আসে কোথা থেকে? (Where Does Wind Come From?)",
+ s:"Introduction — 2% of solar flux becomes wind energy",
  d:38, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>বাতাস (Wind)</i> হলো গতিশীল বায়ু, শক্তি আসে <i>সৌর বিকিরণ (solar radiation)</i> থেকে। পৃথিবীর পৃষ্ঠে পৌঁছানো মোট <i>সৌর ফ্লাক্সের (solar flux)</i> প্রায় <span class=\"num\">২%</span> বায়ুশক্তিতে রূপান্তরিত হয় — কারণ বায়ুমণ্ডল অসমভাবে (uneven heating) উত্তপ্ত হয়। দিনে <i>স্থলভাগ (land)</i> সমুদ্রের ওপরের বাতাসের চেয়ে দ্রুত গরম হয় — গরম বাতাস প্রসারিত হয়ে ওপরে ওঠে, সমুদ্রের ঠান্ডা বাতাস শূন্যতা ভরাট করতে ছুটে আসে। রাতে উল্টো — স্থল দ্রুত ঠান্ডা হয়, বাতাস স্থল → সমুদ্রে বয়। এটাই <i>স্থানীয় বায়ু (local winds)</i> বা breeze।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4a73"/><stop offset="1" stop-color="#0d3050"/></linearGradient>'+
-   '<linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1e33"/><stop offset="1" stop-color="#050f1c"/></linearGradient></defs>'+
-   '<rect x="8" y="8" width="384" height="324" rx="14" fill="url(#dsky)"/>'+
-   '<rect x="408" y="8" width="384" height="324" rx="14" fill="url(#nsky)"/>'+
-   '<text x="200" y="34" text-anchor="middle" fill="#ffd24a" font-size="17" font-weight="700">☀ দিন — Day</text>'+
-   '<text x="600" y="34" text-anchor="middle" fill="#a9c4da" font-size="17" font-weight="700">🌙 রাত — Night</text>'+
-   /* DAY */
-   '<circle cx="62" cy="82" r="20" fill="url(#sunGrad)" filter="url(#glow)"/>'+
-   '<g stroke="#f2b632" stroke-width="2.5" stroke-linecap="round">'+
-   '<line x1="62" y1="46" x2="62" y2="34"/><line x1="62" y1="118" x2="62" y2="130"/>'+
-   '<line x1="26" y1="82" x2="14" y2="82"/><line x1="98" y1="82" x2="110" y2="82"/>'+
-   '<line x1="36" y1="56" x2="28" y2="48"/><line x1="88" y1="108" x2="96" y2="116"/>'+
-   '<line x1="88" y1="56" x2="96" y2="48"/><line x1="36" y1="108" x2="28" y2="116"/></g>'+
-   '<path d="M8 250 L200 236 L200 332 L8 332 Z" fill="url(#land)"/>'+
-   '<path d="M14 250 L40 244 L60 250 L90 240 L130 246 L160 236 L200 236" fill="none" stroke="#a8894f" stroke-width="2"/>'+
-   '<rect x="200" y="236" width="192" height="96" fill="url(#water)"/>'+
-   '<path d="M212 258 q14 -7 28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#8fd0f0" stroke-width="1.8" opacity=".55"/>'+
-   '<path d="M212 282 q14 -7 28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#8fd0f0" stroke-width="1.8" opacity=".55"/>'+
-   '<path d="M212 306 q14 -7 28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#8fd0f0" stroke-width="1.8" opacity=".55"/>'+
-   '<circle cx="90" cy="270" r="3" fill="#6fcf8a"/><circle cx="130" cy="284" r="3" fill="#6fcf8a"/>'+
-   '<circle cx="70" cy="296" r="3" fill="#6fcf8a"/><circle cx="160" cy="308" r="2.5" fill="#6fcf8a"/>'+
-   '<text x="100" y="322" fill="#fff" font-size="14" text-anchor="middle">স্থল (Land) — বেশি গরম</text>'+
-   '<text x="296" y="322" fill="#fff" font-size="14" text-anchor="middle">সমুদ্র (Ocean)</text>'+
-   '<path class="flow" d="M120 200 C120 165 120 135 120 105" fill="none" stroke="#ff7a6b" stroke-width="5" filter="url(#softGlow)"/>'+
-   '<path d="M108 118 L120 90 L132 118 Z" fill="#ff7a6b"/>'+
-   '<text x="134" y="150" fill="#ff7a6b" font-size="13">গরম বাতাস ↑</text>'+
-   '<path class="flow" d="M356 218 C318 130 250 128 214 196" fill="none" stroke="#7cc4ec" stroke-width="5" filter="url(#softGlow)"/>'+
-   '<path d="M204 186 L226 214 L200 214 Z" fill="#7cc4ec"/>'+
-   '<text x="212" y="118" fill="#7cc4ec" font-size="13">ঠান্ডা বাতাস ↓</text>'+
-   /* NIGHT */
-   '<path d="M742 62 a22 22 0 1 0 0.1 0 z" fill="#f3f9ff" filter="url(#glow)"/>'+
-   '<circle cx="736" cy="58" r="19" fill="url(#nsky)"/>'+
-   '<g fill="#fff">'+
-   '<circle cx="600" cy="60" r="2.5"/><circle cx="660" cy="46" r="2"/><circle cx="700" cy="100" r="2"/><circle cx="560" cy="96" r="2"/>'+
-   '<circle cx="640" cy="80" r="1.5"/><circle cx="720" cy="140" r="1.5"/><circle cx="540" cy="130" r="1.5"/></g>'+
-   '<path d="M408 250 L600 236 L600 332 L408 332 Z" fill="#4b3a1f"/>'+
-   '<rect x="600" y="236" width="192" height="96" fill="url(#water)" opacity=".85"/>'+
-   '<path d="M612 258 q14 -7 28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#8fd0f0" stroke-width="1.8" opacity=".45"/>'+
-   '<path d="M612 282 q14 -7 28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#8fd0f0" stroke-width="1.8" opacity=".45"/>'+
-   '<text x="500" y="322" fill="#fff" font-size="14" text-anchor="middle">স্থল (ঠান্ডা)</text>'+
-   '<text x="696" y="322" fill="#fff" font-size="14" text-anchor="middle">সমুদ্র (উষ্ণ)</text>'+
-   '<path class="flow" d="M690 200 C690 165 690 135 690 105" fill="none" stroke="#ff7a6b" stroke-width="5" filter="url(#softGlow)"/>'+
-   '<path d="M678 118 L690 90 L702 118 Z" fill="#ff7a6b"/>'+
-   '<text x="472" y="150" fill="#ff7a6b" font-size="13">সমুদ্রের উষ্ণ বাতাস ↑</text>'+
-   '<path class="flow" d="M444 218 C482 130 550 128 586 196" fill="none" stroke="#7cc4ec" stroke-width="5" filter="url(#softGlow)"/>'+
-   '<path d="M574 186 L600 214 L596 214 Z" fill="#7cc4ec"/>'+
-   '<text x="446" y="118" fill="#7cc4ec" font-size="13">ঠান্ডা বাতাস ↓</text>'+
-   '</svg>'},
+ c:`<span class="mcq-inline">MCQ</span> <i>বাতাস (Wind)</i> হলো গতিশীল বায়ু, শক্তি আসে <i>সৌর বিকিরণ (solar radiation)</i> থেকে। পৃথিবীর পৃষ্ঠে পৌঁছানো মোট <i>সৌর ফ্লাক্সের (solar flux)</i> প্রায় <span class="num">২%</span> বায়ুশক্তিতে রূপান্তরিত হয় — কারণ বায়ুমণ্ডল অসমভাবে (uneven heating) উত্তপ্ত হয়।<br><br><b>☀ দিন (Day):</b> স্থলভাগ সমুদ্রের ওপরের বাতাসের চেয়ে দ্রুত গরম হয় → গরম বাতাস প্রসারিত হয়ে ওপরে ওঠে ↑ → সমুদ্রের ঠান্ডা বাতাস শূন্যতা ভরাট করতে ছুটে আসে ↓ (<b>sea breeze</b>)।<br><b>🌙 রাত (Night):</b> স্থলভাগ দ্রুত ঠান্ডা হয় → বাতাস স্থল → সমুদ্রে বয় (<b>land breeze</b>)।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="6" y="6" width="388" height="328" rx="14" fill="url(#skyDay)"/>
+   <rect x="406" y="6" width="388" height="328" rx="14" fill="url(#skyNight)"/>
+   <text x="200" y="32" text-anchor="middle" fill="#ffd24a" font-size="17" font-weight="700">☀ দিন — Day (sea breeze)</text>
+   <text x="600" y="32" text-anchor="middle" fill="#b8d5ea" font-size="17" font-weight="700">🌙 রাত — Night (land breeze)</text>
+   <!-- DAY -->
+   <circle cx="60" cy="82" r="32" fill="url(#sunHalo)"/>
+   <circle cx="60" cy="82" r="20" fill="url(#sunGrad)" filter="url(#glow)"/>
+   <path d="M6 244 Q40 236 80 242 T140 240 T200 244 L200 334 L6 334 Z" fill="url(#land)"/>
+   <path d="M6 244 Q40 236 80 242 T140 240 T200 244" fill="none" stroke="#5c9a55" stroke-width="3"/>
+   <rect x="200" y="244" width="194" height="90" fill="url(#water)"/>
+   <g stroke="#8fd0f0" stroke-width="1.5" opacity=".55" fill="none" class="wav">
+     <path d="M212 262 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+     <path d="M212 286 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+     <path d="M212 310 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+   </g>
+   <text x="100" y="322" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">স্থল (Land) — গরম</text>
+   <text x="296" y="322" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">সমুদ্র (Ocean) — ঠান্ডা</text>
+   <path class="flow" d="M120 210 C120 175 120 145 120 115" fill="none" stroke="#ff7a6b" stroke-width="5" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M108 128 L120 100 L132 128 Z" fill="#ff7a6b"/>
+   <text x="136" y="165" fill="#ff7a6b" font-size="12" font-weight="700">↑ গরম বাতাস</text>
+   <path class="flow" d="M360 224 C322 136 254 134 218 202" fill="none" stroke="#7cc4ec" stroke-width="5" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M208 192 L230 220 L204 220 Z" fill="#7cc4ec"/>
+   <text x="200" y="122" fill="#7cc4ec" font-size="12" font-weight="700">↓ ঠান্ডা বাতাস</text>
+   <!-- NIGHT -->
+   <circle cx="738" cy="68" r="22" fill="url(#moonGrad)" filter="url(#softGlow)"/>
+   <circle cx="730" cy="62" r="19" fill="url(#skyNight)"/>
+   <g fill="#fff"><circle cx="610" cy="60" r="2.5"/><circle cx="670" cy="44" r="1.8"/><circle cx="710" cy="95" r="2"/><circle cx="570" cy="90" r="1.5"/></g>
+   <path d="M406 244 Q440 236 480 242 T540 240 T600 244 L600 334 L406 334 Z" fill="#3d2a14"/>
+   <path d="M406 244 Q440 236 480 242 T540 240 T600 244" fill="none" stroke="#1e4018" stroke-width="2.5"/>
+   <rect x="600" y="244" width="194" height="90" fill="url(#water)" opacity=".85"/>
+   <g stroke="#8fd0f0" stroke-width="1.5" opacity=".4" fill="none" class="wav">
+     <path d="M612 262 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+     <path d="M612 286 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+   </g>
+   <text x="500" y="322" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">স্থল (ঠান্ডা)</text>
+   <text x="696" y="322" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">সমুদ্র (উষ্ণ)</text>
+   <path class="flow" d="M690 210 C690 175 690 145 690 115" fill="none" stroke="#ff7a6b" stroke-width="5" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M678 128 L690 100 L702 128 Z" fill="#ff7a6b"/>
+   <text x="462" y="165" fill="#ff7a6b" font-size="12" font-weight="700">↑ উষ্ণ বাতাস</text>
+   <path class="flow" d="M444 224 C482 136 550 134 586 202" fill="none" stroke="#7cc4ec" stroke-width="5" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M574 192 L600 220 L596 220 Z" fill="#7cc4ec"/>
+   <text x="446" y="122" fill="#7cc4ec" font-size="12" font-weight="700">↓ ঠান্ডা বাতাস</text>
+ </svg>`},
 
-/* 2 */
-{t:"ঐতিহাসিক বিকাশ (Historical Development)",
- s:"4000 BC → 10th century → Savonius 1920 → Darrieus 1925",
- d:40, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> বায়ুশক্তি নতুন নয় — <span class=\"num\">খ্রিস্টপূর্ব ৪০০০ সালে</span> (4000 BC) <i>মিসরীয়রা</i> নীল নদে পালতোলা নৌকা চালাতে বায়ুশক্তি ব্যবহার করে। <span class=\"num\">দশম শতাব্দীর</span> (10th century) মধ্যে <i>বায়ু কল (wind mill)</i> ব্যাপকভাবে শস্য ভাঙা ও পানি তোলায় ব্যবহৃত হয়। <span class=\"num\">১৯২০ সালে</span> ফিনল্যান্ডের প্রকৌশলী <i>সাভোনিয়াস (Savonius)</i> উল্লম্ব অক্ষের রোটর দেন। <span class=\"num\">১৯২৫ সালে</span> ফরাসি প্রকৌশলী <i>জি. এম. ডারিয়াস (G.M. Darrieus)</i> লিফট-চালিত রোটরের নকশা দেন। আধুনিক যুগে বড় অনুভূমিক অক্ষের (HAWT) গ্রিড-সংযুক্ত টারবাইন।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<defs><linearGradient id="tl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc4ec"/><stop offset=".5" stop-color="#f2b632"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient></defs>'+
-   '<line x1="50" y1="175" x2="770" y2="175" stroke="url(#tl)" stroke-width="5" stroke-linecap="round"/>'+
-   '<g font-size="13" fill="#fff">'+
-   '<circle cx="110" cy="175" r="13" fill="#f2b632" filter="url(#glow)"/>'+
-   '<text x="110" y="118" text-anchor="middle" fill="#f2b632" font-size="17" font-weight="700">4000 BC</text>'+
-   '<text x="110" y="142" text-anchor="middle">মিসর (Egypt)</text>'+
-   '<text x="110" y="205" text-anchor="middle" fill="#a9c4da">নীল নদে পালতোলা নৌকা</text>'+
-   '<text x="110" y="225" text-anchor="middle" fill="#a9c4da">Sailing boats on Nile</text>'+
-   '<circle cx="280" cy="175" r="13" fill="#7cc4ec" filter="url(#glow)"/>'+
-   '<text x="280" y="118" text-anchor="middle" fill="#7cc4ec" font-size="17" font-weight="700">১০ম শতক</text>'+
-   '<text x="280" y="142" text-anchor="middle">Wind mills</text>'+
-   '<text x="280" y="205" text-anchor="middle" fill="#a9c4da">শস্য ভাঙা / পানি তোলা</text>'+
-   '<text x="280" y="225" text-anchor="middle" fill="#a9c4da">Grain grinding / water lifting</text>'+
-   '<circle cx="450" cy="175" r="13" fill="#6fcf8a" filter="url(#glow)"/>'+
-   '<text x="450" y="118" text-anchor="middle" fill="#6fcf8a" font-size="17" font-weight="700">1920</text>'+
-   '<text x="450" y="142" text-anchor="middle">Savonius</text>'+
-   '<text x="450" y="205" text-anchor="middle" fill="#a9c4da">উল্লম্ব অক্ষ · ড্র্যাগ চালিত</text>'+
-   '<text x="450" y="225" text-anchor="middle" fill="#a9c4da">Vertical axis · drag type</text>'+
-   '<circle cx="620" cy="175" r="13" fill="#b48ce8" filter="url(#glow)"/>'+
-   '<text x="620" y="118" text-anchor="middle" fill="#b48ce8" font-size="17" font-weight="700">1925</text>'+
-   '<text x="620" y="142" text-anchor="middle">Darrieus</text>'+
-   '<text x="620" y="205" text-anchor="middle" fill="#a9c4da">উল্লম্ব অক্ষ · লিফট চালিত</text>'+
-   '<text x="620" y="225" text-anchor="middle" fill="#a9c4da">Vertical axis · lift type</text>'+
-   '<circle cx="748" cy="175" r="13" fill="#ff7a6b" filter="url(#glow)"/>'+
-   '<text x="748" y="118" text-anchor="middle" fill="#ff7a6b" font-size="17" font-weight="700">আজ</text>'+
-   '<text x="748" y="142" text-anchor="middle">HAWT</text>'+
-   '<text x="748" y="205" text-anchor="middle" fill="#a9c4da">মেগাওয়াট গ্রিড টারবাইন</text>'+
-   '</g>'+
-   '<text x="400" y="300" text-anchor="middle" fill="#a9c4da" font-size="15">৬০০০ বছরের পথচলা — 6000 years of wind energy timeline</text>'+
-   '</svg>'},
+/* ---- 3. DEFINITION ---- */
+{t:"উইন্ড টারবাইন কী? (What is a Wind Turbine?)",
+ s:"windmill vs wind generator / WPU / WEC / aero-generator",
+ d:34, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> <b>উইন্ড টারবাইন</b> হলো একটি ঘূর্ণায়মান যন্ত্র (rotating machine) যা বাতাসের <i>গতিশক্তি (kinetic energy)</i>কে <i>যান্ত্রিক শক্তিতে (mechanical energy)</i> রূপান্তর করে।<br><br>• যান্ত্রিক শক্তি <b>সরাসরি</b> যন্ত্রপাতিতে ব্যবহার → <b>উইন্ডমিল (windmill)</b> (পাম্প, চাক্কি)<br>• যান্ত্রিক শক্তি <b>বিদ্যুতে</b> রূপান্তর → <b>উইন্ড জেনারেটর</b>, <b>WPU</b>, <b>WEC</b>, <b>Aero-generator</b><br><br>শক্তি রূপান্তরের ক্রম: <b>Wind KE → Mechanical → Electrical</b> ★`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <g transform="translate(90,120)">
+     <circle r="45" fill="url(#sunHalo)"/><circle r="32" fill="url(#sunGrad)" filter="url(#glow)"/>
+     <text x="0" y="6" text-anchor="middle" fill="#0f2a43" font-size="13" font-weight="700">Wind</text>
+     <text x="0" y="90" text-anchor="middle" fill="#ffd24a" font-size="12">KE</text>
+   </g>
+   <path d="M148 130 L188 130" stroke="#a9c4da" stroke-width="3"/>
+   <path d="M180 120 L204 130 L180 140 Z" fill="#a9c4da"/>
+   <g transform="translate(280,120)">
+     <rect x="-34" y="-34" width="68" height="68" rx="12" fill="url(#goldGrad)" filter="url(#dropShadow)"/>
+     <g>
+       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="6s" repeatCount="indefinite"/>
+       <rect x="-2" y="-14" width="4" height="14" rx="2" fill="#0f2a43"/>
+       <rect x="-2" y="-14" width="4" height="14" rx="2" fill="#0f2a43" transform="rotate(120)"/>
+       <rect x="-2" y="-14" width="4" height="14" rx="2" fill="#0f2a43" transform="rotate(240)"/>
+     </g>
+     <text x="0" y="90" text-anchor="middle" fill="#ffd24a" font-size="12" font-weight="700">Turbine</text>
+     <text x="0" y="106" text-anchor="middle" fill="#a9c4da" font-size="10">rotating machine</text>
+   </g>
+   <path d="M340 130 L380 130" stroke="#a9c4da" stroke-width="3"/>
+   <path d="M372 120 L396 130 L372 140 Z" fill="#a9c4da"/>
+   <g transform="translate(470,60)">
+     <rect x="-55" y="-38" width="110" height="70" rx="10" fill="url(#grass)" filter="url(#dropShadow)"/>
+     <text x="0" y="-8" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Windmill</text>
+     <text x="0" y="12" text-anchor="middle" fill="#eaf4fb" font-size="11">direct use</text>
+     <text x="0" y="28" text-anchor="middle" fill="#eaf4fb" font-size="10">pump / grinding</text>
+     <text x="0" y="60" text-anchor="middle" fill="#6fcf8a" font-size="11" font-weight="700">Mechanical energy</text>
+   </g>
+   <g transform="translate(650,60)">
+     <rect x="-80" y="-38" width="160" height="70" rx="10" fill="url(#coolGrad)" filter="url(#dropShadow)"/>
+     <text x="0" y="-8" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Wind Generator</text>
+     <text x="0" y="10" text-anchor="middle" fill="#eaf4fb" font-size="10">WPU / WEC / Aero-gen</text>
+     <text x="0" y="26" text-anchor="middle" fill="#eaf4fb" font-size="10">to electricity</text>
+     <text x="0" y="60" text-anchor="middle" fill="#7cc4ec" font-size="11" font-weight="700">Electrical energy</text>
+   </g>
+   <text x="400" y="300" text-anchor="middle" fill="#ffd24a" font-size="16" font-weight="700">Wind KE  →  Mechanical  →  Electrical ★</text>
+ </svg>`},
 
-/* 3 */
+/* ---- 4. WHY TALL ---- */
+{t:"টারবাইন এত উঁচু কেন? (Why So Tall?)",
+ s:"Friction, turbulence and the roughness boundary layer",
+ d:38, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> মাটির কাছাকাছি বাতাস <b>ধীরগতির ও বেশি অশান্ত (turbulent)</b> — কারণ <i>ঘর্ষণ (friction)</i> ও বাধা (গাছ, দালান, ভূখণ্ড)। এই নিচু অঞ্চলকে বলে <b>রাফনেস বাউন্ডারি লেয়ার (roughness boundary layer)</b>। উপরে গিয়ে বাতাস <b>মসৃণ (smoother) ও দ্রুততর (faster)</b> হয়, ফলে বেশি নির্ভরযোগ্য বিদ্যুৎ পাওয়া যায়। এ কারণেই <b>হাব হাইট (hub height)</b> সাধারণত <span class="num">১০০–১৫০ মিটার</span>।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="url(#skyDay)"/>
+   <!-- upper smooth winds -->
+   <path d="M20 60 Q200 50 400 55 T780 60" fill="none" stroke="#7cc4ec" stroke-width="2.5" opacity=".8"/>
+   <path d="M20 95 Q200 85 400 90 T780 95" fill="none" stroke="#7cc4ec" stroke-width="2.5" opacity=".65"/>
+   <path d="M20 130 Q200 120 400 125 T780 130" fill="none" stroke="#7cc4ec" stroke-width="2.5" opacity=".5"/>
+   <!-- ground with trees/buildings -->
+   <path d="M0 264 Q40 252 80 258 T160 256 T240 262 T320 258 T400 264 T480 260 T560 264 T640 258 T720 262 T800 258" fill="url(#land)"/>
+   <path d="M0 264 Q40 252 80 258 T160 256 T240 262 T320 258 T400 264 T480 260 T560 264 T640 258 T720 262 T800 258" fill="none" stroke="#5c9a55" stroke-width="2.5"/>
+   <!-- trees -->
+   <circle cx="80" cy="250" r="20" fill="#3d7a3a"/><circle cx="105" cy="252" r="16" fill="#2e6b2a"/><rect x="76" y="258" width="6" height="18" fill="#4a3820"/>
+   <circle cx="160" cy="252" r="18" fill="#3d7a3a"/><rect x="157" y="258" width="6" height="16" fill="#4a3820"/>
+   <rect x="240" y="240" width="55" height="30" fill="#6a7a8a"/><rect x="250" y="230" width="35" height="12" fill="#4a5a6a"/>
+   <circle cx="340" cy="252" r="16" fill="#3d7a3a"/><rect x="337" y="258" width="6" height="16" fill="#4a3820"/>
+   <circle cx="410" cy="250" r="18" fill="#2e6b2a"/><rect x="407" y="258" width="6" height="18" fill="#4a3820"/>
+   <!-- boundary layer -->
+   <path d="M20 222 Q200 202 400 212 T780 217" fill="none" stroke="#ff7a6b" stroke-width="2" stroke-dasharray="8 5" opacity=".9"/>
+   <text x="400" y="200" text-anchor="middle" fill="#ff7a6b" font-size="12" font-weight="700">roughness boundary layer</text>
+   <!-- turbulence markers -->
+   <g opacity=".8">
+     <path d="M60 238 q8 -6 16 0 q8 6 16 0" fill="none" stroke="#8fd0f0" stroke-width="2"/>
+     <path d="M150 234 q8 -6 16 0 q8 6 16 0" fill="none" stroke="#8fd0f0" stroke-width="2"/>
+     <path d="M330 236 q8 -6 16 0 q8 6 16 0" fill="none" stroke="#8fd0f0" stroke-width="2"/>
+     <path d="M440 238 q8 -6 16 0 q8 6 16 0" fill="none" stroke="#8fd0f0" stroke-width="2"/>
+   </g>
+   <!-- tall turbine -->
+   ${turbine(600, 180, 1.15, 3.5)}
+   <!-- small turbine -->
+   ${turbine(740, 258, 0.65, 5)}
+   <!-- height indicator -->
+   <line x1="580" y1="180" x2="580" y2="270" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="5 4"/>
+   <line x1="570" y1="180" x2="590" y2="180" stroke="#ffd24a" stroke-width="1.5"/>
+   <line x1="570" y1="270" x2="590" y2="270" stroke="#ffd24a" stroke-width="1.5"/>
+   <text x="562" y="226" text-anchor="end" fill="#ffd24a" font-size="12" font-weight="700">hub height</text>
+   <text x="562" y="242" text-anchor="end" fill="#ffd24a" font-size="12">~100–150 m ★</text>
+   <g font-size="13" font-weight="700">
+     <text x="20" y="42" fill="#ffd24a">উঁচুতে: মসৃণ · দ্রুত</text>
+     <text x="20" y="290" fill="#ff7a6b">নিচুতে: অশান্ত · ধীর</text>
+     <text x="740" y="306" fill="#ff7a6b" font-size="11" text-anchor="middle">ছোট টাওয়ার = কম শক্তি</text>
+   </g>
+ </svg>`},
+
+/* ---- 5. HAWT vs VAWT ---- */
+{part:"PART 2 — টারবাইনের প্রকার",
+ t:"HAWT vs VAWT — অনুভূমিক বনাম উল্লম্ব অক্ষ",
+ s:"~50% vs ~30% efficiency · parallel vs perpendicular axis",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> <b>HAWT (Horizontal Axis Wind Turbine)</b> — ঘূর্ণন অক্ষ <b>বাতাসের সমান্তরাল</b>, দক্ষতা <span class="num">~৫০%</span>, ঘূর্ণন গতি বেশি, বাতাসের দিকে মুখ করাতে হয়, <b>জেনারেটর মাথায় (top)</b>, আকারে বড় তাই পরিবহন কঠিন।<br><br><b>VAWT (Vertical Axis)</b> — অক্ষ <b>বাতাসের লম্ব</b>, দক্ষতা <span class="num">~৩০%</span>, ঘূর্ণন গতি কম, যেকোনো দিকের বাতাসে চলে, <b>জেনারেটর মাটিতে (ground)</b>, আকারে ছোট তাই পরিবহন সহজ।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="6" y="6" width="388" height="328" rx="14" fill="#0d2842" stroke="#6fcf8a" stroke-width="1.5"/>
+   <rect x="406" y="6" width="388" height="328" rx="14" fill="#0d2842" stroke="#b48ce8" stroke-width="1.5"/>
+   <text x="200" y="36" text-anchor="middle" fill="#6fcf8a" font-size="17" font-weight="700">HAWT — অনুভূমিক অক্ষ</text>
+   <text x="600" y="36" text-anchor="middle" fill="#b48ce8" font-size="17" font-weight="700">VAWT — উল্লম্ব অক্ষ</text>
+   <path d="M6 258 Q40 248 100 254 T200 252 T300 258 T394 254 L394 334 L6 334 Z" fill="url(#grass)" opacity=".7"/>
+   ${turbine(200, 218, 0.8, 3.5)}
+   <path class="flow" d="M20 130 L150 130" stroke="#7cc4ec" stroke-width="3.5"/>
+   <path d="M142 120 L166 130 L142 140 Z" fill="#7cc4ec"/>
+   <text x="40" y="118" fill="#7cc4ec" font-size="12" font-weight="700">বাতাস →</text>
+   <text x="200" y="282" text-anchor="middle" fill="#6fcf8a" font-size="13" font-weight="700">অক্ষ ∥ বাতাস</text>
+   <text x="200" y="300" text-anchor="middle" fill="#a9c4da" font-size="12">জেনারেটর মাথায়</text>
+   <text x="200" y="322" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">দক্ষতা ~৫০% ★</text>
+   <path d="M406 258 Q440 248 500 254 T600 252 T700 258 T794 254 L794 334 L406 334 Z" fill="url(#grass)" opacity=".7"/>
+   ${darrieus(600, 180, 0.72, 5)}
+   <path class="flow" d="M420 130 L500 130" stroke="#7cc4ec" stroke-width="3.5"/>
+   <path d="M492 120 L516 130 L492 140 Z" fill="#7cc4ec"/>
+   <text x="440" y="118" fill="#7cc4ec" font-size="12" font-weight="700">বাতাস →</text>
+   <text x="600" y="282" text-anchor="middle" fill="#b48ce8" font-size="13" font-weight="700">অক্ষ ⊥ বাতাস</text>
+   <text x="600" y="300" text-anchor="middle" fill="#a9c4da" font-size="12">জেনারেটর মাটিতে</text>
+   <text x="600" y="322" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">দক্ষতা ~৩০% ★</text>
+ </svg>`},
+
+/* ---- 6. 5 CLASSIFICATIONS ---- */
+{t:"শ্রেণিবিভাগ — ৫টি ভিত্তি (5 Classifications)",
+ s:"Orientation · Power output · Rotor type · Blade count · Wind direction",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> <b>১. রোটরের দিক:</b> HAWT, VAWT · <b>২. বিদ্যুৎ আউটপুট:</b> Small <span class="num">≤ ২ kW</span>, Medium <span class="num">২–১০০ kW</span> (Large >100 kW) · <b>৩. রোটরের ধরন:</b> Propeller, Multi-blade · <b>৪. ব্লেড সংখ্যা:</b> Single, Double (Double-bladed widely used) · <b>৫. বাতাসের দিক:</b> Upwind rotor, Downwind rotor।`,
+ v:cards([
+   ["১. রোটরের দিক","HAWT · VAWT",""],
+   ["২. আউটপুট","Small ≤২ kW ★ · Medium ২–১০০ kW ★ · Large >১০০ kW","g"],
+   ["৩. রোটরের ধরন","Propeller · Multi-blade",""],
+   ["৪. ব্লেড সংখ্যা","Single · Double (widely used)","v"],
+   ["৫. বাতাসের দিক","Upwind rotor · Downwind rotor",""]
+ ])},
+
+/* ---- 7. HAWT COMPONENTS ---- */
+{t:"HAWT-এর যন্ত্রাংশ (HAWT Components)",
+ s:"Rotor · blades · hub · nacelle · shafts · brake · gearbox · generator · controller · anemometer · vane · yaw · tower · foundation",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> HAWT-এর প্রধান যন্ত্রাংশ: <b>Rotor, Blades, Hub, Nacelle, Low-speed shaft, Brake, Gearbox, High-speed shaft, Generator, Controller, Anemometer, Wind Vane, Yaw System, Tower, Foundation</b>। HAWT-ই সবচেয়ে সফল ধরন — রোটর শ্যাফট বাতাসের দিকেই থাকে। সাধারণত <b>তিন ব্লেড</b>।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <path d="M0 302 Q200 294 400 298 T800 300 L800 340 L0 340 Z" fill="url(#grass)" opacity=".55"/>
+   <rect x="380" y="95" width="14" height="210" fill="url(#towerGrad)" filter="url(#dropShadow)"/>
+   <rect x="355" y="305" width="64" height="20" rx="3" fill="#8aa9c2"/>
+   <path d="M355 130 L510 118 L515 175 L355 172 Z" fill="#dceaf6" stroke="#7a9ab5" stroke-width="1.2" filter="url(#dropShadow)"/>
+   <text x="430" y="146" text-anchor="middle" fill="#0f2a43" font-size="11" font-weight="700">NACELLE</text>
+   <text x="430" y="163" text-anchor="middle" fill="#6a7a8a" font-size="9">gen + gearbox + brake</text>
+   <g transform="translate(315,150)">
+     <g>
+       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="4s" repeatCount="indefinite"/>
+       <rect x="-4" y="-70" width="8" height="70" rx="4" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width=".6"/>
+       <rect x="-4" y="-70" width="8" height="70" rx="4" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width=".6" transform="rotate(120)"/>
+       <rect x="-4" y="-70" width="8" height="70" rx="4" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width=".6" transform="rotate(240)"/>
+     </g>
+     <circle r="10" fill="url(#hubGrad)" filter="url(#dropShadow)"/>
+     <circle r="4" fill="#fff" opacity=".6"/>
+   </g>
+   <g stroke="#a9c4da" stroke-width="1" fill="none">
+     <line x1="315" y1="80" x2="220" y2="55"/>
+     <line x1="315" y1="150" x2="220" y2="120"/>
+     <line x1="430" y1="130" x2="430" y2="70"/>
+     <line x1="490" y1="145" x2="570" y2="120"/>
+     <line x1="490" y1="158" x2="570" y2="170"/>
+     <line x1="490" y1="168" x2="570" y2="210"/>
+     <line x1="387" y1="200" x2="570" y2="250"/>
+     <line x1="387" y1="270" x2="570" y2="280"/>
+     <line x1="387" y1="305" x2="570" y2="315"/>
+     <line x1="315" y1="200" x2="220" y2="230"/>
+     <line x1="315" y1="270" x2="220" y2="280"/>
+   </g>
+   <g font-size="11" fill="#f3f9ff">
+     <text x="210" y="52" text-anchor="end" fill="#ffd24a" font-weight="700">Blades (3)</text>
+     <text x="210" y="116" text-anchor="end" fill="#7cc4ec" font-weight="700">Hub</text>
+     <text x="430" y="62" text-anchor="middle" fill="#ffd24a" font-weight="700">Nacelle</text>
+     <text x="575" y="118" fill="#7cc4ec" font-weight="700">Low-speed shaft</text>
+     <text x="575" y="168" fill="#ffd24a" font-weight="700">Gearbox</text>
+     <text x="575" y="208" fill="#6fcf8a" font-weight="700">High-speed shaft</text>
+     <text x="575" y="248" fill="#ff7a6b" font-weight="700">Generator + Brake</text>
+     <text x="575" y="278" fill="#b48ce8" font-weight="700">Controller</text>
+     <text x="575" y="313" fill="#ffd24a" font-weight="700">Anemometer + Vane</text>
+     <text x="210" y="228" text-anchor="end" fill="#ffd24a" font-weight="700">Yaw System</text>
+     <text x="210" y="278" text-anchor="end" fill="#6fcf8a" font-weight="700">Tower</text>
+   </g>
+   <text x="387" y="332" text-anchor="middle" fill="#a9c4da" font-size="10">Foundation</text>
+ </svg>`},
+
+/* ---- 8. BLADES ---- */
+{part:"PART 3 — HAWT যন্ত্রাংশ",
+ t:"ব্লেড (Blades) — এয়ারফয়েল, ফাইবারগ্লাস, টুইস্টেড",
+ s:"Airfoil cross-section · fiberglass/carbon fiber + resin · twisted & tapered · pitch adjustable",
+ d:44, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> ব্লেডের প্রস্থচ্ছেদ <b>এয়ারফয়েল-আকৃতির (airfoil-shaped)</b> — বাতাস প্রবাহিত হলে <i>লিফট (lift)</i> উৎপন্ন করে। ব্লেড তৈরি হয় <b>ফাইবারগ্লাস (fiberglass)</b> বা <b>কার্বন ফাইবার (carbon fiber)</b>-এর সঙ্গে <i>রেজিন (resin)</i> বাঁধিয়ে। ব্লেড <b>মূল (root) থেকে ডগা (tip) পর্যন্ত টুইস্টেড (twisted) ও টেপারড (tapered)</b>। <b>পিচ (pitch)</b> বদলিয়ে শক্তি নিয়ন্ত্রণ ও ঝড়ে সুরক্ষা। <b>লম্বা ব্লেড → বড় সুইপ্ট এরিয়া → বেশি শক্তি</b>। আধুনিক HAWT-এ সাধারণত <span class="num">তিনটি ব্লেড</span>।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <text x="400" y="30" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">Root থেকে Tip পর্যন্ত সরু (tapered) ও মোচড়ানো (twisted)</text>
+   <!-- hub -->
+   <circle cx="80" cy="120" r="26" fill="#dceaf6" stroke="#7a9ab5" stroke-width="2" filter="url(#dropShadow)"/>
+   <text x="80" y="124" text-anchor="middle" fill="#0f2a43" font-size="11" font-weight="700">Hub</text>
+   <!-- blade -->
+   <path d="M80 105 L660 85 L690 105 L660 125 L80 135 Z" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width="1"/>
+   <path d="M100 112 L650 95" stroke="#a4c4dc" stroke-width=".6" opacity=".6"/>
+   <path d="M100 120 L650 108" stroke="#a4c4dc" stroke-width=".6" opacity=".6"/>
+   <path d="M100 128 L650 120" stroke="#a4c4dc" stroke-width=".6" opacity=".6"/>
+   <text x="700" y="105" fill="#ffd24a" font-size="13" font-weight="700">Tip</text>
+   <text x="700" y="122" fill="#a9c4da" font-size="10">smooth, twist</text>
+   <text x="60" y="168" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">Root</text>
+   <text x="60" y="184" text-anchor="middle" fill="#a9c4da" font-size="10">thick, strong</text>
+   <!-- cross-sections -->
+   <line x1="200" y1="160" x2="200" y2="200" stroke="#7cc4ec" stroke-width="1" stroke-dasharray="3 3"/>
+   <line x1="400" y1="160" x2="400" y2="200" stroke="#7cc4ec" stroke-width="1" stroke-dasharray="3 3"/>
+   <line x1="600" y1="160" x2="600" y2="200" stroke="#7cc4ec" stroke-width="1" stroke-dasharray="3 3"/>
+   <g transform="translate(200,225)"><ellipse rx="18" ry="26" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width="1"/><text x="0" y="46" text-anchor="middle" fill="#a9c4da" font-size="10">root (thick)</text></g>
+   <g transform="translate(400,225)"><path d="M-16 -26 Q16 -8 16 26 Q-16 28 -16 -26 Z" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width="1"/><text x="0" y="46" text-anchor="middle" fill="#a9c4da" font-size="10">mid</text></g>
+   <g transform="translate(600,225)"><path d="M-6 -18 Q6 -6 6 18 Q-6 18 -6 -18 Z" fill="url(#bladeGrad)" stroke="#7a9ab5" stroke-width="1"/><text x="0" y="46" text-anchor="middle" fill="#a9c4da" font-size="10">near tip</text></g>
+   <!-- info boxes -->
+   <rect x="60" y="280" width="340" height="44" rx="8" fill="#123352" stroke="#6fcf8a" stroke-width="1"/>
+   <text x="230" y="298" text-anchor="middle" fill="#6fcf8a" font-size="12" font-weight="700">উপাদান (Material)</text>
+   <text x="230" y="316" text-anchor="middle" fill="#f3f9ff" font-size="12">fiberglass / carbon fiber + resin</text>
+   <rect x="420" y="280" width="340" height="44" rx="8" fill="#123352" stroke="#ffd24a" stroke-width="1"/>
+   <text x="590" y="298" text-anchor="middle" fill="#ffd24a" font-size="12" font-weight="700">পিচ (Pitch) ★</text>
+   <text x="590" y="316" text-anchor="middle" fill="#f3f9ff" font-size="12">শক্তি নিয়ন্ত্রণ + ঝড়ে সুরক্ষা</text>
+ </svg>`},
+
+/* ---- 9. AERO FORCE ---- */
+{t:"অ্যারোডাইনামিক ক্রিয়া (Aerodynamic Force)",
+ s:"Aerodynamic force → lift (perpendicular) + drag (parallel) → torque",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> ব্লেডের ওপর দিয়ে বাতাস গেলে একটি <b>অ্যারোডাইনামিক বল (aerodynamic force)</b> কাজ করে, যাকে দুই অংশে ভাগ করা যায় — <b>ড্র্যাগ (drag)</b> বাতাসের সমান্তরালে কাজ করে এবং দক্ষতা কমায়; <b>লিফট (lift)</b> হলো HAWT-এর মূল উপকারী বল, যা রোটরে <b>টর্ক (torque)</b> সৃষ্টি করে। দক্ষ ব্লেডে <b>উচ্চ lift-to-drag অনুপাত</b> থাকে। <b>এয়ারফয়েল-আকৃতির ব্লেড</b> উচ্চ লিফট ও কম ড্র্যাগ দেয়।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="6" y="6" width="388" height="328" rx="12" fill="#0d2842"/>
+   <rect x="406" y="6" width="388" height="328" rx="12" fill="#0d2842"/>
+   <text x="200" y="32" text-anchor="middle" fill="#7cc4ec" font-size="15" font-weight="700">এয়ারফয়েল প্রস্থচ্ছেদ</text>
+   <text x="600" y="32" text-anchor="middle" fill="#6fcf8a" font-size="15" font-weight="700">লিফট ও ড্র্যাগ ভেক্টর</text>
+   <path d="M50 205 C90 155 200 150 350 195 C200 220 100 220 50 205 Z" fill="url(#airGrad)" stroke="#7a9ab5" stroke-width="1.2"/>
+   <line x1="50" y1="205" x2="350" y2="195" stroke="#f2b632" stroke-width="2" stroke-dasharray="5 4"/>
+   <text x="200" y="185" text-anchor="middle" fill="#f2b632" font-size="10" font-weight="700">Chord line</text>
+   <circle cx="50" cy="205" r="4" fill="#ff7a6b"/>
+   <text x="20" y="228" fill="#ff7a6b" font-size="11" font-weight="700">Leading</text>
+   <circle cx="350" cy="195" r="4" fill="#7cc4ec"/>
+   <text x="358" y="205" fill="#7cc4ec" font-size="11" font-weight="700">Trailing</text>
+   <g stroke="#7cc4ec" stroke-width="2.5" fill="none">
+     <line x1="20" y1="240" x2="160" y2="230"/><path d="M152 224 L172 230 L156 238 Z" fill="#7cc4ec"/>
+   </g>
+   <text x="30" y="260" fill="#7cc4ec" font-size="11">Relative wind →</text>
+   <path d="M150 205 A80 80 0 0 1 215 200" fill="none" stroke="#ffd24a" stroke-width="2"/>
+   <text x="160" y="245" fill="#ffd24a" font-size="11" font-weight="700">α = angle of attack</text>
+   <text x="200" y="300" text-anchor="middle" fill="#ffd24a" font-size="12" font-weight="700">High lift · low drag → ideal</text>
+   <!-- L/D vectors on right -->
+   <path d="M420 130 Q470 118 520 128 Q470 140 420 130 Z" fill="url(#airGrad)" stroke="#7a9ab5"/>
+   <g stroke="#7cc4ec" stroke-width="2"><line x1="390" y1="110" x2="440" y2="110"/><line x1="390" y1="130" x2="440" y2="130"/><line x1="390" y1="150" x2="440" y2="150"/></g>
+   <text x="410" y="86" fill="#7cc4ec" font-size="10">wind</text>
+   <line x1="470" y1="130" x2="470" y2="60" stroke="#6fcf8a" stroke-width="7" filter="url(#softGlow)"/>
+   <path d="M454 74 L470 44 L486 74 Z" fill="#6fcf8a"/>
+   <text x="492" y="60" fill="#6fcf8a" font-size="17" font-weight="700">Lift ↑</text>
+   <line x1="470" y1="130" x2="660" y2="130" stroke="#ff7a6b" stroke-width="7"/>
+   <path d="M648 116 L676 130 L648 144 Z" fill="#ff7a6b"/>
+   <text x="580" y="164" fill="#ff7a6b" font-size="17" font-weight="700">Drag →</text>
+   <circle cx="470" cy="130" r="7" fill="#fff" stroke="#0f2a43" stroke-width="2"/>
+   <circle cx="600" cy="240" r="28" fill="none" stroke="#ffd24a" stroke-width="2.5" stroke-dasharray="4 4"/>
+   <path d="M578 218 L588 232 L572 236 Z" fill="#ffd24a"/>
+   <text x="600" y="245" text-anchor="middle" fill="#ffd24a" font-size="11" font-weight="700">Torque</text>
+   <text x="600" y="260" text-anchor="middle" fill="#a9c4da" font-size="10">useful output</text>
+   <text x="600" y="292" text-anchor="middle" fill="#6fcf8a" font-size="12" font-weight="700">High L/D = efficient ★</text>
+ </svg>`},
+
+/* ---- 10. NACELLE GEARBOX ---- */
+{t:"নাসেল — গিয়ারবক্স ও শ্যাফট (Nacelle)",
+ s:"Low-speed shaft 40–400 rpm → gearbox → high-speed shaft → generator 1200–1800 rpm",
+ d:44, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> <b>নাসেল (Nacelle)</b> হলো টাওয়ারের মাথার আচ্ছাদন — এর ভেতরে থাকে <b>জেনারেটর, গিয়ারবক্স, ড্রাইভ ট্রেন, ব্রেক অ্যাসেম্বলি</b>।<br><br>• <b>লো-স্পিড শ্যাফট:</b> হাব → গিয়ারবক্স; গতি <span class="num">৪০–৪০০ rpm</span>।<br>• <b>গিয়ারবক্স:</b> শ্যাফটের গতি বাড়ায়; জরুরি অবস্থায় <i>মেকানিক্যাল ড্রাম ব্রেক</i>।<br>• <b>হাই-স্পিড শ্যাফট:</b> গিয়ারবক্সের পরে, জেনারেটরে যায়; জেনারেটর <span class="num">১২০০–১৮০০ rpm</span>-এ ঘোরে।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <path d="M40 175 L560 155 L575 225 L40 220 Z" fill="#e8f2f8" stroke="#7a9ab5" stroke-width="1.5" filter="url(#dropShadow)"/>
+   <text x="300" y="150" text-anchor="middle" fill="#0f2a43" font-size="13" font-weight="700">NACELLE HOUSING</text>
+   <rect x="80" y="180" width="110" height="38" rx="4" fill="url(#coolGrad)" stroke="#0f2a43"/>
+   <text x="135" y="204" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Low-shaft</text>
+   <rect x="190" y="172" width="120" height="52" rx="6" fill="url(#goldGrad)" stroke="#0f2a43" stroke-width="1.5"/>
+   <text x="250" y="198" text-anchor="middle" fill="#0f2a43" font-size="13" font-weight="700">GEARBOX</text>
+   <text x="250" y="214" text-anchor="middle" fill="#0f2a43" font-size="9">2-stage</text>
+   <rect x="310" y="185" width="90" height="30" rx="3" fill="#6fcf8a" stroke="#0f2a43"/>
+   <text x="355" y="205" text-anchor="middle" fill="#0f2a43" font-size="10" font-weight="700">High-shaft</text>
+   <rect x="400" y="170" width="100" height="58" rx="6" fill="#7cc4ec" stroke="#0f2a43" stroke-width="1.5"/>
+   <text x="450" y="196" text-anchor="middle" fill="#0f2a43" font-size="12" font-weight="700">GENERATOR</text>
+   <text x="450" y="214" text-anchor="middle" fill="#0f2a43" font-size="9">1200–1800 rpm</text>
+   <rect x="500" y="180" width="46" height="38" rx="4" fill="#ff7a6b" stroke="#0f2a43"/>
+   <text x="523" y="204" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Brake</text>
+   <g transform="translate(60,199)">
+     <g>
+       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="4s" repeatCount="indefinite"/>
+       <rect x="-3" y="-50" width="6" height="50" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5"/>
+       <rect x="-3" y="-50" width="6" height="50" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5" transform="rotate(120)"/>
+       <rect x="-3" y="-50" width="6" height="50" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5" transform="rotate(240)"/>
+     </g>
+     <circle r="9" fill="url(#hubGrad)" filter="url(#dropShadow)"/>
+   </g>
+   <g font-size="13" fill="#f3f9ff">
+     <text x="135" y="80" text-anchor="middle" fill="#7cc4ec" font-weight="700">Low-speed shaft</text>
+     <line x1="135" y1="86" x2="135" y2="175" stroke="#7cc4ec" stroke-width="1" stroke-dasharray="4 3"/>
+     <text x="135" y="100" text-anchor="middle" fill="#a9c4da" font-size="11">হাব → গিয়ারবক্স</text>
+     <text x="135" y="118" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">৪০–৪০০ rpm ★</text>
+     <text x="250" y="270" text-anchor="middle" fill="#ffd24a" font-weight="700">Gearbox</text>
+     <line x1="250" y1="256" x2="250" y2="228" stroke="#ffd24a" stroke-width="1" stroke-dasharray="4 3"/>
+     <text x="250" y="288" text-anchor="middle" fill="#a9c4da" font-size="11">গতি বাড়ায় · ড্রাম ব্রেক</text>
+     <text x="450" y="270" text-anchor="middle" fill="#6fcf8a" font-weight="700">Generator</text>
+     <line x1="450" y1="256" x2="450" y2="230" stroke="#6fcf8a" stroke-width="1" stroke-dasharray="4 3"/>
+     <text x="450" y="288" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">১২০০–১৮০০ rpm ★</text>
+   </g>
+   <text x="400" y="326" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">⚙ Slow (40–400 rpm) → Fast (1200–1800 rpm) → ⚡ Electricity</text>
+ </svg>`},
+
+/* ---- 11. GENERATOR + CONTROLLER ---- */
+{t:"জেনারেটর ও কন্ট্রোলার (Generator & Controller)",
+ s:"IG · PMSG · DFIG | Controller = brain of wind turbine",
+ d:44, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> <b>জেনারেটর</b> যান্ত্রিক শক্তি → বিদ্যুৎ রূপান্তর করে। তিন ধরনের — <b>IG (Induction Generator)</b>, <b>PMSG (Permanent Magnet Synchronous Generator)</b>, <b>DFIG (Doubly Fed Induction Generator)</b>।<br><br><b>কন্ট্রোলার</b> হলো টারবাইনের <b>মস্তিষ্ক (brain)</b> — বাতাসের গতি, দিক, রোটর গতি, কর্মপরিবেশ পর্যবেক্ষণ করে; <i>startup, shutdown, pitch, yaw</i> নিয়ন্ত্রণ করে; আউটপুট ও ত্রুটি পর্যবেক্ষণ করে এবং সুরক্ষামূলক পদক্ষেপ নেয়।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="6" y="6" width="788" height="148" rx="12" fill="#0d2842" stroke="#6fcf8a" stroke-width="1.5"/>
+   <text x="400" y="30" text-anchor="middle" fill="#ffd24a" font-size="16" font-weight="700">Generator (৩ ধরন)</text>
+   <rect x="40" y="52" width="230" height="86" rx="8" fill="url(#coolGrad)" filter="url(#dropShadow)"/>
+   <text x="155" y="85" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">IG</text>
+   <text x="155" y="106" text-anchor="middle" fill="#eaf4fb" font-size="11">Induction Generator</text>
+   <text x="155" y="124" text-anchor="middle" fill="#0f2a43" font-size="10">সহজ, সস্তা</text>
+   <rect x="285" y="52" width="230" height="86" rx="8" fill="url(#grass)" filter="url(#dropShadow)"/>
+   <text x="400" y="85" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">PMSG</text>
+   <text x="400" y="106" text-anchor="middle" fill="#eaf4fb" font-size="11">Permanent Magnet Sync</text>
+   <text x="400" y="124" text-anchor="middle" fill="#0f2a43" font-size="10">উচ্চ দক্ষতা</text>
+   <rect x="530" y="52" width="230" height="86" rx="8" fill="url(#goldGrad)" filter="url(#dropShadow)"/>
+   <text x="645" y="85" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">DFIG</text>
+   <text x="645" y="106" text-anchor="middle" fill="#eaf4fb" font-size="11">Doubly Fed Induction</text>
+   <text x="645" y="124" text-anchor="middle" fill="#0f2a43" font-size="10">variable speed</text>
+   <rect x="6" y="164" width="788" height="168" rx="12" fill="#0d2842" stroke="#b48ce8" stroke-width="1.5"/>
+   <text x="400" y="190" text-anchor="middle" fill="#ffd24a" font-size="16" font-weight="700">🧠 Controller — Brain of Wind Turbine ★</text>
+   <g font-size="13" fill="#f3f9ff">
+     <circle cx="40" cy="216" r="5" fill="#7cc4ec"/><text x="56" y="221">Monitors: wind speed · wind direction · rotor speed · operating conditions</text>
+     <circle cx="40" cy="244" r="5" fill="#6fcf8a"/><text x="56" y="249">Controls: startup · shutdown · pitch adjustment · yaw operation</text>
+     <circle cx="40" cy="272" r="5" fill="#ffd24a"/><text x="56" y="277">Monitors power output · detects abnormal conditions</text>
+     <circle cx="40" cy="300" r="5" fill="#ff7a6b"/><text x="56" y="305">Initiates protective actions during faults or excessive winds</text>
+   </g>
+ </svg>`},
+
+/* ---- 12. ANEMOMETER + VANE ---- */
+{t:"অ্যানিমোমিটার ও উইন্ড ভেন (Anemometer & Wind Vane)",
+ s:"Anemometer = wind speed · Wind Vane = wind direction",
+ d:34, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> <b>অ্যানিমোমিটার (Anemometer)</b> — <b>বাতাসের গতি (wind speed)</b> মাপে এবং কন্ট্রোলারের কাছে ডেটা পাঠায়।<br><br><b>উইন্ড ভেন (Wind Vane)</b> — <b>বাতাসের দিক (wind direction)</b> মাপে এবং <b>ইয়ো ড্রাইভের (yaw drive)</b> সঙ্গে যোগাযোগ করে টারবাইনকে সঠিকভাবে বাতাসের দিকে ঘোরায়।<br><br>মনে রাখুন — <b>Anemometer = speed (গতি)</b>, <b>Vane = direction (দিক)</b> ★`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="6" y="6" width="388" height="328" rx="14" fill="#0d2842" stroke="#7cc4ec" stroke-width="1.5"/>
+   <rect x="406" y="6" width="388" height="328" rx="14" fill="#0d2842" stroke="#6fcf8a" stroke-width="1.5"/>
+   <text x="200" y="38" text-anchor="middle" fill="#7cc4ec" font-size="17" font-weight="700">Anemometer — 🌀 গতি</text>
+   <text x="600" y="38" text-anchor="middle" fill="#6fcf8a" font-size="17" font-weight="700">Wind Vane — 🧭 দিক</text>
+   <line x1="200" y1="78" x2="200" y2="230" stroke="url(#towerGrad)" stroke-width="5"/>
+   ${anemometer(200, 120, 0.9)}
+   <text x="200" y="265" text-anchor="middle" fill="#a9c4da" font-size="12">বাতাসের গতি মাপে</text>
+   <text x="200" y="288" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">→ data to controller</text>
+   <text x="200" y="310" text-anchor="middle" fill="#7cc4ec" font-size="11">(3 cups or propeller)</text>
+   <line x1="600" y1="78" x2="600" y2="230" stroke="url(#towerGrad)" stroke-width="5"/>
+   <g transform="translate(600,140)">
+     <circle r="42" fill="none" stroke="#6fcf8a" stroke-width="1" opacity=".4"/>
+     <path d="M-50 -8 L-10 -8 L-10 -22 L40 0 L-10 22 L-10 8 L-50 8 Z" fill="url(#grass)" stroke="#0f2a43" stroke-width="1.5" filter="url(#dropShadow)"/>
+     <circle r="7" fill="url(#hubGrad)"/>
+   </g>
+   <g stroke="#7cc4ec" stroke-width="2.5" fill="none">
+     <line x1="440" y1="140" x2="520" y2="140"/><path d="M512 132 L534 140 L512 148 Z" fill="#7cc4ec"/>
+   </g>
+   <text x="460" y="128" fill="#7cc4ec" font-size="11" font-weight="700">wind →</text>
+   <text x="600" y="265" text-anchor="middle" fill="#a9c4da" font-size="12">বাতাসের দিক মাপে</text>
+   <text x="600" y="288" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">→ signal to yaw drive</text>
+   <text x="600" y="310" text-anchor="middle" fill="#6fcf8a" font-size="11">(rotates to face wind)</text>
+ </svg>`},
+
+/* ---- 13. YAW SYSTEM ---- */
+{t:"ইয়ো সিস্টেম (Yaw System) — ৬টি অংশ",
+ s:"Wind vane · controller · yaw motor · yaw gearbox · yaw bearing · yaw brake",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> বাতাসের দিক ঘন ঘন বদলায়, তাই রোটরের অক্ষকে বাতাসের দিকে ঘোরানোর জন্য <b>ইয়ো কন্ট্রোল</b> থাকে — এটি ব্লেডকে বাতাসের সঙ্গে লম্ব তলে রাখে।<br><br><b>৬টি প্রধান অংশ:</b> <b>Wind Vane</b> (দিক মাপে) · <b>Controller</b> (সিদ্ধান্ত নেয়) · <b>Yaw Motor</b> (যান্ত্রিক শক্তি) · <b>Yaw Gearbox</b> (গতি ↓ টর্ক ↑) · <b>Yaw Bearing</b> (ধরে রাখে) · <b>Yaw Brake</b> (স্থির রাখে)।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <g font-size="12" fill="#f3f9ff">
+     <rect x="10" y="10" width="380" height="48" rx="8" fill="#122f4a" stroke="#7cc4ec" stroke-width="1.2"/>
+     <circle cx="34" cy="34" r="12" fill="#7cc4ec"/><text x="34" y="39" text-anchor="middle" fill="#0f2a43" font-size="12" font-weight="700">1</text>
+     <text x="54" y="30" fill="#7cc4ec" font-weight="700">Wind Vane</text>
+     <text x="54" y="46" fill="#a9c4da" font-size="11">দিক মাপে → controller</text>
+     <rect x="410" y="10" width="380" height="48" rx="8" fill="#122f4a" stroke="#ffd24a" stroke-width="1.2"/>
+     <circle cx="434" cy="34" r="12" fill="#ffd24a"/><text x="434" y="39" text-anchor="middle" fill="#0f2a43" font-size="12" font-weight="700">2</text>
+     <text x="454" y="30" fill="#ffd24a" font-weight="700">Controller</text>
+     <text x="454" y="46" fill="#a9c4da" font-size="11">নাসেল ঘোরানোর সিদ্ধান্ত</text>
+     <rect x="10" y="70" width="380" height="48" rx="8" fill="#122f4a" stroke="#6fcf8a" stroke-width="1.2"/>
+     <circle cx="34" cy="94" r="12" fill="#6fcf8a"/><text x="34" y="99" text-anchor="middle" fill="#0f2a43" font-size="12" font-weight="700">3</text>
+     <text x="54" y="90" fill="#6fcf8a" font-weight="700">Yaw Motor</text>
+     <text x="54" y="106" fill="#a9c4da" font-size="11">যান্ত্রিক শক্তি যোগায়</text>
+     <rect x="410" y="70" width="380" height="48" rx="8" fill="#122f4a" stroke="#b48ce8" stroke-width="1.2"/>
+     <circle cx="434" cy="94" r="12" fill="#b48ce8"/><text x="434" y="99" text-anchor="middle" fill="#0f2a43" font-size="12" font-weight="700">4</text>
+     <text x="454" y="90" fill="#b48ce8" font-weight="700">Yaw Gearbox</text>
+     <text x="454" y="106" fill="#a9c4da" font-size="11">মোটর গতি ↓ · টর্ক ↑</text>
+     <rect x="10" y="130" width="380" height="48" rx="8" fill="#122f4a" stroke="#ff7a6b" stroke-width="1.2"/>
+     <circle cx="34" cy="154" r="12" fill="#ff7a6b"/><text x="34" y="159" text-anchor="middle" fill="#0f2a43" font-size="12" font-weight="700">5</text>
+     <text x="54" y="150" fill="#ff7a6b" font-weight="700">Yaw Bearing</text>
+     <text x="54" y="166" fill="#a9c4da" font-size="11">নাসেল ধরে, ঘোরার সুবিধা</text>
+     <rect x="410" y="130" width="380" height="48" rx="8" fill="#122f4a" stroke="#ffd24a" stroke-width="1.2"/>
+     <circle cx="434" cy="154" r="12" fill="#ffd24a"/><text x="434" y="159" text-anchor="middle" fill="#0f2a43" font-size="12" font-weight="700">6</text>
+     <text x="454" y="150" fill="#ffd24a" font-weight="700">Yaw Brake</text>
+     <text x="454" y="166" fill="#a9c4da" font-size="11">স্থির রাখে, ঘূর্ণন রোধ</text>
+   </g>
+   <g transform="translate(600,250)">
+     <circle r="58" fill="none" stroke="#7cc4ec" stroke-width="1.5" stroke-dasharray="6 5"/>
+     <circle r="48" fill="#0e2540" stroke="#7cc4ec" stroke-width="1.5"/>
+     <text x="0" y="-66" text-anchor="middle" fill="#7cc4ec" font-size="11" font-weight="700">Upwind</text>
+     <text x="0" y="78" text-anchor="middle" fill="#a9c4da" font-size="11">Downwind</text>
+     <line x1="-78" y1="0" x2="78" y2="0" stroke="#6fcf8a" stroke-width="3"/>
+     <path d="M-56 -18 L-76 0 L-56 18" fill="none" stroke="#6fcf8a" stroke-width="3"/>
+     <rect x="-8" y="-25" width="16" height="25" fill="#cfe3f2" opacity=".85"/>
+     <rect x="-3" y="-50" width="6" height="25" fill="#cfe3f2" opacity=".6"/>
+     <circle r="9" fill="url(#hubGrad)" filter="url(#dropShadow)"/>
+     <path d="M-28 -28 A36 36 0 0 1 28 -28" fill="none" stroke="#ffd24a" stroke-width="2.5" stroke-dasharray="4 3"/>
+     <path d="M18 -36 L28 -28 L16 -24 Z" fill="#ffd24a"/>
+   </g>
+   <text x="200" y="230" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">উদ্দেশ্য (Purpose)</text>
+   <text x="200" y="252" text-anchor="middle" fill="#f3f9ff" font-size="12">ব্লেডকে বাতাসের সঙ্গে লম্ব তলে রাখা</text>
+   <text x="200" y="272" text-anchor="middle" fill="#a9c4da" font-size="11">(perpendicular to wind)</text>
+   <text x="200" y="300" text-anchor="middle" fill="#6fcf8a" font-size="12" font-weight="700">→ সর্বোচ্চ শক্তি আহরণ</text>
+ </svg>`},
+
+/* ---- 14. TOWER ---- */
+{t:"টাওয়ার — ল্যান্ড বেসড ও ফ্লোটিং (Tower)",
+ s:"Onshore land-based · offshore floating · height ≈ 2–3 × blade length · step-up transformer at base",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> দুই ধরনের টাওয়ার — <b>ল্যান্ড-বেসড (land-based)</b> অনশোরে মাটিতে; <b>ফ্লোটিং (floating)</b> অফশোরে পানিতে ভাসে (mooring cables দিয়ে বাঁধা)। HAWT-এ টাওয়ারের উচ্চতা সাধারণত <b>ব্লেডের দৈর্ঘ্যের <span class="num">২–৩ গুণ</span></b>। টাওয়ারের নিচে <b>স্টেপ-আপ ট্রান্সফরমার</b> থাকে — গ্রিড সংযোগের জন্য।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="6" y="6" width="388" height="328" rx="14" fill="#0d2842" stroke="#6fcf8a" stroke-width="1.5"/>
+   <rect x="406" y="6" width="388" height="328" rx="14" fill="#0d2842" stroke="#7cc4ec" stroke-width="1.5"/>
+   <text x="200" y="34" text-anchor="middle" fill="#6fcf8a" font-size="16" font-weight="700">🏞 Land-based (onshore)</text>
+   <text x="600" y="34" text-anchor="middle" fill="#7cc4ec" font-size="16" font-weight="700">🌊 Floating (offshore)</text>
+   <path d="M6 270 Q40 258 80 264 T160 262 T240 266 T320 264 T394 266 L394 334 L6 334 Z" fill="url(#grass)"/>
+   ${turbine(180, 218, 0.75, 3.5)}
+   <rect x="145" y="295" width="70" height="18" rx="3" fill="#6a7a8a" stroke="#a9c4da"/>
+   <rect x="155" y="280" width="50" height="15" rx="2" fill="#ffd24a" stroke="#0f2a43"/>
+   <text x="180" y="291" text-anchor="middle" fill="#0f2a43" font-size="8" font-weight="700">↑ 11 kV</text>
+   <text x="180" y="326" text-anchor="middle" fill="#a9c4da" font-size="10">Foundation + transformer</text>
+   <text x="60" y="250" fill="#ffd24a" font-size="11" font-weight="700">উচ্চতা ≈ ২–৩ × ব্লেড ★</text>
+   <rect x="406" y="220" width="388" height="114" fill="url(#water)"/>
+   <g stroke="#8fd0f0" stroke-width="1.5" opacity=".5" fill="none" class="wav">
+     <path d="M420 240 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+     <path d="M420 270 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+     <path d="M420 300 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+   </g>
+   ${turbine(600, 165, 0.75, 3.5)}
+   <rect x="540" y="220" width="120" height="22" rx="4" fill="#8aa9c2" stroke="#ffd24a" stroke-width="1.5" filter="url(#dropShadow)"/>
+   <text x="600" y="235" text-anchor="middle" fill="#0f2a43" font-size="11" font-weight="700">FLOAT</text>
+   <line x1="540" y1="242" x2="490" y2="290" stroke="#a9c4da" stroke-width="2" stroke-dasharray="3 3"/>
+   <line x1="660" y1="242" x2="710" y2="290" stroke="#a9c4da" stroke-width="2" stroke-dasharray="3 3"/>
+   <text x="470" y="308" fill="#a9c4da" font-size="10">mooring</text>
+   <text x="470" y="322" fill="#a9c4da" font-size="10">cables</text>
+   <text x="600" y="80" text-anchor="middle" fill="#7cc4ec" font-size="11">পানিতে ভাসে + বাঁধা</text>
+ </svg>`},
+
+/* ---- 15. HISTORY ---- */
+{part:"PART 4 — তত্ত্ব ও ইতিহাস",
+ t:"ঐতিহাসিক বিকাশ (Historical Development)",
+ s:"4000 BC Egypt → 10th century windmills → Savonius 1920 → Darrieus 1925",
+ d:38, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> বায়ুশক্তি নতুন নয় — <span class="num">খ্রিস্টপূর্ব ৪০০০ সালে</span> <i>মিসরীয়রা</i> নীল নদে পালতোলা নৌকা চালাতে বায়ুশক্তি ব্যবহার করে। <span class="num">দশম শতাব্দীর</span> মধ্যে <i>বায়ু কল (wind mill)</i> শস্য ভাঙা ও পানি তোলায় ব্যবহৃত হয়। <span class="num">১৯২০ সালে</span> ফিনল্যান্ডের প্রকৌশলী <i>সাভোনিয়াস</i> উল্লম্ব অক্ষের রোটর দেন; <span class="num">১৯২৫ সালে</span> ফরাসি প্রকৌশলী <i>জি. এম. ডারিয়াস</i> লিফট-চালিত রোটর নকশা দেন।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <defs><linearGradient id="tl" x1="0" y1="0" x2="1" y2="0">
+     <stop offset="0" stop-color="#7cc4ec"/><stop offset=".33" stop-color="#f2b632"/>
+     <stop offset=".66" stop-color="#6fcf8a"/><stop offset="1" stop-color="#ff7a6b"/>
+   </linearGradient></defs>
+   <line x1="50" y1="175" x2="770" y2="175" stroke="url(#tl)" stroke-width="5" stroke-linecap="round" filter="url(#softGlow)"/>
+   <g font-size="13" fill="#fff">
+     <circle cx="110" cy="175" r="15" fill="#f2b632" filter="url(#glow)"/>
+     <circle cx="110" cy="175" r="24" fill="none" stroke="#f2b632" stroke-width="1.5" opacity=".5"/>
+     <text x="110" y="118" text-anchor="middle" fill="#f2b632" font-size="17" font-weight="700">4000 BC</text>
+     <text x="110" y="142" text-anchor="middle">🇪🇬 মিসর</text>
+     <text x="110" y="210" text-anchor="middle" fill="#a9c4da">নীল নদে পালতোলা</text>
+     <circle cx="280" cy="175" r="15" fill="#7cc4ec" filter="url(#glow)"/>
+     <circle cx="280" cy="175" r="24" fill="none" stroke="#7cc4ec" stroke-width="1.5" opacity=".5"/>
+     <text x="280" y="118" text-anchor="middle" fill="#7cc4ec" font-size="17" font-weight="700">১০ম শতক</text>
+     <text x="280" y="142" text-anchor="middle">Wind mills</text>
+     <text x="280" y="210" text-anchor="middle" fill="#a9c4da">শস্য / পানি তোলা</text>
+     <circle cx="450" cy="175" r="15" fill="#6fcf8a" filter="url(#glow)"/>
+     <circle cx="450" cy="175" r="24" fill="none" stroke="#6fcf8a" stroke-width="1.5" opacity=".5"/>
+     <text x="450" y="118" text-anchor="middle" fill="#6fcf8a" font-size="17" font-weight="700">1920</text>
+     <text x="450" y="142" text-anchor="middle">Savonius</text>
+     <text x="450" y="210" text-anchor="middle" fill="#a9c4da">উল্লম্ব · ড্র্যাগ</text>
+     <circle cx="620" cy="175" r="15" fill="#b48ce8" filter="url(#glow)"/>
+     <circle cx="620" cy="175" r="24" fill="none" stroke="#b48ce8" stroke-width="1.5" opacity=".5"/>
+     <text x="620" y="118" text-anchor="middle" fill="#b48ce8" font-size="17" font-weight="700">1925</text>
+     <text x="620" y="142" text-anchor="middle">Darrieus</text>
+     <text x="620" y="210" text-anchor="middle" fill="#a9c4da">উল্লম্ব · লিফট</text>
+     <circle cx="748" cy="175" r="15" fill="#ff7a6b" filter="url(#glow)"/>
+     <circle cx="748" cy="175" r="24" fill="none" stroke="#ff7a6b" stroke-width="1.5" opacity=".5"/>
+     <text x="748" y="118" text-anchor="middle" fill="#ff7a6b" font-size="17" font-weight="700">আজ</text>
+     <text x="748" y="142" text-anchor="middle">HAWT</text>
+     <text x="748" y="210" text-anchor="middle" fill="#a9c4da">মেগাওয়াট</text>
+   </g>
+   <text x="400" y="300" text-anchor="middle" fill="#a9c4da" font-size="14">৬০০০ বছরের পথচলা — 6000 years</text>
+ </svg>`},
+
+/* ---- 16. GLOBAL WIND ---- */
 {t:"বৈশ্বিক বায়ুপ্রবাহ (Global Wind Pattern)",
  s:"Equator low pressure, subtropical belts, centrifugal deflection",
  d:38, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> বৈশ্বিক স্কেলে <i>নিরক্ষরেখার (Equator)</i> কাছে বেশি উত্তাপে <i>নিম্নচাপ (low pressure)</i> থাকে, তাই <i>উপক্রান্তীয় বায়ু বলয় (subtropical belts)</i> থেকে বাতাস নিরক্ষরেখার দিকে বয়। এছাড়া পৃথিবীর <span class=\"num\">অক্ষীয় ঘূর্ণন (axial rotation)</span> একটি <i>কেন্দ্রবিমুখী বল (centrifugal force)</i> সৃষ্টি করে, যা নিরক্ষীয় বায়ুভরকে উপরের বায়ুমণ্ডলে ঠেলে <i>বিচ্যুতি (deflection)</i> ঘটায়। এই দুটি প্রভাব মিলে বৈশ্বিক বায়ুপ্রবাহের নকশা তৈরি করে — যা স্থানীয় বায়ুর সঙ্গে মিলে টারবাইনের জন্য বাতাস জোগায়।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<defs><radialGradient id="globe" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#2a7fb8"/><stop offset=".7" stop-color="#145184"/><stop offset="1" stop-color="#0a3a5f"/></radialGradient></defs>'+
-   '<circle cx="400" cy="168" r="130" fill="url(#globe)" stroke="#7cc4ec" stroke-width="1.5" filter="url(#softGlow)"/>'+
-   '<ellipse cx="400" cy="168" rx="130" ry="19" fill="none" stroke="#f2b632" stroke-width="2.5" stroke-dasharray="8 6"/>'+
-   '<text x="400" y="204" text-anchor="middle" fill="#f2b632" font-size="14" font-weight="700">নিরক্ষরেখা (Equator)</text>'+
-   '<text x="400" y="222" text-anchor="middle" fill="#ff7a6b" font-size="12">নিম্নচাপ (Low pressure)</text>'+
-   '<ellipse cx="400" cy="88" rx="110" ry="14" fill="none" stroke="#a9c4da" stroke-width="1.8" stroke-dasharray="4 5"/>'+
-   '<ellipse cx="400" cy="248" rx="110" ry="14" fill="none" stroke="#a9c4da" stroke-width="1.8" stroke-dasharray="4 5"/>'+
-   '<text x="400" y="66" text-anchor="middle" fill="#a9c4da" font-size="13">উপক্রান্তীয় বলয় (Subtropical belt)</text>'+
-   '<text x="400" y="278" text-anchor="middle" fill="#a9c4da" font-size="13">উপক্রান্তীয় বলয় (Subtropical belt)</text>'+
-   '<path class="flow" d="M310 110 C330 140 360 152 386 160" fill="none" stroke="#7cc4ec" stroke-width="4" filter="url(#softGlow)"/>'+
-   '<path d="M374 150 L392 162 L376 172 Z" fill="#7cc4ec"/>'+
-   '<path class="flow" d="M490 110 C470 140 440 152 414 160" fill="none" stroke="#7cc4ec" stroke-width="4" filter="url(#softGlow)"/>'+
-   '<path d="M426 150 L408 162 L424 172 Z" fill="#7cc4ec"/>'+
-   '<path class="flow" d="M310 226 C330 196 360 184 386 176" fill="none" stroke="#7cc4ec" stroke-width="4" filter="url(#softGlow)"/>'+
-   '<path d="M374 186 L392 178 L376 168 Z" fill="#7cc4ec"/>'+
-   '<path class="flow" d="M490 226 C470 196 440 184 414 176" fill="none" stroke="#7cc4ec" stroke-width="4" filter="url(#softGlow)"/>'+
-   '<path d="M426 186 L408 178 L424 168 Z" fill="#7cc4ec"/>'+
-   '<path d="M400 32 A154 154 0 0 1 546 88" fill="none" stroke="#b48ce8" stroke-width="3.5"/>'+
-   '<path d="M540 76 L548 92 L530 96 Z" fill="#b48ce8"/>'+
-   '<text x="560" y="58" fill="#b48ce8" font-size="14" font-weight="700">অক্ষীয় ঘূর্ণন</text>'+
-   '<text x="560" y="76" fill="#b48ce8" font-size="13">(Axial rotation)</text>'+
-   '<text x="26" y="170" fill="#a9c4da" font-size="13">কেন্দ্রবিমুখী বল</text>'+
-   '<text x="26" y="188" fill="#a9c4da" font-size="13">(Centrifugal force)</text>'+
-   '<text x="26" y="210" fill="#ff7a6b" font-size="13">→ বায়ুর বিচ্যুতি</text>'+
-   '</svg>'},
+ c:`<span class="mcq-inline">MCQ</span> বৈশ্বিক স্কেলে <i>নিরক্ষরেখার (Equator)</i> কাছে বেশি উত্তাপে <i>নিম্নচাপ (low pressure)</i> থাকে, তাই <i>উপক্রান্তীয় বায়ু বলয় (subtropical belts)</i> থেকে বাতাস নিরক্ষরেখার দিকে বয়। পৃথিবীর <span class="num">অক্ষীয় ঘূর্ণন (axial rotation)</span> একটি <i>কেন্দ্রবিমুখী বল (centrifugal force)</i> সৃষ্টি করে, যা নিরক্ষীয় বায়ুভরকে উপরে ঠেলে <i>বিচ্যুতি (deflection)</i> ঘটায়।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <circle cx="400" cy="168" r="130" fill="url(#globe)" stroke="#7cc4ec" stroke-width="1.5" filter="url(#softGlow)"/>
+   <g fill="#3d7a3a" opacity=".7">
+     <path d="M320 100 Q340 90 360 100 L365 130 Q345 140 325 130 Z"/>
+     <path d="M410 130 Q440 120 470 135 L475 175 Q445 185 415 175 Z"/>
+     <path d="M330 200 Q360 190 380 205 L375 240 Q345 245 325 230 Z"/>
+     <path d="M450 210 Q480 200 505 215 L500 245 Q470 250 448 240 Z"/>
+   </g>
+   <ellipse cx="400" cy="168" rx="130" ry="20" fill="none" stroke="#f2b632" stroke-width="2.5" stroke-dasharray="8 6"/>
+   <text x="400" y="205" text-anchor="middle" fill="#f2b632" font-size="13" font-weight="700">নিরক্ষরেখা (Equator)</text>
+   <text x="400" y="222" text-anchor="middle" fill="#ff7a6b" font-size="11">↓ নিম্নচাপ (Low P)</text>
+   <ellipse cx="400" cy="88" rx="112" ry="14" fill="none" stroke="#a9c4da" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <ellipse cx="400" cy="248" rx="112" ry="14" fill="none" stroke="#a9c4da" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <text x="400" y="66" text-anchor="middle" fill="#a9c4da" font-size="12">উপক্রান্তীয় বলয়</text>
+   <text x="400" y="276" text-anchor="middle" fill="#a9c4da" font-size="12">উপক্রান্তীয় বলয়</text>
+   <path class="flow" d="M310 110 C330 140 360 152 386 160" fill="none" stroke="#7cc4ec" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M374 150 L394 163 L376 174 Z" fill="#7cc4ec"/>
+   <path class="flow" d="M490 110 C470 140 440 152 414 160" fill="none" stroke="#7cc4ec" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M426 150 L406 163 L424 174 Z" fill="#7cc4ec"/>
+   <path class="flow" d="M310 226 C330 196 360 184 386 176" fill="none" stroke="#7cc4ec" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M374 186 L394 178 L376 168 Z" fill="#7cc4ec"/>
+   <path class="flow" d="M490 226 C470 196 440 184 414 176" fill="none" stroke="#7cc4ec" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M426 186 L406 178 L424 168 Z" fill="#7cc4ec"/>
+   <path d="M400 32 A154 154 0 0 1 546 88" fill="none" stroke="#b48ce8" stroke-width="3.5"/>
+   <path d="M540 76 L548 94 L528 98 Z" fill="#b48ce8"/>
+   <text x="560" y="56" fill="#b48ce8" font-size="13" font-weight="700">অক্ষীয় ঘূর্ণন</text>
+   <text x="24" y="168" fill="#a9c4da" font-size="12" font-weight="700">কেন্দ্রবিমুখী বল</text>
+   <text x="24" y="186" fill="#a9c4da" font-size="11">(Centrifugal)</text>
+   <text x="24" y="208" fill="#ff7a6b" font-size="12" font-weight="700">→ বায়ুর বিচ্যুতি</text>
+ </svg>`},
 
-/* 4 */
-{t:"অ্যারোডাইনামিক ক্রিয়া (Aerodynamic Operation)",
- s:"Airfoil cross-section → pressure difference → lift → rotation",
- d:40, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>অ্যারোডাইনামিকস (aerodynamics)</i> হলো বাতাসের মধ্য দিয়ে কঠিন বস্তুর চলাচল সংক্রান্ত বিদ্যা — এটি এয়ারফয়েল ও বাতাসের <i>আপেক্ষিক গতি (relative motion)</i> ব্যাখ্যা করে। <i>এয়ারফয়েল (airfoil)</i> হলো ব্লেডের <i>প্রস্থচ্ছেদ (cross-section)</i>। বাতাস ওপরের বাঁকা পিঠে বেশি পথ পাড়ি দেয় → ওপরে <i>নিম্নচাপ (low pressure)</i>, নিচে <i>উচ্চচাপ (high pressure)</i>। এই চাপের পার্থক্যই <i>লিফট (lift)</i> বল সৃষ্টি করে, যা <i>হাব (hub)</i>-কে কেন্দ্র করে ব্লেডকে ঘোরায় — বাতাসের রৈখিক গতিশক্তি ঘূর্ণনশক্তিতে রূপান্তরিত হয়।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<defs><linearGradient id="airGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3f9ff"/><stop offset="1" stop-color="#c9dced"/></linearGradient></defs>'+
-   '<path class="flow" d="M20 108 C200 108 260 76 420 88 S700 118 780 120" fill="none" stroke="#7cc4ec" stroke-width="3"/>'+
-   '<path class="flow" d="M20 216 C250 226 420 226 780 210" fill="none" stroke="#7cc4ec" stroke-width="3"/>'+
-   '<path d="M250 175 C300 112 430 108 600 168 C440 196 320 196 250 175 Z" fill="url(#airGrad)" stroke="#8aa9c2" stroke-width="1"/>'+
-   '<path d="M250 175 C320 196 440 196 600 168" fill="none" stroke="#8aa9c2" stroke-width="1.5"/>'+
-   '<text x="316" y="70" fill="#7cc4ec" font-size="17" font-weight="700">নিম্নচাপ (Low pressure)</text>'+
-   '<text x="316" y="252" fill="#ff7a6b" font-size="17" font-weight="700">উচ্চচাপ (High pressure)</text>'+
-   '<g class="pop"><line x1="420" y1="140" x2="420" y2="36" stroke="#6fcf8a" stroke-width="6" filter="url(#glow)"/>'+
-   '<path d="M404 52 L420 20 L436 52 Z" fill="#6fcf8a"/>'+
-   '<text x="440" y="42" fill="#6fcf8a" font-size="20" font-weight="700">লিফট (Lift)</text></g>'+
-   '<g class="pop"><line x1="600" y1="168" x2="700" y2="168" stroke="#f2b632" stroke-width="6"/>'+
-   '<path d="M688 154 L716 168 L688 182 Z" fill="#f2b632"/>'+
-   '<text x="598" y="200" fill="#f2b632" font-size="18" font-weight="700">ড্র্যাগ (Drag)</text></g>'+
-   '<text x="30" y="58" fill="#a9c4da" font-size="14">বাতাসের প্রবাহ (Wind flow) →</text>'+
-   '<g opacity=".5"><circle r="3" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite" path="M250,175 C300,112 430,108 600,168"/></circle></g>'+
-   '<text x="400" y="310" text-anchor="middle" fill="#a9c4da" font-size="14">লিফট হাবকে কেন্দ্র করে ঘোরায় → বিদ্যুৎ (Lift drives rotation about hub)</text>'+
-   '</svg>'},
-
-/* 5 */
-{t:"এয়ারফয়েলের পরিভাষা (Airfoil Terminology)",
- s:"Leading/trailing edge, chord, camber, mean line, angle of attack",
- d:44, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>লিডিং এজ (leading edge)</i> — ব্লেডের সামনের প্রান্ত, বাতাসের দিকে। <i>ট্রেইলিং এজ (trailing edge)</i> — পেছনের প্রান্ত। <i>কর্ড লাইন (chord line)</i> — লিডিং এজ ও ট্রেইলিং এজের সংযোগকারী সরলরেখা। <i>মিন লাইন (mean line)</i> — ওপর ও নিচের পৃষ্ঠ থেকে সমদূরবর্তী রেখা। <span class=\"num\">ক্যাম্বার (camber)</span> — মিন লাইন ও কর্ড লাইনের মধ্যবর্তী <b>সর্বোচ্চ দূরত্ব</b> (বক্রতার মাপ)। <i>অ্যাঙ্গেল অব অ্যাটাক (angle of attack)</i> — আপেক্ষিক বাতাসপ্রবাহ ও কর্ড লাইনের মধ্যবর্তী কোণ।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<path d="M170 180 C215 112 400 108 610 172 C420 206 230 206 170 180 Z" fill="url(#airGrad)" stroke="#8aa9c2" stroke-width="1"/>'+
-   '<line x1="170" y1="180" x2="610" y2="172" stroke="#f2b632" stroke-width="2.5" stroke-dasharray="7 5"/>'+
-   '<path d="M170 180 C250 146 420 144 610 172" fill="none" stroke="#6fcf8a" stroke-width="2.5" stroke-dasharray="7 5"/>'+
-   '<line x1="360" y1="180" x2="360" y2="145" stroke="#b48ce8" stroke-width="3"/>'+
-   '<circle cx="360" cy="145" r="4" fill="#b48ce8"/><circle cx="360" cy="180" r="4" fill="#f2b632"/>'+
-   '<text x="372" y="146" fill="#b48ce8" font-size="15" font-weight="700">Camber = সর্বোচ্চ দূরত্ব</text>'+
-   '<text x="200" y="150" fill="#6fcf8a" font-size="15">Mean line</text>'+
-   '<text x="420" y="200" fill="#f2b632" font-size="15">Chord line</text>'+
-   '<circle cx="170" cy="180" r="6" fill="#ff7a6b"/><circle cx="170" cy="180" r="10" fill="none" stroke="#ff7a6b" stroke-width="1.5" opacity=".5"/>'+
-   '<text x="20" y="236" fill="#ff7a6b" font-size="15" font-weight="700">Leading edge</text>'+
-   '<text x="20" y="254" fill="#ff7a6b" font-size="13">(লিডিং এজ)</text>'+
-   '<line x1="120" y1="232" x2="166" y2="190" stroke="#ff7a6b" stroke-width="1.5"/>'+
-   '<circle cx="610" cy="172" r="6" fill="#7cc4ec"/><circle cx="610" cy="172" r="10" fill="none" stroke="#7cc4ec" stroke-width="1.5" opacity=".5"/>'+
-   '<text x="638" y="150" fill="#7cc4ec" font-size="15" font-weight="700">Trailing edge</text>'+
-   '<text x="638" y="168" fill="#7cc4ec" font-size="13">(ট্রেইলিং এজ)</text>'+
-   '<text x="300" y="100" fill="#a9c4da" font-size="13">Upper camber</text>'+
-   '<text x="300" y="230" fill="#a9c4da" font-size="13">Lower camber</text>'+
-   '<line x1="60" y1="272" x2="240" y2="240" stroke="#7cc4ec" stroke-width="4"/>'+
-   '<path d="M228 232 L252 240 L230 250 Z" fill="#7cc4ec"/>'+
-   '<text x="40" y="296" fill="#7cc4ec" font-size="14">Relative wind (আপেক্ষিক বাতাস)</text>'+
-   '<path d="M240 240 A90 90 0 0 1 300 236" fill="none" stroke="#f2b632" stroke-width="2.5"/>'+
-   '<text x="256" y="278" fill="#f2b632" font-size="14" font-weight="700">α = angle of attack</text>'+
-   '</svg>'},
-
-/* 6 */
-{t:"ড্র্যাগ ও লিফট (Drag & Lift)",
- s:"Lift : Drag ratio ≈ 30 : 1 for good airfoil",
+/* ---- 17. SAVONIUS ---- */
+{t:"সাভোনিয়াস রোটর (Savonius Rotor)",
+ s:"Finland 1920 · drag type · self-starting · high solidity · water pumping",
  d:42, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>ড্র্যাগ (drag)</i> — প্রবাহের দিক বরাবর বাধা। <i>লিফট (lift)</i> — ড্র্যাগের সঙ্গে লম্বভাবে কাজ করা বল। <i>স্ট্রিমলাইনড (streamlined)</i> বস্তুতে ড্র্যাগ কম, <i>ভোঁতা (blunt)</i> বস্তুতে বেশি। <span class=\"num\">ভালো এয়ারফয়েলে লিফট ড্র্যাগের প্রায় ৩০ গুণ</span> হতে পারে — তাই নকশার মূল লক্ষ্য <i>lift-to-drag ratio</i> সর্বোচ্চ করা। স্ট্রিমলাইনড বস্তুর ওপর দিয়ে বাতাস দীর্ঘ পথ যায় → চাপের পার্থক্য → লিফট উৎপন্ন হয়। মনে রাখবেন, লিফট উৎপন্ন হলে কিছু ড্র্যাগ সবসময়ই তৈরি হয়।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<rect x="10" y="10" width="380" height="320" rx="12" fill="#0e2540" stroke="#ff7a6b" stroke-width="1.5" opacity=".95"/>'+
-   '<rect x="410" y="10" width="380" height="320" rx="12" fill="#0e2540" stroke="#6fcf8a" stroke-width="1.5"/>'+
-   '<text x="200" y="42" text-anchor="middle" fill="#ff7a6b" font-size="17" font-weight="700">ভোঁতা বস্তু (Blunt body)</text>'+
-   '<text x="600" y="42" text-anchor="middle" fill="#6fcf8a" font-size="17" font-weight="700">স্ট্রিমলাইনড এয়ারফয়েল</text>'+
-   '<path d="M120 130 q40 -34 80 -6 q34 24 26 62 q-6 40 -44 44 q-46 4 -60 -34 q-12 -32 -2 -66 z" fill="#c9dced" stroke="#8aa9c2"/>'+
-   '<line x1="40" y1="170" x2="112" y2="170" stroke="#7cc4ec" stroke-width="4"/>'+
-   '<path d="M100 160 L124 170 L100 180 Z" fill="#7cc4ec"/>'+
-   '<line x1="40" y1="270" x2="300" y2="270" stroke="#ff7a6b" stroke-width="6"/>'+
-   '<path d="M288 256 L316 270 L288 284 Z" fill="#ff7a6b"/>'+
-   '<text x="190" y="304" fill="#ff7a6b" font-size="15" font-weight="700">ড্র্যাগ বড় (large D)</text>'+
-   '<line x1="230" y1="230" x2="230" y2="150" stroke="#6fcf8a" stroke-width="5"/>'+
-   '<path d="M216 164 L230 136 L244 164 Z" fill="#6fcf8a"/>'+
-   '<text x="248" y="150" fill="#6fcf8a" font-size="15">লিফট ছোট</text>'+
-   '<path d="M470 180 C510 122 620 118 740 168 C630 198 540 200 470 180 Z" fill="url(#airGrad)" stroke="#8aa9c2"/>'+
-   '<line x1="430" y1="140" x2="466" y2="168" stroke="#7cc4ec" stroke-width="4"/>'+
-   '<path d="M456 156 L482 168 L456 180 Z" fill="#7cc4ec"/>'+
-   '<line x1="600" y1="168" x2="700" y2="168" stroke="#ff7a6b" stroke-width="5"/>'+
-   '<path d="M688 155 L716 168 L688 181 Z" fill="#ff7a6b"/>'+
-   '<text x="600" y="196" fill="#ff7a6b" font-size="14">ড্র্যাগ ছোট</text>'+
-   '<line x1="600" y1="160" x2="600" y2="70" stroke="#6fcf8a" stroke-width="7" filter="url(#glow)"/>'+
-   '<path d="M585 86 L600 56 L615 86 Z" fill="#6fcf8a"/>'+
-   '<text x="622" y="70" fill="#6fcf8a" font-size="17" font-weight="700">লিফট বড়</text>'+
-   '<text x="200" y="290" text-anchor="middle" fill="#a9c4da" font-size="14">Lift : Drag ≈ 1 : 1</text>'+
-   '<text x="600" y="290" text-anchor="middle" fill="#ffd24a" font-size="15" font-weight="700">Lift : Drag ≈ 30 : 1 ★</text>'+
-   '</svg>'},
+ c:`<span class="mcq-inline">MCQ</span> <span class="num">১৯২০ সালে</span> ফিনল্যান্ডের প্রকৌশলী <i>সাভোনিয়াস</i> তৈরি করেন। বাতাসের দিক যেদিকেই হোক, দুই পিঠের চাপের পার্থক্যে রোটর ঘোরে। <i>স্ব-চালু (self-starting)</i>, চালিকাশক্তি প্রধানত <span class="num">ড্র্যাগ ধরনের (drag type)</span>। <i>সলিডিটি</i> বেশি, তাই <i>স্টার্টিং টর্ক</i> বেশি — <span class="num">পানি তোলার (water pumping)</span> জন্য বিশেষ উপযোগী।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <text x="400" y="30" text-anchor="middle" fill="#ffd24a" font-size="16" font-weight="700">Savonius Rotor — Finland, 1920 · drag type</text>
+   ${savonius(334, 180, 1.0, 1.5)}
+   <path class="flow" d="M60 180 L270 180" stroke="#7cc4ec" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M258 168 L286 180 L258 192 Z" fill="#7cc4ec"/>
+   <path class="flow" d="M60 140 L260 155" stroke="#7cc4ec" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+   <path class="flow" d="M60 220 L260 205" stroke="#7cc4ec" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+   <text x="40" y="160" fill="#7cc4ec" font-size="11" font-weight="700">বাতাস</text>
+   <text x="40" y="174" fill="#7cc4ec" font-size="11" font-weight="700">যেকোনো</text>
+   <text x="40" y="188" fill="#7cc4ec" font-size="11" font-weight="700">দিক</text>
+   <g font-size="14" font-weight="700">
+     <text x="500" y="100" fill="#6fcf8a">✓ স্ব-চালু (self-starting)</text>
+     <text x="500" y="132" fill="#6fcf8a">✓ ড্র্যাগ চালিত (drag type)</text>
+     <text x="500" y="164" fill="#6fcf8a">✓ বেশি সলিডিটি → বেশি টর্ক</text>
+     <text x="500" y="196" fill="#ffd24a">→ পানি তোলার জন্য আদর্শ ★</text>
+     <text x="500" y="234" fill="#a9c4da" font-size="12" font-weight="400">তবে দক্ষতা কম (VAWT)</text>
+   </g>
+   <text x="400" y="326" text-anchor="middle" fill="#a9c4da" font-size="12">যেকোনো দিকের বাতাসে ঘোরে · উচ্চ স্টার্টিং টর্ক</text>
+ </svg>`},
 
-/* 7 */
-{t:"বাতাস থেকে শক্তি আহরণ (Wind Energy Extraction)",
- s:"Stream tube, mass flow, wake and pressure drop",
- d:40, mcq:false,
- c:"<i>টারবাইন</i> বাতাসের <i>গতিশক্তি</i> ঘূর্ণনশক্তিতে রূপান্তর করে, ফলে বাতাসের গতি কমে যায়। ধরা হয় কেবল রোটরের ভেতর দিয়ে যাওয়া বায়ুভরই প্রভাবিত হয় এবং তা একটি কাল্পনিক নলাকার সীমানার (<i>stream tube</i>) ভেতরে থাকে। রোটরের পেছনে তৈরি হয় বিশৃঙ্খল বাতাসের ছায়া — <i>ওয়েক (wake)</i>। <i>স্থির চাপে (static pressure)</i> রোটরে হঠাৎ পতন ঘটে; ওয়েক অঞ্চলে চাপ বায়ুমণ্ডলীয় চাপের নিচে থাকে এবং বহু দূরে গিয়ে আবার স্বাভাবিক হয়। বায়ু <i>অসংকোচনীয় (incompressible)</i> ধরা হয় — তাই প্রবাহ রোটরের কাছে সংকুচিত হয় কিন্তু ভরপ্রবাহ <b>ṁ = ρ A Vb</b> অপরিবর্তিত থাকে।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<path d="M60 92 C220 96 280 138 300 158" fill="none" stroke="#7cc4ec" stroke-width="3"/>'+
-   '<path d="M300 158 C380 150 460 118 640 96" fill="none" stroke="#7cc4ec" stroke-width="3"/>'+
-   '<path d="M60 250 C220 246 280 204 300 184" fill="none" stroke="#7cc4ec" stroke-width="3"/>'+
-   '<path d="M300 184 C380 192 460 224 640 246" fill="none" stroke="#7cc4ec" stroke-width="3"/>'+
-   '<path class="flow" d="M60 130 L290 160" stroke="#f2b632" stroke-width="3.5" fill="none"/>'+
-   '<path class="flow" d="M320 172 L620 172" stroke="#ff7a6b" stroke-width="3.5" fill="none"/>'+
-   '<ellipse cx="300" cy="171" rx="14" ry="46" fill="none" stroke="#f3f9ff" stroke-width="3"/>'+
-   '<g transform="translate(300,171)"><g class="spin slow"><g transform="scale(0.5)">'+B+'/>'+B+' transform="rotate(120)"/>'+B+' transform="rotate(240)"/></g><circle r="5" fill="url(#hubGrad)"/></g></g>'+
-   '<text x="120" y="76" fill="#7cc4ec" font-size="15" font-weight="700">মুক্ত বাতাস Vu (Free wind)</text>'+
-   '<text x="300" y="244" text-anchor="middle" fill="#f3f9ff" font-size="14">রোটর (Rotor) Vb</text>'+
-   '<text x="560" y="70" fill="#ff7a6b" font-size="15" font-weight="700">ওয়েক Vd (Wake)</text>'+
-   '<text x="430" y="212" fill="#ff7a6b" font-size="13">গতি কমে যায় →</text>'+
-   '<line x1="660" y1="140" x2="660" y2="200" stroke="#b48ce8" stroke-width="4"/>'+
-   '<path d="M646 190 L660 216 L674 190 Z" fill="#b48ce8"/>'+
-   '<text x="672" y="176" fill="#b48ce8" font-size="14" font-weight="700">চাপ পতন Δp</text>'+
-   '<text x="400" y="306" text-anchor="middle" fill="#a9c4da" font-size="14">ভরপ্রবাহ অপরিবর্তিত: ṁ = ρ A Vb</text>'+
-   '</svg>'},
+/* ---- 18. DARRIEUS ---- */
+{t:"ডারিয়াস রোটর (Darrieus Rotor)",
+ s:"France 1925 · lift driven · egg-beater · ground mounted",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> <i>ডারিয়াস রোটরে</i> ২–৩টি সরু বাঁকা ব্লেড — দেখতে <span class="num">ডিম ফেটানোর যন্ত্রের (egg beater)</span> মতো। দুই প্রান্ত একটি <i>উল্লম্ব শ্যাফটে</i> যুক্ত। সুবিধা — <span class="num">মাটির কাছেই বসানো যায়</span>, টাওয়ার খরচ বাঁচে। চালিকাশক্তি <span class="num">লিফট</span>; <span class="num">১৯২৫ সালে</span> ফরাসি প্রকৌশলী <i>জি. এম. ডারিয়াস</i> নকশা করেন; <i>বিকেন্দ্রীভূত বিদ্যুৎ উৎপাদনে</i> ব্যবহৃত।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <text x="400" y="28" text-anchor="middle" fill="#ffd24a" font-size="16" font-weight="700">Darrieus Rotor — France, 1925 · lift type</text>
+   <line x1="220" y1="48" x2="440" y2="48" stroke="#a9c4da" stroke-width="1.5"/>
+   <text x="200" y="52" text-anchor="end" fill="#a9c4da" font-size="11">Support stay wire</text>
+   ${darrieus(334, 175, 1.05, 5)}
+   <rect x="295" y="252" width="70" height="52" rx="6" fill="url(#coolGrad)" stroke="#0f2a43" stroke-width="1.5" filter="url(#dropShadow)"/>
+   <text x="330" y="275" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">GEN</text>
+   <text x="330" y="293" text-anchor="middle" fill="#eaf4fb" font-size="10">on ground</text>
+   <text x="470" y="150" fill="#ffd24a" font-size="13" font-weight="700">Airfoil blades</text>
+   <line x1="466" y1="146" x2="400" y2="120" stroke="#ffd24a" stroke-width="1"/>
+   <text x="470" y="200" fill="#7cc4ec" font-size="13" font-weight="700">Vertical shaft</text>
+   <line x1="466" y1="196" x2="336" y2="180" stroke="#7cc4ec" stroke-width="1"/>
+   <g font-size="14" font-weight="700">
+     <text x="30" y="170" fill="#6fcf8a">✓ টাওয়ার খরচ বাঁচে ★</text>
+     <text x="30" y="194" fill="#6fcf8a">✓ লিফট চালিত</text>
+     <text x="30" y="218" fill="#6fcf8a">✓ যেকোনো দিকের বাতাস</text>
+     <text x="30" y="242" fill="#6fcf8a">✓ মাটির কাছে</text>
+     <text x="30" y="274" fill="#a9c4da" font-size="12" font-weight="400">→ decentralized electricity</text>
+   </g>
+ </svg>`},
 
-/* 8 */
-{t:"গাণিতিক বিশ্লেষণ (Mathematical Derivation)",
- s:"From KE to Vb = (Vu + Vd)/2 — the key result",
+/* ---- 19. AIRFOIL TERMINOLOGY ---- */
+{t:"এয়ারফয়েলের পরিভাষা (Airfoil Terminology)",
+ s:"Leading/trailing edge · chord · camber · mean line · angle of attack",
  d:44, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> উজানে বেগ Vu, ব্লেডে Vb, ভাটিতে Vd, ক্ষেত্রফল A, ঘনত্ব ρ, ভরপ্রবাহ ṁ। <b>KE = ½ ṁ Vb² = ½ ρ A Vb³</b>। রোটরে বল <b>F = (Pu−Pd)·A = ṁ(Vu−Vd)</b>। বার্নোলির (Bernoulli) সমীকরণ থেকে <b>Pu − Pd = ½ρ(Vu²−Vd²)</b>। এই সমীকরণগুলো মিলিয়ে সবচেয়ে গুরুত্বপূর্ণ ফল — <b>Vb = (Vu + Vd) / 2</b> — অর্থাৎ ব্লেডে বাতাসের গতি উজান ও ভাটির বেগের <i>গড়</i>। এটিই পরবর্তী বেটজ সীমা নির্ণয়ের ভিত্তি।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<g fill="#f3f9ff" font-size="20" text-anchor="middle">'+
-   '<text x="400" y="50">KE = ½ ṁ Vb²   ,   ṁ = ρ A Vb</text>'+
-   '<text x="400" y="94" fill="#f2b632" font-weight="700">KE = ½ ρ A Vb³   … (7.1)</text>'+
-   '<text x="400" y="140" fill="#7cc4ec">F = (Pu − Pd) A = ṁ(Vu − Vd)   … (7.2)–(7.3)</text>'+
-   '<text x="400" y="184" fill="#7cc4ec" font-size="18">P + ½ρVu² = Pu + ½ρVb²   … (7.4)</text>'+
-   '<text x="400" y="212" fill="#7cc4ec" font-size="18">Pd + ½ρVb² = P + ½ρVd²   … (7.5)</text>'+
-   '<text x="400" y="252" fill="#6fcf8a">Pu − Pd = ½ρ(Vu² − Vd²)   … (7.6)</text>'+
-   '<text x="400" y="304" fill="#ffd24a" font-size="24" font-weight="700">⇒ Vb = (Vu + Vd) / 2   ★</text>'+
-   '</g></svg>'},
+ c:`<span class="mcq-inline">MCQ</span> <i>লিডিং এজ</i> — সামনের প্রান্ত। <i>ট্রেইলিং এজ</i> — পেছনের প্রান্ত। <i>কর্ড লাইন</i> — এই দুই প্রান্তের সংযোগকারী রেখা। <i>মিন লাইন</i> — ওপর-নিচের পৃষ্ঠ থেকে সমদূরবর্তী রেখা। <span class="num">ক্যাম্বার</span> — মিন লাইন ও কর্ড লাইনের <b>সর্বোচ্চ দূরত্ব</b> (বক্রতার মাপ)। <i>অ্যাঙ্গেল অব অ্যাটাক</i> — আপেক্ষিক বাতাসপ্রবাহ ও কর্ড লাইনের মধ্যবর্তী কোণ।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <path d="M170 180 C215 112 400 108 610 172 C420 206 230 206 170 180 Z" fill="url(#airGrad)" stroke="#7a9ab5" stroke-width="1.2" filter="url(#dropShadow)"/>
+   <line x1="170" y1="180" x2="610" y2="172" stroke="#f2b632" stroke-width="2.5" stroke-dasharray="7 5"/>
+   <text x="440" y="200" fill="#f2b632" font-size="13" font-weight="700">Chord line</text>
+   <path d="M170 180 C250 146 420 144 610 172" fill="none" stroke="#6fcf8a" stroke-width="2.5" stroke-dasharray="7 5"/>
+   <text x="200" y="150" fill="#6fcf8a" font-size="13" font-weight="700">Mean line</text>
+   <line x1="360" y1="180" x2="360" y2="145" stroke="#b48ce8" stroke-width="3"/>
+   <circle cx="360" cy="145" r="5" fill="#b48ce8"/><circle cx="360" cy="180" r="5" fill="#f2b632"/>
+   <text x="372" y="140" fill="#b48ce8" font-size="13" font-weight="700">Camber ★</text>
+   <text x="372" y="156" fill="#b48ce8" font-size="10">max dist (mean↔chord)</text>
+   <circle cx="170" cy="180" r="7" fill="#ff7a6b"/>
+   <circle cx="170" cy="180" r="12" fill="none" stroke="#ff7a6b" stroke-width="1.5" opacity=".5"/>
+   <text x="30" y="236" fill="#ff7a6b" font-size="13" font-weight="700">Leading edge</text>
+   <text x="30" y="252" fill="#ff7a6b" font-size="11">(সামনের প্রান্ত)</text>
+   <line x1="140" y1="232" x2="166" y2="190" stroke="#ff7a6b" stroke-width="1.5"/>
+   <circle cx="610" cy="172" r="7" fill="#7cc4ec"/>
+   <circle cx="610" cy="172" r="12" fill="none" stroke="#7cc4ec" stroke-width="1.5" opacity=".5"/>
+   <text x="630" y="150" fill="#7cc4ec" font-size="13" font-weight="700">Trailing edge</text>
+   <text x="630" y="166" fill="#7cc4ec" font-size="11">(পেছনের প্রান্ত)</text>
+   <line x1="60" y1="272" x2="240" y2="240" stroke="#7cc4ec" stroke-width="4"/>
+   <path d="M228 232 L252 240 L230 250 Z" fill="#7cc4ec"/>
+   <text x="40" y="294" fill="#7cc4ec" font-size="13" font-weight="700">Relative wind</text>
+   <text x="40" y="310" fill="#7cc4ec" font-size="11">(আপেক্ষিক বাতাস)</text>
+   <path d="M240 240 A90 90 0 0 1 300 236" fill="none" stroke="#f2b632" stroke-width="2.5"/>
+   <text x="256" y="278" fill="#f2b632" font-size="13" font-weight="700">α = angle of attack</text>
+ </svg>`},
 
-/* 9 */
-{t:"বেটজ সীমা (The Betz Limit) ★",
- s:"Pmax = 8/27 ρAV³ = 0.593 × total; Vd = Vu/3",
+/* ---- 20. STREAM TUBE ---- */
+{t:"স্ট্রিম টিউব (Stream Tube) — শক্তি আহরণ",
+ s:"Free wind Vu → rotor Vb → wake Vd; mass flow constant",
+ d:40, mcq:false,
+ c:`<i>টারবাইন</i> বাতাসের <i>গতিশক্তি</i> ঘূর্ণনশক্তিতে রূপান্তর করে, ফলে বাতাসের গতি কমে। ধরা হয় কেবল রোটরের ভেতর দিয়ে যাওয়া বায়ুভরই প্রভাবিত হয়, তা একটি কাল্পনিক নলাকার <i>স্ট্রিম টিউব (stream tube)</i>-এ থাকে — উজানে ও ভাটিতে বর্ধিত। রোটরের পেছনে তৈরি হয় <i>ওয়েক (wake)</i>। বায়ু <i>অসংকোচনীয় (incompressible)</i> ধরা হয় — ভরপ্রবাহ <b>ṁ = ρ A Vb</b> অপরিবর্তিত থাকে।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <path d="M60 92 C220 96 280 138 300 158 C380 150 460 118 700 96" fill="none" stroke="#7cc4ec" stroke-width="3" stroke-linecap="round"/>
+   <path d="M60 250 C220 246 280 204 300 184 C380 192 460 224 700 246" fill="none" stroke="#7cc4ec" stroke-width="3" stroke-linecap="round"/>
+   <path class="flow" d="M60 130 L290 160" stroke="#f2b632" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+   <path class="flow" d="M320 172 L680 172" stroke="#ff7a6b" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+   <ellipse cx="300" cy="171" rx="14" ry="46" fill="none" stroke="#f3f9ff" stroke-width="3" stroke-dasharray="3 3"/>
+   <g transform="translate(300,171)">
+     <g>
+       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="4s" repeatCount="indefinite"/>
+       <rect x="-3" y="-40" width="6" height="40" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5"/>
+       <rect x="-3" y="-40" width="6" height="40" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5" transform="rotate(120)"/>
+       <rect x="-3" y="-40" width="6" height="40" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5" transform="rotate(240)"/>
+     </g>
+     <circle r="6" fill="url(#hubGrad)" filter="url(#dropShadow)"/>
+   </g>
+   <text x="100" y="76" fill="#ffd24a" font-size="15" font-weight="700">Free wind Vu</text>
+   <text x="100" y="92" fill="#a9c4da" font-size="11">(fast)</text>
+   <text x="300" y="244" text-anchor="middle" fill="#f3f9ff" font-size="14" font-weight="700">Rotor Vb</text>
+   <text x="580" y="70" fill="#ff7a6b" font-size="15" font-weight="700">Wake Vd</text>
+   <text x="580" y="86" fill="#a9c4da" font-size="11">(slower, wider)</text>
+   <text x="430" y="212" fill="#ff7a6b" font-size="13">গতি কমে যায় →</text>
+   <text x="400" y="306" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">ভরপ্রবাহ অপরিবর্তিত: ṁ = ρ · A · Vb</text>
+ </svg>`},
+
+/* ---- 21. WAKE RECOVERY ---- */
+{t:"ওয়েক রিকভারি ও চাপ পতন (Wake Recovery & Pressure Drop)",
+ s:"Momentum from faster surroundings re-accelerates the wake; static pressure drops at rotor",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> রোটরের পেছনে বাতাসের গতি কমে একটি <b>ওয়েক (wake)</b> তৈরি হয়। ভাটিতে ওয়েকের ধীরগতির বাতাস চারপাশের দ্রুতগতির বাতাসের সঙ্গে মিথস্ক্রিয়া করে — <b>ভরবেগ (momentum)</b> দ্রুত বাতাস থেকে ধীর ওয়েকে স্থানান্তরিত হয়, ফলে ওয়েকের গতি ধীরে ধীরে বাড়ে। এই প্রক্রিয়াকে <b>ওয়েক রিকভারি (wake recovery)</b> বলে।<br><br><b>চাপ:</b> রোটরে <i>স্থির চাপে</i> তীক্ষ্ণ পতন; ওয়েক অঞ্চলে চাপ বায়ুমণ্ডলীয় চাপের নিচে, বহু দূরে গিয়ে আবার বায়ুমণ্ডলীয় চাপে ফিরে আসে — এই চাপ বৃদ্ধি ঘটে <i>গতিশক্তির খরচে</i>, তাই গতি আরও কমে।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="6" y="6" width="388" height="328" rx="12" fill="#0d2842" stroke="#ffd24a" stroke-width="1"/>
+   <rect x="406" y="6" width="388" height="328" rx="12" fill="#0d2842" stroke="#7cc4ec" stroke-width="1"/>
+   <text x="200" y="32" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">Wind Speed — Wake Recovery</text>
+   <text x="600" y="32" text-anchor="middle" fill="#7cc4ec" font-size="14" font-weight="700">Static Pressure</text>
+   <line x1="40" y1="290" x2="360" y2="290" stroke="#a9c4da" stroke-width="2"/>
+   <line x1="40" y1="290" x2="40" y2="60" stroke="#a9c4da" stroke-width="2"/>
+   <path d="M40 110 Q120 130 200 180 Q260 240 300 250 Q340 235 360 200" fill="none" stroke="#ffd24a" stroke-width="3" filter="url(#softGlow)"/>
+   <circle cx="200" cy="180" r="5" fill="#f3f9ff" stroke="#7cc4ec" stroke-width="1.5"/>
+   <text x="200" y="170" text-anchor="middle" fill="#a9c4da" font-size="10" font-weight="700">Rotor</text>
+   <text x="300" y="270" text-anchor="middle" fill="#ff7a6b" font-size="11" font-weight="700">wake min</text>
+   <text x="60" y="80" fill="#7cc4ec" font-size="12" font-weight="700">Vu</text>
+   <text x="350" y="185" fill="#ff7a6b" font-size="12" font-weight="700">Vd</text>
+   <text x="32" y="175" transform="rotate(-90 32 175)" fill="#a9c4da" font-size="11">Speed</text>
+   <text x="200" y="312" text-anchor="middle" fill="#6fcf8a" font-size="11" font-weight="700">মোমেন্টাম → গতি বাড়ে</text>
+   <line x1="440" y1="290" x2="760" y2="290" stroke="#a9c4da" stroke-width="2"/>
+   <line x1="440" y1="290" x2="440" y2="60" stroke="#a9c4da" stroke-width="2"/>
+   <line x1="440" y1="170" x2="760" y2="170" stroke="#a9c4da" stroke-width="1" stroke-dasharray="4 4"/>
+   <path d="M440 170 Q520 160 570 140 L580 140 L580 260 Q620 260 680 240 Q740 220 760 170" fill="none" stroke="#7cc4ec" stroke-width="3" filter="url(#softGlow)"/>
+   <text x="470" y="164" fill="#a9c4da" font-size="10">ambient Patm</text>
+   <text x="570" y="130" fill="#ff7a6b" font-size="11" font-weight="700">Δp drop</text>
+   <line x1="580" y1="140" x2="580" y2="260" stroke="#ff7a6b" stroke-width="1.5" stroke-dasharray="3 2"/>
+   <text x="600" y="205" fill="#a9c4da" font-size="11" font-weight="700">wake region</text>
+   <text x="434" y="175" transform="rotate(-90 434 175)" fill="#a9c4da" font-size="11">Pressure</text>
+   <text x="600" y="312" text-anchor="middle" fill="#ff7a6b" font-size="11" font-weight="700">চাপ পুনরুদ্ধার = KE-র খরচে</text>
+ </svg>`},
+
+/* ---- 22. 4 REGIONS ---- */
+{t:"৪টি অঞ্চল — Pressure ও Velocity (4 Regions)",
+ s:"R1: Patm, Vu · R2: Pu, Vb · R3: Pd, Vd · R4: Patm, Vd",
+ d:44, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> স্ট্রিম টিউবে চারটি অঞ্চল —<br>• <b>Region 1 (Far upstream):</b> চাপ <b>Patm</b>, বেগ <b>Vu</b>।<br>• <b>Region 2 (Just before rotor):</b> চাপ <b>Pu</b>, বেগ <b>Vb</b>।<br>• <b>Region 3 (Just after rotor):</b> চাপ <b>Pd</b>, বেগ <b>Vd</b>।<br>• <b>Region 4 (Far downstream):</b> চাপ আবার <b>Patm</b>-এ ফিরে আসে, বেগ <b>Vd</b>।<br><br>এই চার অঞ্চলের চাপের পার্থক্য থেকেই <b>Pu − Pd = ½ρ(Vu² − Vd²)</b> এবং শক্তির সমীকরণ আসে।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <path d="M60 120 C220 124 280 152 300 168 C380 162 460 140 700 122" fill="none" stroke="#7cc4ec" stroke-width="2.5"/>
+   <path d="M60 230 C220 226 280 196 300 182 C380 188 460 210 700 228" fill="none" stroke="#7cc4ec" stroke-width="2.5"/>
+   <ellipse cx="300" cy="175" rx="14" ry="42" fill="none" stroke="#f3f9ff" stroke-width="2.5"/>
+   <g transform="translate(300,175)">
+     <g>
+       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5s" repeatCount="indefinite"/>
+       <rect x="-3" y="-36" width="6" height="36" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5"/>
+       <rect x="-3" y="-36" width="6" height="36" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5" transform="rotate(120)"/>
+       <rect x="-3" y="-36" width="6" height="36" rx="3" fill="url(#bladeGrad)" stroke="#7a9ab5" transform="rotate(240)"/>
+     </g>
+     <circle r="6" fill="url(#hubGrad)" filter="url(#dropShadow)"/>
+   </g>
+   <g font-size="11">
+     <circle cx="100" cy="175" r="14" fill="#6fcf8a" filter="url(#dropShadow)"/><text x="100" y="180" text-anchor="middle" fill="#0f2a43" font-size="13" font-weight="700">1</text>
+     <circle cx="270" cy="140" r="14" fill="#7cc4ec" filter="url(#dropShadow)"/><text x="270" y="145" text-anchor="middle" fill="#0f2a43" font-size="13" font-weight="700">2</text>
+     <circle cx="330" cy="140" r="14" fill="#b48ce8" filter="url(#dropShadow)"/><text x="330" y="145" text-anchor="middle" fill="#0f2a43" font-size="13" font-weight="700">3</text>
+     <circle cx="650" cy="175" r="14" fill="#ff7a6b" filter="url(#dropShadow)"/><text x="650" y="180" text-anchor="middle" fill="#0f2a43" font-size="13" font-weight="700">4</text>
+   </g>
+   <g font-size="12" fill="#f3f9ff">
+     <text x="100" y="80" text-anchor="middle" fill="#6fcf8a" font-size="13" font-weight="700">Region 1</text>
+     <text x="100" y="98" text-anchor="middle" font-size="11">Far upstream</text>
+     <text x="100" y="116" text-anchor="middle" fill="#ffd24a" font-size="12" font-weight="700">Patm · Vu</text>
+     <text x="270" y="60" text-anchor="middle" fill="#7cc4ec" font-size="13" font-weight="700">Region 2</text>
+     <text x="270" y="78" text-anchor="middle" font-size="11">Just before</text>
+     <text x="270" y="96" text-anchor="middle" fill="#ffd24a" font-size="12" font-weight="700">Pu · Vb</text>
+     <text x="330" y="240" text-anchor="middle" fill="#b48ce8" font-size="13" font-weight="700">Region 3</text>
+     <text x="330" y="258" text-anchor="middle" font-size="11">Just after</text>
+     <text x="330" y="276" text-anchor="middle" fill="#ffd24a" font-size="12" font-weight="700">Pd · Vd</text>
+     <text x="650" y="80" text-anchor="middle" fill="#ff7a6b" font-size="13" font-weight="700">Region 4</text>
+     <text x="650" y="98" text-anchor="middle" font-size="11">Far downstream</text>
+     <text x="650" y="116" text-anchor="middle" fill="#ffd24a" font-size="12" font-weight="700">Patm · Vd</text>
+   </g>
+   <path class="flow" d="M60 175 L280 175" stroke="#7cc4ec" stroke-width="3" fill="none" opacity=".6"/>
+   <path class="flow" d="M320 175 L680 175" stroke="#7cc4ec" stroke-width="3" fill="none" opacity=".6"/>
+   <text x="400" y="316" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">Pu − Pd = ½ρ(Vu² − Vd²) ★</text>
+ </svg>`},
+
+/* ---- 23. DERIVATION (foreignObject) ---- */
+{t:"গাণিতিক বিশ্লেষণ (Mathematical Derivation)",
+ s:"From KE to Vb = (Vu + Vd)/2 — key result",
+ d:44, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> উজানে Vu, ব্লেডে Vb, ভাটিতে Vd, ক্ষেত্রফল A, ঘনত্ব ρ, ভরপ্রবাহ ṁ।<br><b>KE = ½ ṁ Vb² = ½ ρ A Vb³</b>।<br>রোটরে বল <b>F = (Pu−Pd)·A = ṁ(Vu−Vd)</b>।<br>বার্নোলি থেকে <b>Pu − Pd = ½ρ(Vu²−Vd²)</b>।<br>সব মিলিয়ে সবচেয়ে গুরুত্বপূর্ণ ফল — <b>Vb = (Vu + Vd) / 2</b> — ব্লেডে বাতাসের গতি উজান ও ভাটির বেগের <b>গড়</b>।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   ${eqBlock([
+     {text:'KE = ½ ṁ V<sub>b</sub>²  ,  ṁ = ρ A V<sub>b</sub>', style:'font-size:20px'},
+     {text:'<b style="color:#ffd24a">KE = ½ ρ A V<sub>b</sub>³</b>  … (7.1)', style:'font-size:20px'},
+     {text:'F = (P<sub>u</sub> − P<sub>d</sub>) A = ṁ(V<sub>u</sub> − V<sub>d</sub>)  … (7.2)–(7.3)', style:'font-size:18px;color:#7cc4ec'},
+     {text:'P + ½ρV<sub>u</sub>² = P<sub>u</sub> + ½ρV<sub>b</sub>²  … (7.4)', style:'font-size:16px;color:#7cc4ec'},
+     {text:'P<sub>d</sub> + ½ρV<sub>b</sub>² = P + ½ρV<sub>d</sub>²  … (7.5)', style:'font-size:16px;color:#7cc4ec'},
+     {text:'<b style="color:#6fcf8a">P<sub>u</sub> − P<sub>d</sub> = ½ρ(V<sub>u</sub>² − V<sub>d</sub>²)</b>  … (7.6)', style:'font-size:18px'},
+     {text:'<b style="color:#ffd24a;font-size:30px">⇒ V<sub>b</sub> = (V<sub>u</sub> + V<sub>d</sub>) / 2  ★</b>', style:'margin-top:14px'}
+   ])}
+ </svg>`},
+
+/* ---- 24. BETZ LIMIT ---- */
+{t:"বেটজ সীমা (Betz Limit) ★",
+ s:"Vd = Vu/3 → Pmax = 8/27 ρAV³ = 0.593 Ptotal · Cp = 16/27",
  d:46, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> মোট ক্ষমতা <b>P = ¼ ρ A (Vu+Vd)(Vu²−Vd²)</b> … (7.10)। <i>Vd</i>-এর সাপেক্ষে অন্তরীকরণ করে শূন্য ধরলে <b>3Vd² + 2VuVd − Vu² = 0</b>। দুটি সমাধান — <b>Vd = Vu</b> (কোনো শক্তি তোলা যাবে না, বাদ) এবং <b>Vd = Vu/3</b>। এই মান বসালে <b>Pmax = 8/27 ρ A Vu³ = <span class=\"num\">0.593</span> × ½ρAVu³</b>। অর্থাৎ বাতাসের মোট শক্তির সর্বোচ্চ <span class=\"num\">৫৯.৩%</span> তোলা সম্ভব — এই <span class=\"num\">০.৫৯৩</span>-ই <i>বেটজ সীমা (Betz limit)</i>, যা <i>Power Coefficient Cp</i>। <b>Cp = Pmax/Ptotal = 0.593 = 16/27</b>।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<text x="400" y="46" text-anchor="middle" fill="#ffd24a" font-size="24" font-weight="700">Cp = Pmax / Ptotal = 0.593</text>'+
-   '<text x="400" y="74" text-anchor="middle" fill="#a9c4da" font-size="14">(Betz limit · 16/27 · Vd = Vu/3 হলে সর্বোচ্চ)</text>'+
-   '<g font-size="16" fill="#fff">'+
-   '<rect class="grow" x="100" y="80" width="130" height="190" fill="#7cc4ec" opacity=".9" rx="4"/>'+
-   '<text x="165" y="298" text-anchor="middle">বাতাসে মোট শক্তি</text>'+
-   '<text x="165" y="320" text-anchor="middle" fill="#7cc4ec" font-size="14">100% (Ptotal)</text>'+
-   '<rect class="grow" x="335" y="167" width="130" height="103" fill="#ffd24a" style="animation-delay:.7s" rx="4"/>'+
-   '<text x="400" y="298" text-anchor="middle">বেটজ সীমা ★</text>'+
-   '<text x="400" y="320" text-anchor="middle" fill="#ffd24a" font-size="14">59.3% (Pmax)</text>'+
-   '<text x="400" y="152" text-anchor="middle" fill="#ffd24a" font-size="14">তত্ত্বীয় সর্বোচ্চ</text>'+
-   '<rect class="grow" x="570" y="214" width="130" height="56" fill="#6fcf8a" style="animation-delay:1.4s" rx="4"/>'+
-   '<text x="635" y="298" text-anchor="middle">বাস্তব প্রাপ্ত</text>'+
-   '<text x="635" y="320" text-anchor="middle" fill="#6fcf8a" font-size="14">≈ 35.5%</text>'+
-   '<text x="635" y="198" text-anchor="middle" fill="#6fcf8a" font-size="14">ক্ষতির পর</text>'+
-   '</g></svg>'},
+ c:`<span class="mcq-inline">MCQ</span> মোট ক্ষমতা <b>P = ¼ ρ A (Vu+Vd)(Vu²−Vd²)</b> …(7.10)। <i>Vd</i>-এর সাপেক্ষে অন্তরীকরণ করে শূন্য ধরলে <b>3Vd² + 2VuVd − Vu² = 0</b> — দুটি সমাধান <b>Vd = Vu</b> (বাদ) এবং <b><span class="num">Vd = Vu/3</span></b>। এই মানে <b>Pmax = 8/27 ρ A Vu³ = <span class="num">0.593</span> × ½ρAVu³</b>। <b>Cp = Pmax/Ptotal = <span class="num">0.593</span> = <span class="num">16/27</span></b> — এটাই <b>বেটজ সীমা</b>। কখনোই <span class="num">০.৫৯৩</span> ছাড়ানো যায় না।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <text x="400" y="40" text-anchor="middle" fill="#ffd24a" font-size="24" font-weight="700">Cp = Pmax / Ptotal = 0.593</text>
+   <text x="400" y="66" text-anchor="middle" fill="#a9c4da" font-size="13">Betz limit · 16/27 · Vd = Vu/3 হলে সর্বোচ্চ</text>
+   <rect x="90" y="90" width="150" height="180" fill="url(#coolGrad)" opacity=".9" rx="6" filter="url(#dropShadow)"/>
+   <rect x="90" y="90" width="150" height="20" fill="#fff" opacity=".15" rx="6"/>
+   <text x="165" y="180" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">100%</text>
+   <text x="165" y="298" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">বাতাসে মোট শক্তি</text>
+   <text x="165" y="316" text-anchor="middle" fill="#7cc4ec" font-size="12">Ptotal</text>
+   <rect x="325" y="162" width="150" height="108" fill="url(#goldGrad)" rx="6" filter="url(#dropShadow)"/>
+   <rect x="325" y="162" width="150" height="18" fill="#fff" opacity=".2" rx="6"/>
+   <text x="400" y="216" text-anchor="middle" font-size="32" font-weight="700" fill="#0f2a43">59.3%</text>
+   <text x="400" y="298" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">বেটজ সীমা ★</text>
+   <text x="400" y="316" text-anchor="middle" fill="#ffd24a" font-size="12">Pmax (তত্ত্বীয়)</text>
+   <text x="400" y="144" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">0.593 × Ptotal</text>
+   <rect x="560" y="217" width="150" height="53" fill="url(#grass)" rx="6" filter="url(#dropShadow)"/>
+   <rect x="560" y="217" width="150" height="14" fill="#fff" opacity=".25" rx="6"/>
+   <text x="635" y="252" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">35.5%</text>
+   <text x="635" y="298" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">বাস্তবে প্রাপ্ত</text>
+   <text x="635" y="316" text-anchor="middle" fill="#6fcf8a" font-size="12">ηa (ক্ষতির পর)</text>
+   <text x="635" y="204" text-anchor="middle" fill="#6fcf8a" font-size="13" font-weight="700">রোটর ৭০% × GEN ৯০%</text>
+ </svg>`},
 
-/* 10 */
+/* ---- 25. AVAILABLE EFFICIENCY ---- */
 {t:"উপলব্ধ দক্ষতা (Available Efficiency)",
- s:"Real machines reach about 35.5% of wind energy",
- d:40, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> তত্ত্বীয় <span class=\"num\">৫৯.৩%</span>-ও বাস্তবে পুরোটা পাওয়া যায় না। <i>রোটরের দক্ষতা</i> ধরা হয় <span class=\"num\">৭০%</span>, আর <i>বিয়ারিং (bearing)</i>, কম্পন, ঘর্ষণ ও <i>জেনারেটরের</i> দক্ষতা <span class=\"num\">৯০%</span>। তখন উপলব্ধ দক্ষতা <b>ηa = 0.6 × 0.593 = <span class=\"num\">35.5%</span></b> — অর্থাৎ বাস্তবে বাতাসের মোট শক্তির প্রায় এক-তৃতীয়াংশ বিদ্যুতে রূপান্তরিত হয়। মনে রাখতে হবে, <b>Cp</b>-এর মান কখনোই <span class=\"num\">০.৫৯৩</span> ছাড়াতে পারে না — এটি প্রকৃতির মৌলিক সীমা।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<g font-size="15" fill="#fff">'+
-   '<rect x="40" y="120" width="140" height="100" rx="10" fill="#7cc4ec"/>'+
-   '<text x="110" y="160" text-anchor="middle" font-size="22" font-weight="700">100%</text>'+
-   '<text x="110" y="186" text-anchor="middle" font-size="13">বাতাসের শক্তি</text>'+
-   '<path d="M186 170 L246 170" stroke="#a9c4da" stroke-width="3"/>'+
-   '<path d="M238 160 L262 170 L238 180 Z" fill="#a9c4da"/>'+
-   '<rect x="270" y="130" width="140" height="80" rx="10" fill="#ffd24a"/>'+
-   '<text x="340" y="166" text-anchor="middle" font-size="22" font-weight="700" fill="#0f2a43">59.3%</text>'+
-   '<text x="340" y="192" text-anchor="middle" font-size="13" fill="#0f2a43">Betz limit</text>'+
-   '<path d="M416 170 L476 170" stroke="#a9c4da" stroke-width="3"/>'+
-   '<path d="M468 160 L492 170 L468 180 Z" fill="#a9c4da"/>'+
-   '<rect x="500" y="140" width="140" height="70" rx="10" fill="#6fcf8a"/>'+
-   '<text x="570" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#0f2a43">35.5%</text>'+
-   '<text x="570" y="196" text-anchor="middle" font-size="13" fill="#0f2a43">Available ηa</text>'+
-   '<text x="656" y="120" fill="#ff7a6b" font-size="13">রোটর ৭০%</text>'+
-   '<text x="656" y="140" fill="#ff7a6b" font-size="13">জেনারেটর ৯০%</text>'+
-   '<text x="656" y="160" fill="#ff7a6b" font-size="13">ঘর্ষণ, কম্পন</text>'+
-   '</g>'+
-   '<text x="400" y="270" text-anchor="middle" fill="#a9c4da" font-size="17">ηa = 0.7 × 0.9 × 0.593 ≈ 0.6 × 0.593 = 35.5%</text>'+
-   '<text x="400" y="304" text-anchor="middle" fill="#a9c4da" font-size="14">Cp = Pmax / Ptotal (Power coefficient)</text>'+
-   '</svg>'},
+ s:"Rotor 70% × generator 90% × Cp 0.593 ≈ 35.5%",
+ d:38, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> তত্ত্বীয় <span class="num">৫৯.৩%</span>-ও বাস্তবে পুরোটা পাওয়া যায় না। রোটরের দক্ষতা <span class="num">৭০%</span>, বিয়ারিং-কম্পন-ঘর্ষণ ও জেনারেটরের দক্ষতা <span class="num">৯০%</span> ধরে <b>ηa = 0.7 × 0.9 × 0.593 ≈ 0.6 × 0.593 = <span class="num">35.5%</span></b>। অর্থাৎ বাতাসের মোট শক্তির প্রায় এক-তৃতীয়াংশ বিদ্যুতে রূপান্তরিত হয়।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <rect x="40" y="120" width="150" height="100" rx="10" fill="url(#coolGrad)" filter="url(#dropShadow)"/>
+   <text x="115" y="160" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">100%</text>
+   <text x="115" y="186" text-anchor="middle" fill="#fff" font-size="13">বাতাসের শক্তি</text>
+   <text x="115" y="204" text-anchor="middle" fill="#cfe3f2" font-size="10">Wind power</text>
+   <path d="M196 170 L256 170" stroke="#a9c4da" stroke-width="3"/>
+   <path d="M248 160 L272 170 L248 180 Z" fill="#a9c4da"/>
+   <rect x="280" y="130" width="150" height="80" rx="10" fill="url(#goldGrad)" filter="url(#dropShadow)"/>
+   <text x="355" y="168" text-anchor="middle" fill="#0f2a43" font-size="24" font-weight="700">59.3%</text>
+   <text x="355" y="194" text-anchor="middle" fill="#0f2a43" font-size="13">Betz limit (Cp)</text>
+   <path d="M436 170 L496 170" stroke="#a9c4da" stroke-width="3"/>
+   <path d="M488 160 L512 170 L488 180 Z" fill="#a9c4da"/>
+   <rect x="520" y="140" width="150" height="70" rx="10" fill="url(#grass)" filter="url(#dropShadow)"/>
+   <text x="595" y="174" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">35.5%</text>
+   <text x="595" y="198" text-anchor="middle" fill="#eaf4fb" font-size="13">Available ηa</text>
+   <g font-size="13" fill="#ff7a6b">
+     <circle cx="690" cy="80" r="6" fill="#ff7a6b"/><text x="704" y="86" font-weight="700">রোটর ৭০%</text>
+     <circle cx="690" cy="110" r="6" fill="#ff7a6b"/><text x="704" y="116" font-weight="700">জেনারেটর ৯০%</text>
+     <circle cx="690" cy="140" r="6" fill="#ff7a6b"/><text x="704" y="146" font-weight="700">ঘর্ষণ, কম্পন</text>
+     <circle cx="690" cy="170" r="6" fill="#ff7a6b"/><text x="704" y="176" font-weight="700">বিয়ারিং ক্ষতি</text>
+   </g>
+   <rect x="90" y="248" width="620" height="60" rx="10" fill="#123352" stroke="#ffd24a" stroke-width="1.5"/>
+   <text x="400" y="272" text-anchor="middle" fill="#ffd24a" font-size="16" font-weight="700">ηa = 0.7 × 0.9 × 0.593 ≈ 0.6 × 0.593 = 35.5%</text>
+   <text x="400" y="296" text-anchor="middle" fill="#a9c4da" font-size="12">বাতাসের মোট শক্তির এক-তৃতীয়াংশ বিদ্যুতে</text>
+ </svg>`},
 
-/* 11 */
-{t:"উদাহরণ ৭.১ (Example 7.1)",
+/* ---- 26. EXAMPLE 7.1 ---- */
+{part:"PART 5 — হিসাব",
+ t:"উদাহরণ ৭.১ (Example 7.1) — পাওয়ার ক্যালকুলেশন",
  s:"10 m/s wind, 100 m rotor, 40% efficiency → ~1.9 MW",
  d:44, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> বাতাসের গতি <span class=\"num\">১০ মি/সে</span>, ঘনত্ব <span class=\"num\">১.২২৬</span> kg/m³, ব্যাস <span class=\"num\">১০০ মি</span>, দক্ষতা <span class=\"num\">৪০%</span>। <b>ধাপ ১:</b> পাওয়ার ঘনত্ব = ½ × ১.২২৬ × ১০³ = <span class=\"num\">৬১৩ W/m²</span>। <b>ধাপ ২:</b> A = (π/4) × ১০০² ≈ <span class=\"num\">৭৮৫৪ m²</span>। <b>ধাপ ৩:</b> মোট = ৬১৩ × ৭৮৫৪ ≈ <span class=\"num\">৪.৮ মেগাওয়াট</span>। <b>ধাপ ৪:</b> ০.৪ × ৪.৮ ≈ <span class=\"num\">১৯২৪.৮ কিলোওয়াট ≈ ১.৯ মেগাওয়াট</span>। মনে রাখবেন — গতি দ্বিগুণ করলে ক্ষমতা ৮ গুণ, ব্যাস দ্বিগুণ করলে ক্ষমতা ৪ গুণ।",
+ c:`<span class="mcq-inline">MCQ</span> বাতাসের গতি <span class="num">১০ মি/সে</span>, ঘনত্ব <span class="num">১.২২৬</span> kg/m³, ব্যাস <span class="num">১০০ মি</span>, দক্ষতা <span class="num">৪০%</span>।<br><b>ধাপ ১:</b> পাওয়ার ঘনত্ব = ½ × ১.২২৬ × ১০³ = <span class="num">৬১৩ W/m²</span>।<br><b>ধাপ ২:</b> A = (π/4) × ১০০² ≈ <span class="num">৭৮৫৪ m²</span>।<br><b>ধাপ ৩:</b> মোট = ৬১৩ × ৭৮৫৪ ≈ <span class="num">৪.৮ মেগাওয়াট</span>।<br><b>ধাপ ৪:</b> ০.৪ × ৪.৮ ≈ <span class="num">১৯২৪.৮ কিলোওয়াট ≈ ১.৯ মেগাওয়াট</span>।<br><br><b>মনে রাখুন — গতি ×২ → ক্ষমতা ×৮ · ব্যাস ×২ → ক্ষমতা ×৪</b>`,
  v:cards([
-   ["ধাপ ১ — পাওয়ার ঘনত্ব","½ × ১.২২৬ × ১০³ = ৬১৩ W/m² (power density)"],
+   ["ধাপ ১ — পাওয়ার ঘনত্ব","½ × ১.২২৬ × ১০³ = ৬১৩ W/m²"],
    ["ধাপ ২ — ক্ষেত্রফল","A = (π/4) × ১০০² ≈ ৭৮৫৪ m²","g"],
    ["ধাপ ৩ — মোট ক্ষমতা","৬১৩ × ৭৮৫৪ ≈ ৪.৮ মেগাওয়াট","v"],
    ["ধাপ ৪ — ৪০% দক্ষতায়","০.৪ × ৪.৮ ≈ ১৯২৪.৮ কিলোওয়াট ≈ ১.৯ MW ★","mcq"]
  ])},
 
-/* 12 */
-{t:"রোটরের ধরন (Types of Rotor)",
- s:"HAWT (propeller) vs VAWT (Savonius, Darrieus)",
- d:42, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>HAWT (horizontal axis wind turbine)</i> — প্রপেলার আকৃতি, উচ্চ লিফট-ড্র্যাগ অনুপাত, বড় স্কেলে সবচেয়ে বেশি ব্যবহৃত। <i>VAWT (vertical axis wind turbine)</i> — যেকোনো দিকের বাতাসে ঘোরে, ইয়ো লাগে না, মাটির কাছেই বসানো যায় (টাওয়ার খরচ বাঁচে)। VAWT-এর দুই প্রধান রূপ — <i>সাভোনিয়াস</i> (ড্র্যাগ চালিত, স্ব-চালু, পানি তোলার জন্য) আর <i>ডারিয়াস</i> (লিফট চালিত, ডিম ফেটানোর যন্ত্রের মতো, বিকেন্দ্রীভূত বিদ্যুৎ)। বড় বাণিজ্যিক টারবাইন HAWT-ই হয়।",
- v:cards([
-   ["HAWT — অনুভূমিক অক্ষ","প্রপেলার আকৃতি · উচ্চ লিফট-ড্র্যাগ অনুপাত · বড় স্কেলে সর্বাধিক ব্যবহৃত","g"],
-   ["VAWT — উল্লম্ব অক্ষ","যেকোনো দিকের বাতাসে ঘোরে · ইয়ো লাগে না · টাওয়ার খরচ বাঁচে"],
-   ["সাভোনিয়াস","ড্র্যাগ চালিত · স্ব-চালু · বেশি টর্ক · পানি তোলায়","v"],
-   ["ডারিয়াস","লিফট চালিত · ডিম ফেটানোর যন্ত্রের মতো · বিকেন্দ্রীভূত বিদ্যুৎ","v"]
- ])},
-
-/* 13 */
-{t:"সাভোনিয়াস রোটর (Savonius Rotor) ★",
- s:"Finland 1920 · drag type · self-starting · high solidity · water pumping",
- d:42, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <span class=\"num\">১৯২০ সালে</span> ফিনল্যান্ডের প্রকৌশলী <i>সাভোনিয়াস</i> এটি তৈরি করেন। বাতাসের দিক যেদিকেই হোক, দুই পিঠের চাপের পার্থক্যে রোটর ঘোরে। <i>স্ব-চালু (self-starting)</i>, চালিকাশক্তি প্রধানত <span class=\"num\">ড্র্যাগ ধরনের (drag type)</span>। এর <i>সলিডিটি</i> বেশি, ফলে <i>স্টার্টিং টর্ক</i> বেশি — তাই <span class=\"num\">পানি তোলার (water pumping)</span> জন্য বিশেষ উপযোগী। তবে দক্ষতা তুলনামূলক কম।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<text x="400" y="30" text-anchor="middle" fill="#ffd24a" font-size="17" font-weight="700">Savonius Rotor — Finland, 1920 · drag type</text>'+
-   '<rect x="330" y="55" width="8" height="240" fill="url(#towerGrad)"/>'+
-   '<g transform="translate(334,170)"><g class="spin fast">'+
-   '<path d="M-62 22 a62 62 0 0 1 62 62 v32 a62 62 0 0 1 -62 -62z" fill="#f3f9ff" stroke="#8aa9c2"/>'+
-   '<path d="M62 162 a62 62 0 0 1 -62 -62 v-32 a62 62 0 0 1 62 62z" fill="#f3f9ff" stroke="#8aa9c2"/>'+
-   '</g><circle r="9" fill="url(#hubGrad)"/></g>'+
-   '<path class="flow" d="M60 170 L280 170" stroke="#7cc4ec" stroke-width="4" fill="none" filter="url(#softGlow)"/>'+
-   '<path d="M268 158 L294 170 L268 182 Z" fill="#7cc4ec"/>'+
-   '<text x="60" y="150" fill="#7cc4ec" font-size="14">বাতাস যেকোনো দিক</text>'+
-   '<text x="500" y="110" fill="#6fcf8a" font-size="16" font-weight="700">✓ স্ব-চালু (self starting)</text>'+
-   '<text x="500" y="146" fill="#6fcf8a" font-size="16" font-weight="700">✓ ড্র্যাগ চালিত (drag type)</text>'+
-   '<text x="500" y="182" fill="#6fcf8a" font-size="16" font-weight="700">✓ বেশি সলিডিটি → বেশি টর্ক</text>'+
-   '<text x="500" y="218" fill="#ffd24a" font-size="16" font-weight="700">→ পানি তোলার জন্য আদর্শ ★</text>'+
-   '<text x="400" y="322" text-anchor="middle" fill="#a9c4da" font-size="14">উচ্চ স্টার্টিং টর্ক, কম গতিতে চালু হয়</text>'+
-   '</svg>'},
-
-/* 14 */
-{t:"ডারিয়াস রোটর (Darrieus Rotor) ★",
- s:"France 1925 · lift driven · egg-beater shape · ground mounted",
- d:42, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>ডারিয়াস রোটরে</i> ২–৩টি সরু বাঁকা ব্লেড, <i>নমনীয় ধাতব পাত</i> দিয়ে তৈরি, দেখতে <span class=\"num\">ডিম ফেটানোর যন্ত্রের (egg beater)</span> মতো। দুই প্রান্ত একটি <i>উল্লম্ব শ্যাফটে</i> যুক্ত। সুবিধা — <span class=\"num\">মাটির কাছেই বসানো যায়</span>, তাই টাওয়ার খরচ বাঁচে। চালিকাশক্তি <span class=\"num\">লিফট</span>; ব্লেড বাতাসের আড়াআড়ি চলে তখন সর্বোচ্চ টর্ক। <span class=\"num\">১৯২৫ সালে</span> ফরাসি প্রকৌশলী <i>জি. এম. ডারিয়াস</i> নকশা করেন; <i>বিকেন্দ্রীভূত বিদ্যুৎ উৎপাদনে</i> ব্যবহৃত।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<text x="400" y="28" text-anchor="middle" fill="#ffd24a" font-size="17" font-weight="700">Darrieus Rotor — France, 1925 · lift type</text>'+
-   '<line x1="330" y1="45" x2="330" y2="255" stroke="url(#towerGrad)" stroke-width="6"/>'+
-   '<path d="M330 60 C220 115 220 215 330 255 C440 215 440 115 330 60" fill="none" stroke="#ffd24a" stroke-width="7" filter="url(#softGlow)"/>'+
-   '<path d="M330 60 C260 120 260 210 330 255" fill="none" stroke="#f3f9ff" stroke-width="4.5" opacity=".8"/>'+
-   '<path d="M330 60 C400 120 400 210 330 255" fill="none" stroke="#f3f9ff" stroke-width="4.5" opacity=".8"/>'+
-   '<rect x="300" y="255" width="60" height="52" rx="6" fill="#7cc4ec"/>'+
-   '<text x="330" y="288" text-anchor="middle" fill="#0f2a43" font-size="12" font-weight="700">GEN</text>'+
-   '<line x1="240" y1="42" x2="420" y2="42" stroke="#a9c4da" stroke-width="1.5"/>'+
-   '<text x="160" y="46" fill="#a9c4da" font-size="13">Support stay wire</text>'+
-   '<text x="470" y="150" fill="#ffd24a" font-size="14" font-weight="700">Airfoil blades</text>'+
-   '<line x1="466" y1="146" x2="400" y2="120" stroke="#ffd24a" stroke-width="1.5"/>'+
-   '<text x="470" y="210" fill="#7cc4ec" font-size="14">Vertical shaft</text>'+
-   '<line x1="466" y1="206" x2="336" y2="180" stroke="#7cc4ec" stroke-width="1.5"/>'+
-   '<text x="470" y="270" fill="#6fcf8a" font-size="14">Generator + support</text>'+
-   '<text x="40" y="170" fill="#6fcf8a" font-size="14" font-weight="700">✓ টাওয়ার খরচ বাঁচে ★</text>'+
-   '<text x="40" y="194" fill="#6fcf8a" font-size="14">✓ লিফট চালিত</text>'+
-   '<text x="40" y="218" fill="#6fcf8a" font-size="14">✓ যেকোনো দিকের বাতাস</text>'+
-   '<text x="400" y="326" text-anchor="middle" fill="#a9c4da" font-size="13">Egg-beater আকৃতি · Darrieus (1925, France)</text>'+
-   '</svg>'},
-
-/* 15 */
-{t:"পরিভাষা — ১ (Terminology 1)",
- s:"Airfoil, angle of attack, blade, edges, chord, camber",
- d:44, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>এয়ারফয়েল</i> — স্ট্রিমলাইনড বাঁকা পৃষ্ঠ, কম ড্র্যাগ ও বেশি লিফটের জন্য। <i>অ্যাঙ্গেল অব অ্যাটাক</i> — আপেক্ষিক বাতাসপ্রবাহ ও কর্ডের মধ্যবর্তী কোণ। <i>ব্লেড</i> — টারবাইনের শক্তি-আহরণকারী অংশ। <i>লিডিং এজ</i> — সামনের প্রান্ত। <i>ট্রেইলিং এজ</i> — পেছনের প্রান্ত। <i>কর্ড লাইন</i> — এই দুই প্রান্তের সংযোগকারী রেখা। <i>মিন লাইন</i> — ওপর-নিচের পৃষ্ঠ থেকে সমদূরবর্তী রেখা। <span class=\"num\">ক্যাম্বার</span> — মিন লাইন ও কর্ড লাইনের <b>সর্বোচ্চ দূরত্ব</b>, অর্থাৎ বক্রতার মাপ।",
- v:cards([
-   ["এয়ারফয়েল (Airfoil)","স্ট্রিমলাইনড বাঁকা পৃষ্ঠ — কম ড্র্যাগ, বেশি লিফট"],
-   ["অ্যাঙ্গেল অব অ্যাটাক","আপেক্ষিক বাতাসপ্রবাহ ও কর্ড লাইনের মধ্যবর্তী কোণ","g"],
-   ["ব্লেড (Blade)","টারবাইনের প্রধান অংশ, শক্তি আহরণ করে"],
-   ["লিডিং এজ","সামনের প্রান্ত, বাতাসের দিকে মুখ করা","v"],
-   ["ট্রেইলিং এজ","পেছনের প্রান্ত, বাতাসের বিপরীত দিকে"],
-   ["কর্ড লাইন (Chord)","লিডিং এজ ও ট্রেইলিং এজের সংযোগকারী রেখা","v"],
-   ["মিন লাইন (Mean line)","ওপর ও নিচের পৃষ্ঠ থেকে সমদূরবর্তী রেখা"],
-   ["ক্যাম্বার (Camber)","মিন লাইন ও কর্ড লাইনের সর্বোচ্চ দূরত্ব ★","mcq"]
- ])},
-
-/* 16 */
-{t:"পরিভাষা — ২ (Terminology 2)",
- s:"Rotor, hub, propeller, tip speed ratio, pitch, solidity",
- d:44, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>রোটর</i> — ব্লেড + হাব মিলে গঠিত। <i>হাব</i> — ব্লেড যুক্ত কেন্দ্রীয় কঠিন অংশ। <i>প্রপেলার</i> — হাব ও ব্লেডের সঙ্গে ঘোরা শ্যাফট। <i>টিপ স্পিড রেশিও</i> — ব্লেডের ডগার গতি ÷ অক্ষত বাতাসের গতি। <i>পিচ অ্যাঙ্গেল</i> — ব্লেডের কর্ড ও ঘূর্ণন তলের মধ্যবর্তী কোণ। <i>পিচ কন্ট্রোল</i> — বাতাসের গতি অনুযায়ী পিচ অ্যাঙ্গেল বদলায়। <i>স্টল-নিয়ন্ত্রিত</i> — ব্লেড নির্দিষ্ট কোণে; জোরে বাতাসে যন্ত্র স্টল করানো হয়। <span class=\"num\">সলিডিটি = ব্লেডের ক্ষেত্রফল ÷ সুইপ্ট এরিয়া</span>।",
- v:cards([
-   ["রোটর (Rotor)","ব্লেড ও হাবের সমাবেশ — শক্তি আহরণের প্রধান অংশ"],
-   ["হাব (Hub)","ব্লেড যুক্ত কেন্দ্রীয় কঠিন অংশ","g"],
-   ["প্রপেলার","হাব ও ব্লেডের সঙ্গে ঘোরা টারবাইন শ্যাফট"],
-   ["টিপ স্পিড রেশিও","ব্লেডের ডগার গতি ÷ অক্ষত বাতাসের গতি","v"],
-   ["পিচ অ্যাঙ্গেল","ব্লেডের কর্ড ও ঘূর্ণন তলের মধ্যবর্তী কোণ"],
-   ["পিচ কন্ট্রোল","বাতাসের গতি অনুযায়ী ব্লেডের কোণ বদলায়","g"],
-   ["স্টল-নিয়ন্ত্রিত","ব্লেড নির্দিষ্ট কোণে; জোরে বাতাসে স্টল করানো হয়"],
-   ["সলিডিটি (Solidity)","ব্লেডের ক্ষেত্রফল ÷ সুইপ্ট এরিয়া ★","mcq"]
- ])},
-
-/* 17 */
-{t:"পরিভাষা — ৩ (Terminology 3)",
- s:"Nacelle, yaw, cut-in / rated / cut-out, wind rose, wind vane",
- d:46, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>নাসেল (nacelle)</i> — টাওয়ারের মাথার খোল, যেখানে <b>জেনারেটর, গিয়ারবক্স, হাইড্রলিক ও ইয়ো ব্যবস্থা</b> থাকে। <i>ইয়ো কন্ট্রোল</i> — বাতাসের দিক বদলালে রোটরকে বাতাসের মুখোমুখি ঘোরায়। <span class=\"num\">কাট-ইন গতি</span> — যে গতিতে টারবাইন চালু হয় (প্রায় <span class=\"num\">৪ মি/সে</span>)। <i>রেটেড গতি</i> — সর্বোচ্চ আউটপুটের গতি। <span class=\"num\">কাট-আউট গতি</span> (furling speed) — যে গতিতে ক্ষতি এড়াতে টারবাইন বন্ধ করা হয় (প্রায় <span class=\"num\">২৫ মি/সে</span>)। <i>আপ-উইন্ড</i> — বাতাস যেদিক থেকে আসছে; <i>ডাউন-উইন্ড</i> — তার বিপরীত। <i>উইন্ড ভেন</i> — বাতাসের দিক মাপে; <i>উইন্ড রোজ</i> — দিকভিত্তিক বাতাসের বেগের নকশা।",
- v:cards([
-   ["নাসেল (Nacelle)","জেনারেটর + গিয়ারবক্স + হাইড্রলিক + ইয়ো ব্যবস্থার ঘর"],
-   ["ইয়ো কন্ট্রোল","রোটরের অক্ষকে বাতাসের দিকে ঘোরায়","g"],
-   ["কাট-ইন গতি","যে গতিতে টারবাইন চালু হয় — প্রায় ৪ মি/সে ★","mcq"],
-   ["রেটেড গতি","যে গতিতে সর্বোচ্চ নির্ধারিত আউটপুট পাওয়া যায়","v"],
-   ["কাট-আউট গতি","যে গতিতে বন্ধ করা হয় — প্রায় ২৫ মি/সে ★","mcq"],
-   ["আপ-উইন্ড / ডাউন-উইন্ড","বাতাসের আগমন দিক / তার বিপরীত দিক"],
-   ["উইন্ড ভেন","বাতাসের দিক মাপে ও ইয়ো ব্যবস্থাকে সংকেত দেয়","g"],
-   ["উইন্ড রোজ","বিভিন্ন দিকের বাতাসের বেগের ভেক্টর-নকশা ★","mcq"]
- ])},
-
-/* 18 */
+/* ---- 27. POWER CURVE ---- */
 {t:"পাওয়ার কার্ভ (Power Curve) ★",
- s:"Cut-in ~4 m/s, rated speed, pitch holds, cut-out ~25 m/s",
- d:44, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> <i>পাওয়ার কার্ভ</i> — বাতাসের গতির সঙ্গে আউটপুটের সম্পর্ক। <span class=\"num\">কাট-ইন (~৪ মি/সে)</span> — টারবাইন চালু হয়। <span class=\"num\">রেটেড গতি</span> — সর্বোচ্চ নির্ধারিত আউটপুট; এরপর <i>পিচ কন্ট্রোল</i> ব্লেডের কোণ বদলে আউটপুট <b>স্থির</b> রাখে। <span class=\"num\">কাট-আউট (~২৫ মি/সে)</span> — ক্ষতি এড়াতে বন্ধ। <i>স্টল-নিয়ন্ত্রিত</i> টারবাইনে জোরে বাতাসে আউটপুট <b>কমে যায়</b>; তাই বড় টারবাইনে <b>পিচ-নিয়ন্ত্রিত</b> ব্যবস্থাই বেশি ব্যবহৃত।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<defs><linearGradient id="pgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd24a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></linearGradient></defs>'+
-   '<line x1="70" y1="270" x2="760" y2="270" stroke="#a9c4da" stroke-width="2"/>'+
-   '<line x1="70" y1="270" x2="70" y2="30" stroke="#a9c4da" stroke-width="2"/>'+
-   '<path d="M70 270 L170 268 C230 262 270 150 310 100 L580 100 L580 270" fill="url(#pgrad)"/>'+
-   '<path d="M70 270 L170 268 C230 262 270 150 310 100 L580 100 L580 270" fill="none" stroke="#ffd24a" stroke-width="4.5" stroke-dasharray="900" stroke-dashoffset="900" filter="url(#softGlow)">'+
-   '<animate attributeName="stroke-dashoffset" from="900" to="0" dur="4s" fill="freeze"/></path>'+
-   '<line x1="170" y1="270" x2="170" y2="60" stroke="#7cc4ec" stroke-width="1.5" stroke-dasharray="4 4"/>'+
-   '<line x1="310" y1="270" x2="310" y2="100" stroke="#6fcf8a" stroke-width="1.5" stroke-dasharray="4 4"/>'+
-   '<line x1="580" y1="270" x2="580" y2="70" stroke="#ff7a6b" stroke-width="1.5" stroke-dasharray="4 4"/>'+
-   '<g fill="#fff" font-size="16">'+
-   '<text x="170" y="298" text-anchor="middle" fill="#7cc4ec" font-weight="700">কাট-ইন (~৪ মি/সে) ★</text>'+
-   '<text x="310" y="88" text-anchor="middle" fill="#6fcf8a" font-weight="700">রেটেড গতি — সর্বোচ্চ আউটপুট ★</text>'+
-   '<text x="620" y="298" text-anchor="middle" fill="#ff7a6b" font-weight="700">কাট-আউট (~২৫ মি/সে) ★</text>'+
-   '<text x="445" y="140" text-anchor="middle">পিচ কন্ট্রোলে আউটপুট স্থির</text>'+
-   '<text x="620" y="230" text-anchor="middle" fill="#ff7a6b">বন্ধ</text>'+
-   '<text x="32" y="150" transform="rotate(-90 32 150)" text-anchor="middle" fill="#a9c4da" font-size="14">ক্ষমতা (Power)</text>'+
-   '<text x="415" y="330" text-anchor="middle" fill="#a9c4da" font-size="14">বাতাসের গতি (Wind speed)</text>'+
-   '</g></svg>'},
+ s:"Cut-in ~4 m/s · rated speed · pitch holds steady · cut-out ~25 m/s (furling)",
+ d:42, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> <i>পাওয়ার কার্ভ</i> — বাতাসের গতির সঙ্গে আউটপুটের সম্পর্ক। <span class="num">কাট-ইন (~৪ মি/সে)</span> — টারবাইন চালু হয়। <span class="num">রেটেড গতি</span> — সর্বোচ্চ নির্ধারিত আউটপুট; এরপর <i>পিচ কন্ট্রোল</i> আউটপুট <b>স্থির</b> রাখে। <span class="num">কাট-আউট (~২৫ মি/সে)</span> — ক্ষতি এড়াতে বন্ধ; <b>furling wind speed</b>-ও বলে। <i>স্টল-নিয়ন্ত্রিত</i> টারবাইনে জোরে বাতাসে আউটপুট <b>কমে যায়</b>; তাই বড় টারবাইনে <b>পিচ-নিয়ন্ত্রিত</b> ব্যবস্থাই বেশি ব্যবহৃত।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <defs><linearGradient id="pgrad" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="#ffd24a" stop-opacity=".4"/>
+     <stop offset="1" stop-color="#ffd24a" stop-opacity="0"/>
+   </linearGradient></defs>
+   <line x1="70" y1="270" x2="760" y2="270" stroke="#a9c4da" stroke-width="2"/>
+   <line x1="70" y1="270" x2="70" y2="30" stroke="#a9c4da" stroke-width="2"/>
+   <path d="M70 270 L170 268 C230 262 270 150 310 100 L580 100 L580 270 Z" fill="url(#pgrad)"/>
+   <path d="M70 270 L170 268 C230 262 270 150 310 100 L580 100 L580 270" fill="none" stroke="#ffd24a" stroke-width="4.5" filter="url(#softGlow)"/>
+   <line x1="170" y1="270" x2="170" y2="60" stroke="#7cc4ec" stroke-width="1.5" stroke-dasharray="4 4"/>
+   <line x1="310" y1="270" x2="310" y2="100" stroke="#6fcf8a" stroke-width="1.5" stroke-dasharray="4 4"/>
+   <line x1="580" y1="270" x2="580" y2="70" stroke="#ff7a6b" stroke-width="1.5" stroke-dasharray="4 4"/>
+   <g fill="#fff" font-size="14" font-weight="700">
+     <text x="170" y="298" text-anchor="middle" fill="#7cc4ec">কাট-ইন (~৪ মি/সে) ★</text>
+     <text x="310" y="86" text-anchor="middle" fill="#6fcf8a">রেটেড গতি ★</text>
+     <text x="310" y="70" text-anchor="middle" fill="#a9c4da" font-size="11">সর্বোচ্চ আউটপুট</text>
+     <text x="620" y="298" text-anchor="middle" fill="#ff7a6b">কাট-আউট (~২৫ মি/সে) ★</text>
+     <text x="620" y="314" text-anchor="middle" fill="#a9c4da" font-size="11">= furling speed</text>
+     <text x="445" y="140" text-anchor="middle" font-size="13" fill="#fff">পিচ কন্ট্রোলে স্থির</text>
+     <text x="620" y="230" text-anchor="middle" fill="#ff7a6b" font-size="14">বন্ধ</text>
+     <text x="32" y="150" transform="rotate(-90 32 150)" text-anchor="middle" fill="#a9c4da" font-size="13">ক্ষমতা (Power)</text>
+     <text x="415" y="330" text-anchor="middle" fill="#a9c4da" font-size="13">বাতাসের গতি (Wind speed, m/s)</text>
+   </g>
+ </svg>`},
 
-/* 19 */
-{t:"টারবাইনের ভেতরে কী আছে? (Inside a Wind Turbine)",
- s:"225 kW example: blades, gearbox (→1500 rpm), generator, yaw, brake, controller",
- d:46, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> একটি <span class=\"num\">২২৫ কিলোওয়াট</span> টারবাইনের ব্লেড তৈরি হয় <span class=\"num\">কাচতন্তু-শক্তিবর্ধিত পলিয়েস্টারে (glass fibre reinforced polyester)</span> — হালকা অথচ মজবুত। রোটরের যান্ত্রিক শক্তি <span class=\"num\">দুই ধাপের গিয়ারবক্স</span> দিয়ে জেনারেটরে যায়, যা গতি বাড়িয়ে <span class=\"num\">১৫০০ আরপিএম</span> করে। বড় গ্রিড-সংযুক্ত টারবাইনে <i>ইনডাকশন জেনারেটর</i>, মাঝারিতে <i>সিনক্রোনাস</i>, ছোটে <i>স্থায়ী চুম্বক ডিসি</i>। <i>ইয়ো মোটর</i> রোটরকে বাতাসের দিকে ঘোরায়, <i>হাইড্রলিক ডিস্ক ব্রেক</i> জরুরি অবস্থায় চালু হয়, পুরো ব্যবস্থা সামলায় <i>মাইক্রোপ্রসেসর-ভিত্তিক কন্ট্রোলার</i>।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<rect x="430" y="40" width="16" height="270" fill="url(#towerGrad)"/>'+
-   '<rect x="418" y="308" width="40" height="22" fill="#8aa9c2"/>'+
-   '<path d="M404 120 L560 108 L560 172 L404 160 Z" fill="#dceaf6" stroke="#8aa9c2"/>'+
-   '<path d="M404 120 L360 128 L360 152 L404 160 Z" fill="#b9d3e8"/>'+
-   '<rect x="452" y="122" width="52" height="38" rx="4" fill="#7cc4ec"/>'+
-   '<text x="478" y="147" text-anchor="middle" fill="#0f2a43" font-size="11" font-weight="700">GEAR</text>'+
-   '<rect x="514" y="122" width="40" height="38" rx="4" fill="#6fcf8a"/>'+
-   '<text x="534" y="147" text-anchor="middle" fill="#0f2a43" font-size="10" font-weight="700">GEN</text>'+
-   '<rect x="418" y="112" width="26" height="14" rx="3" fill="#ff7a6b"/>'+
-   '<text x="431" y="104" text-anchor="middle" fill="#ff7a6b" font-size="11">Brake</text>'+
-   '<circle cx="450" cy="196" r="12" fill="#ffd24a"/>'+
-   '<text x="450" y="200" text-anchor="middle" fill="#0f2a43" font-size="11" font-weight="700">Y</text>'+
-   '<text x="470" y="200" fill="#ffd24a" font-size="13">Yaw motor</text>'+
-   '<g transform="translate(330,140)"><g class="spin slow">'+B+'/>'+B+' transform="rotate(120)"/>'+B+' transform="rotate(240)"/><circle r="6" fill="url(#hubGrad)"/></g></g>'+
-   '<g fill="#a9c4da" font-size="13">'+
-   '<text x="600" y="60" font-weight="700" fill="#f3f9ff">Nacelle (নাসেল)</text>'+
-   '<text x="600" y="100" fill="#7cc4ec">Gearbox — দুই ধাপ ★ ১৫০০ rpm</text>'+
-   '<text x="600" y="140" fill="#6fcf8a">Generator — Induction / PM DC</text>'+
-   '<text x="600" y="180" fill="#ffd24a">Yaw system — দুই মোটর</text>'+
-   '<text x="600" y="220" fill="#ff7a6b">Hydraulic disc brake</text>'+
-   '<text x="600" y="260">Microprocessor controller</text>'+
-   '</g>'+
-   '<text x="100" y="300" fill="#a9c4da" font-size="13">ব্লেড: glass fibre</text>'+
-   '<text x="100" y="322" fill="#a9c4da" font-size="13">reinforced polyester ★</text>'+
-   '</svg>'},
-
-/* 20 */
+/* ---- 28. AIR DENSITY ---- */
 {t:"বায়ুর ঘনত্ব (Air Density) ★",
- s:"ρ = P / RT · 1.226 kg/m³ at 15°C, 1 atm · R = 287",
+ s:"ρ = P / RT · R = 287 J/kg·K · 1.226 kg/m³ at 15°C, 1 atm",
+ d:40, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> বাতাসের ঘনত্ব চাপের (P) সঙ্গে <b>সরাসরি</b>, কেলভিনে তাপমাত্রার (T) সঙ্গে <b>ব্যস্তানুপাতিক</b>: <b>ρ = P / (RT)</b>, যেখানে <span class="num">R = ২৮৭ J/kg·K</span>। সমুদ্রপৃষ্ঠে ১ atm (<span class="num">1.01325 × ১০⁵ Pa</span>) ও ১৫°C (<span class="num">২৮৮ K</span>)-এ <b>ρ = 1.01325×১০⁵ / (২৮৭ × ২৮৮) = <span class="num">১.২২৬ kg/m³</span></b>। সমুদ্রপৃষ্ঠে ঘনত্ব সর্বোচ্চ, উচ্চতায় কমে। WEG সাধারণত গড় ঘনত্ব <span class="num">১.২৩ kg/m³</span> ধরে নকশা করা হয়।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="#0d2842"/>
+   <text x="400" y="55" text-anchor="middle" fill="#f3f9ff" font-size="34" font-weight="700" font-family="Georgia,serif">ρ = P / (R · T)</text>
+   <text x="400" y="90" text-anchor="middle" fill="#a9c4da" font-size="14">P = চাপ (Pa) · T = তাপমাত্রা (K) · R = 287 J/kg·K ★</text>
+   <rect x="100" y="120" width="600" height="120" rx="14" fill="#0e2540" stroke="#7cc4ec" stroke-width="1.5" filter="url(#dropShadow)"/>
+   <text x="400" y="158" text-anchor="middle" fill="#7cc4ec" font-size="19" font-family="Georgia,serif">ρ = (1.01325 × 10⁵) / (287 × 288)</text>
+   <text x="400" y="208" text-anchor="middle" fill="#ffd24a" font-size="30" font-weight="700">= 1.226 kg/m³ ★</text>
+   <g font-size="13" fill="#a9c4da">
+     <text x="400" y="266" text-anchor="middle">Standard: 15°C (288 K) · 1 atm = 1.01325 × 10⁵ Pa</text>
+     <text x="400" y="288" text-anchor="middle">WEG নকশা-মান (design reference): 1.23 kg/m³</text>
+     <text x="400" y="318" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">চাপ ↑ → ঘনত্ব ↑   ·   তাপমাত্রা ↑ → ঘনত্ব ↓</text>
+   </g>
+ </svg>`},
+
+/* ---- 29. WIND SHEAR + THRUST ---- */
+{t:"উইন্ড শিয়ার ও থ্রাস্ট (Wind Shear & Thrust)",
+ s:"v = v₀ (h/h₀)^α · Fx = (π/8) ρ D² (Vu² − Vd²)",
  d:42, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> বাতাসের ঘনত্ব চাপের (P) সঙ্গে <b>সরাসরি</b>, কেলভিনে তাপমাত্রার (T) সঙ্গে <b>ব্যস্তানুপাতিক</b>: <b>ρ = P / (RT)</b>, যেখানে <span class=\"num\">R = ২৮৭ J/kg·K</span>। সমুদ্রপৃষ্ঠে ১ atm (<span class=\"num\">1.01325 × ১০⁵ Pa</span>) ও ১৫°C (<span class=\"num\">২৮৮ K</span>)-এ <b>ρ = 1.01325×১০⁵ / (২৮৭ × ২৮৮) = <span class=\"num\">১.২২৬ kg/m³</span></b>। সমুদ্রপৃষ্ঠে ঘনত্ব সর্বোচ্চ, উচ্চতায় কমে। <i>WEG</i> সাধারণত গড় ঘনত্ব <span class=\"num\">১.২৩ kg/m³</span> ধরে নকশা করা হয়।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<text x="400" y="60" text-anchor="middle" fill="#f3f9ff" font-size="34" font-weight="700">ρ = P / (R · T)</text>'+
-   '<text x="400" y="96" text-anchor="middle" fill="#a9c4da" font-size="14">P = চাপ (Pa) · T = তাপমাত্রা (K) · R = 287 J/kg·K ★</text>'+
-   '<rect x="90" y="130" width="620" height="150" rx="12" fill="#0e2540" stroke="#7cc4ec" stroke-width="1"/>'+
-   '<text x="400" y="172" text-anchor="middle" fill="#7cc4ec" font-size="21">ρ = (1.01325 × 10⁵) / (287 × 288)</text>'+
-   '<text x="400" y="216" text-anchor="middle" fill="#ffd24a" font-size="26" font-weight="700">= 1.226 kg/m³ ★</text>'+
-   '<text x="400" y="254" text-anchor="middle" fill="#6fcf8a" font-size="16">WEG নকশা-মান: 1.23 kg/m³</text>'+
-   '<text x="400" y="312" text-anchor="middle" fill="#a9c4da" font-size="14">ঘনত্ব চাপের সঙ্গে সরাসরি, তাপমাত্রার সঙ্গে ব্যস্তানুপাতিক</text>'+
-   '</svg>'},
+ c:`<span class="mcq-inline">MCQ</span> <b>উইন্ড শিয়ার:</b> ভূপৃষ্ঠের ঘর্ষণে মাটির কাছে বাতাসের গতি প্রায় <b>শূন্য</b>, উচ্চতা বাড়লে বাড়ে — <b>v = v₀ (h/h₀)^α</b>, যেখানে α রুক্ষতা-নির্ভর (০.১৪–০.৪)।<br><br><b>থ্রাস্ট:</b> HAWT ব্লেডে দুই বল — <i>অক্ষীয় থ্রাস্ট (axial thrust)</i> বাতাসের দিকে, <i>পরিধিগত বল (circumferential force)</i> ঘূর্ণনের দিকে <i>টর্ক</i> দেয়। <b>Fx = ½ρA(Vu²−Vd²) = <span class="num">(π/8) ρ D² (Vu² − Vd²)</span></b> — টাওয়ার ও ফাউন্ডেশন নকশায় প্রধান হিসাব।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="6" y="6" width="388" height="328" rx="14" fill="#0d2842" stroke="#7cc4ec" stroke-width="1"/>
+   <rect x="406" y="6" width="388" height="328" rx="14" fill="#0d2842" stroke="#ffd24a" stroke-width="1"/>
+   <text x="200" y="34" text-anchor="middle" fill="#7cc4ec" font-size="15" font-weight="700">🌬 উইন্ড শিয়ার (Wind Shear)</text>
+   <text x="600" y="34" text-anchor="middle" fill="#ffd24a" font-size="15" font-weight="700">💨 থ্রাস্ট (Thrust)</text>
+   <rect x="40" y="270" width="330" height="35" fill="url(#land)"/>
+   <rect x="40" y="260" width="330" height="12" fill="url(#grass)" opacity=".6"/>
+   <g stroke="#7cc4ec" stroke-width="4" fill="none" stroke-linecap="round">
+     <line x1="80" y1="258" x2="80" y2="246"/><path d="M72 250 L80 240 L88 250 Z" fill="#7cc4ec" stroke="none"/>
+     <line x1="160" y1="258" x2="160" y2="216"/><path d="M152 224 L160 212 L168 224 Z" fill="#7cc4ec" stroke="none"/>
+     <line x1="240" y1="258" x2="240" y2="186"/><path d="M232 194 L240 182 L248 194 Z" fill="#7cc4ec" stroke="none"/>
+     <line x1="320" y1="258" x2="320" y2="156"/><path d="M312 164 L320 152 L328 164 Z" fill="#7cc4ec" stroke="none"/>
+   </g>
+   <path d="M80 240 Q200 200 340 156" fill="none" stroke="#ffd24a" stroke-width="2" stroke-dasharray="5 4" opacity=".7"/>
+   <text x="200" y="80" text-anchor="middle" fill="#ffd24a" font-size="15" font-weight="700" font-family="Georgia,serif">v = v₀ (h/h₀)^α</text>
+   <text x="200" y="100" text-anchor="middle" fill="#a9c4da" font-size="11">α = 0.14–0.4 (roughness)</text>
+   <text x="200" y="318" text-anchor="middle" fill="#a9c4da" font-size="11">ভূপৃষ্ঠে ঘর্ষণে গতি ~০, উপরে বাড়ে</text>
+   <text x="600" y="80" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700" font-family="Georgia,serif">Fx = (π/8) ρ D² (Vu² − Vd²) ★</text>
+   <ellipse cx="560" cy="180" rx="10" ry="36" fill="none" stroke="#f3f9ff" stroke-width="2.5"/>
+   <g transform="translate(560,180)">
+     <g>
+       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="4s" repeatCount="indefinite"/>
+       <rect x="-2" y="-30" width="4" height="30" rx="2" fill="url(#bladeGrad)" stroke="#7a9ab5"/>
+       <rect x="-2" y="-30" width="4" height="30" rx="2" fill="url(#bladeGrad)" stroke="#7a9ab5" transform="rotate(120)"/>
+       <rect x="-2" y="-30" width="4" height="30" rx="2" fill="url(#bladeGrad)" stroke="#7a9ab5" transform="rotate(240)"/>
+     </g>
+     <circle r="6" fill="url(#hubGrad)"/>
+   </g>
+   <g stroke="#7cc4ec" stroke-width="3" fill="none">
+     <line x1="440" y1="170" x2="530" y2="170"/><path d="M522 162 L544 170 L522 178 Z" fill="#7cc4ec"/>
+   </g>
+   <text x="450" y="155" fill="#7cc4ec" font-size="12" font-weight="700">Vu</text>
+   <path d="M560 180 L680 180" stroke="#ff7a6b" stroke-width="6" fill="none" filter="url(#softGlow)"/>
+   <path d="M668 166 L700 180 L668 194 Z" fill="#ff7a6b"/>
+   <text x="600" y="210" fill="#ff7a6b" font-size="13" font-weight="700">Thrust →</text>
+   <text x="580" y="228" fill="#ff7a6b" font-size="11">Vd</text>
+   <rect x="552" y="216" width="16" height="90" fill="url(#towerGrad)" filter="url(#dropShadow)"/>
+   <rect x="536" y="304" width="48" height="16" fill="#8aa9c2"/>
+   <text x="600" y="270" text-anchor="middle" fill="#a9c4da" font-size="11">টাওয়ার +</text>
+   <text x="600" y="286" text-anchor="middle" fill="#a9c4da" font-size="11">ফাউন্ডেশন নকশায়</text>
+   <text x="600" y="302" text-anchor="middle" fill="#a9c4da" font-size="11">প্রধান হিসাব</text>
+ </svg>`},
 
-/* 21 */
-{t:"উচ্চতার সঙ্গে বাতাসের গতি (Wind Shear)",
- s:"v = v₀ (h/h₀)^α — power law with height",
- d:38, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> ভূপৃষ্ঠের <i>ঘর্ষণে (friction)</i> মাটির একেবারে কাছে বাতাসের গতি প্রায় <b>শূন্য</b>, উচ্চতা বাড়ার সঙ্গে বাড়ে — এই বৃদ্ধিকে <i>উইন্ড শিয়ার (wind shear)</i> বলে। সাধারণভাবে <b>v = v₀ (h/h₀)^α</b>, যেখানে <span class=\"num\">α</span> ভূখণ্ডের <i>রুক্ষতা (roughness)</i>-নির্ভর (সাধারণত ০.১৪–০.৪)। এ কারণেই উঁচু টাওয়ার বানিয়ে বেশি উচ্চতায় বেশি গতির বাতাস পাওয়া চেষ্টা করা হয়, কারণ ক্ষমতা গতির ঘন <b>V³</b> অনুপাতে বাড়ে।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<rect x="60" y="270" width="700" height="40" fill="url(#land)"/>'+
-   '<path d="M60 270 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#a8894f" stroke-width="2.5"/>'+
-   '<g stroke="#7cc4ec" stroke-width="4.5" fill="none" stroke-linecap="round">'+
-   '<line x1="150" y1="268" x2="150" y2="246"/><path d="M142 252 L150 240 L158 252 Z" fill="#7cc4ec" stroke="none"/>'+
-   '<line x1="290" y1="268" x2="290" y2="212"/><path d="M282 220 L290 206 L298 220 Z" fill="#7cc4ec" stroke="none"/>'+
-   '<line x1="430" y1="268" x2="430" y2="178"/><path d="M422 186 L430 172 L438 186 Z" fill="#7cc4ec" stroke="none"/>'+
-   '<line x1="570" y1="268" x2="570" y2="138"/><path d="M562 146 L570 132 L578 146 Z" fill="#7cc4ec" stroke="none"/>'+
-   '<line x1="700" y1="268" x2="700" y2="98"/><path d="M692 106 L700 92 L708 106 Z" fill="#7cc4ec" stroke="none"/>'+
-   '</g>'+
-   '<g fill="#a9c4da" font-size="13" text-anchor="middle">'+
-   '<text x="150" y="298">h₁</text><text x="290" y="298">h₂</text><text x="430" y="298">h₃</text>'+
-   '<text x="570" y="298">h₄</text><text x="700" y="298">h₅</text></g>'+
-   '<text x="400" y="52" text-anchor="middle" fill="#f3f9ff" font-size="26" font-weight="700">v = v₀ (h / h₀)^α</text>'+
-   '<text x="400" y="80" text-anchor="middle" fill="#ffd24a" font-size="14">Wind shear — উচ্চতার সঙ্গে বাতাসের গতি বাড়ে ★</text>'+
-   '<text x="400" y="328" text-anchor="middle" fill="#a9c4da" font-size="13">ভূপৃষ্ঠে ঘর্ষণে গতি শূন্য, উপরে গিয়ে বাড়ে</text>'+
-   '</svg>'},
-
-/* 22 */
-{t:"রোটরে থ্রাস্ট (Thrust on Turbine Rotor)",
- s:"Fx = (π/8) ρ D² (Vu² − Vd²) — axial thrust & torque",
+/* ---- 30. APPLICATIONS ---- */
+{part:"PART 6 — ব্যবহার ও সাইট",
+ t:"তিন ধরনের ব্যবহার (Three Applications)",
+ s:"Standalone · wind-diesel hybrid · grid-connected (400 V → 11 kV)",
  d:42, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> প্রপেলার-ধরনের ব্লেডে দুই ধরনের বল — <i>অক্ষীয় থ্রাস্ট (axial thrust)</i> বাতাসের প্রবাহের দিকেই কাজ করে, আর <i>পরিধিগত বল (circumferential force)</i> ঘূর্ণনের দিকে কাজ করে <i>টর্ক (torque)</i> জোগায়। থ্রাস্টের মান: <b>Fx = ½ρA(Vu²−Vd²) = <span class=\"num\">(π/8) ρ D² (Vu² − Vd²)</span></b>, যেখানে <b>D</b> রোটরের ব্যাস। এই থ্রাস্টই টাওয়ার ও ফাউন্ডেশনের নকশায় প্রধান হিসাব।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<text x="400" y="52" text-anchor="middle" fill="#f3f9ff" font-size="24" font-weight="700">Fx = ½ ρ A (Vu² − Vd²)</text>'+
-   '<text x="400" y="86" text-anchor="middle" fill="#ffd24a" font-size="20" font-weight="700">= (π/8) ρ D² (Vu² − Vd²) ★</text>'+
-   '<path d="M100 200 C200 200 260 186 300 176" fill="none" stroke="#7cc4ec" stroke-width="3"/>'+
-   '<path d="M100 260 C200 260 260 274 300 284" fill="none" stroke="#7cc4ec" stroke-width="3"/>'+
-   '<ellipse cx="320" cy="230" rx="14" ry="48" fill="none" stroke="#f3f9ff" stroke-width="3"/>'+
-   '<text x="150" y="180" fill="#7cc4ec" font-size="15" font-weight="700">Vu</text>'+
-   '<text x="480" y="200" fill="#ff7a6b" font-size="15" font-weight="700">Vd</text>'+
-   '<path d="M300 230 L560 230" stroke="#a9c4da" stroke-width="2" stroke-dasharray="6 5" fill="none"/>'+
-   '<path d="M320 230 L470 230" stroke="#ff7a6b" stroke-width="6" fill="none"/>'+
-   '<path d="M458 216 L488 230 L458 244 Z" fill="#ff7a6b"/>'+
-   '<text x="470" y="272" fill="#ff7a6b" font-size="17" font-weight="700">Thrust (থ্রাস্ট) ★</text>'+
-   '<line x1="320" y1="184" x2="320" y2="120" stroke="#b48ce8" stroke-width="2"/>'+
-   '<text x="330" y="124" fill="#b48ce8" font-size="14">রোটর (Rotor)</text>'+
-   '<text x="400" y="322" text-anchor="middle" fill="#a9c4da" font-size="14">D = রোটরের ব্যাস — টাওয়ার ও ফাউন্ডেশন নকশায় থ্রাস্ট হিসাব করতে হয়</text>'+
-   '</svg>'},
-
-/* 23 */
-{t:"তিন ধরনের ব্যবহার (Three Types of Application)",
- s:"Standalone, wind-diesel hybrid, and grid-connected",
- d:44, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> বাতাস সব সময় থাকে না, তাই তিনভাবে চালানো হয়। <b>স্বতন্ত্র (standalone)</b> — টারবাইন + ব্যাটারি + চার্জ কন্ট্রোলার + ইনভার্টার; ২.৫–৫ কিলোওয়াট, বাড়ি বা দুর্গম গ্রামের জন্য; পানি তোলার উইন্ডমিলও এই শ্রেণির। <b>বায়ু-ডিজেল (wind-diesel)</b> — বাতাস কমলে ডিজেল জেনারেটর <i>অগ্রাধিকার লোডে (priority load)</i> বিদ্যুৎ দেয়, কম জরুরি লোড বন্ধ থাকে। <b>গ্রিড-সংযুক্ত</b> — টারবাইন <span class=\"num\">৪০০ ভোল্টে</span> বিদ্যুৎ তৈরি করে, ট্রান্সফরমার তা <span class=\"num\">১১ কেভিতে</span> বাড়ায়, উদ্বৃত্ত গ্রিডে যায়, বাতাস কমলে গ্রিড থেকে আমদানি।",
+ c:`<span class="mcq-inline">MCQ</span> <b>স্বতন্ত্র (standalone)</b> — টারবাইন + ব্যাটারি + চার্জ কন্ট্রোলার + ইনভার্টার; ২.৫–৫ কিলোওয়াট, বাড়ি বা দুর্গম গ্রামের জন্য; পানি তোলার উইন্ডমিলও এই শ্রেণির।<br><br><b>বায়ু-ডিজেল (wind-diesel)</b> — বাতাস কমলে ডিজেল জেনারেটর <i>অগ্রাধিকার লোডে</i> বিদ্যুৎ দেয়, কম জরুরি লোড বন্ধ থাকে।<br><br><b>গ্রিড-সংযুক্ত</b> — টারবাইন <span class="num">৪০০ V</span>-এ বিদ্যুৎ তৈরি করে, ট্রান্সফরমার <span class="num">১১ kV</span>-এ বাড়ায়, উদ্বৃত্ত গ্রিডে যায়, বাতাস কমলে গ্রিড থেকে আমদানি।`,
  v:cards([
-   ["স্বতন্ত্র (Standalone)","টারবাইন + ব্যাটারি + চার্জ কন্ট্রোলার + ইনভার্টার। ২.৫–৫ কিলোওয়াট, বাড়ি বা দুর্গম গ্রামের জন্য। পানি তোলার উইন্ডমিলও এই ধরনের","g"],
-   ["বায়ু-ডিজেল (Wind-Diesel)","বাতাস কমলে ডিজেল জেনারেটর অগ্রাধিকার লোড নেয় (হাসপাতাল, জরুরি লোড), কম জরুরি লোড বন্ধ থাকে","v"],
-   ["গ্রিড-সংযুক্ত (Grid-connected)","৪০০ V → ট্রান্সফরমার → ১১ kV। উদ্বৃত্ত বিদ্যুৎ গ্রিডে রপ্তানি, বাতাস কমলে গ্রিড থেকে আমদানি ★","mcq"]
+   ["স্বতন্ত্র (Standalone)","টারবাইন + ব্যাটারি + ইনভার্টার। ২.৫–৫ কিলোওয়াট, বাড়ি বা দুর্গম গ্রামে। পানি তোলার উইন্ডমিলও এই শ্রেণির","g"],
+   ["বায়ু-ডিজেল (Wind-Diesel)","বাতাস কমলে ডিজেল জেনারেটর অগ্রাধিকার লোড নেয় (হাসপাতাল, জরুরি লোড)","v"],
+   ["গ্রিড-সংযুক্ত (Grid)","৪০০ V → ট্রান্সফরমার → ১১ kV ★। উদ্বৃত্ত গ্রিডে রপ্তানি, বাতাস কমলে গ্রিড থেকে আমদানি","mcq"]
  ])},
 
-/* 24 */
-{t:"স্থান নির্বাচন ও খাল (Wind Sites & The Khals)",
- s:"Site-specific resource · roughness class I · 0.5°C → 5 m/s · 135 Khals",
- d:46, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> বায়ুশক্তি অত্যন্ত <i>সাইট-নির্দিষ্ট (site specific)</i> — ক্ষমতা বাতাসের গতির ঘন (V³) অনুপাতে। সেরা জায়গা — <b>উঁচু পাহাড়ের চূড়া, offshore, সমান উপকূলরেখা (uniform wind rose), সামান্য বাধাযুক্ত ভূমি (roughness class I)</b>। বাতাস যেন <i>দমকা (gusty)</i> বা <i>অশান্ত (turbulent)</i> না হয়। উত্তর গাড়োয়াল হিমালয়ে ছোট জলবিভাজক ও নিম্নচাপের জায়গাকে স্থানীয় ভাষায় <span class=\"num\">খাল (Khals)</span> বলে — দিনে উপত্যকা গরম হয়, রাতে চূড়ার ঠান্ডা বাতাস নেমে আসে। মাত্র <span class=\"num\">০.৫°C</span> তাপমাত্রার পার্থক্যই <span class=\"num\">১০ মি</span> উচ্চতায় <span class=\"num\">৫ মি/সে</span> বাতাস তৈরি করতে পারে। আলকানন্দা ও রামগঙ্গা অববাহিকার মাঝে প্রায় <span class=\"num\">১৩৫টি খাল</span> চিহ্নিত।",
- v:'<svg viewBox="0 0 800 340">'+
-   '<defs><linearGradient id="mnt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#244a68"/><stop offset="1" stop-color="#0d2740"/></linearGradient></defs>'+
-   '<rect x="0" y="0" width="800" height="340" fill="#0a1e33"/>'+
-   '<path d="M0 300 L140 120 L240 210 L340 90 L470 230 L600 140 L800 300 Z" fill="url(#mnt)" stroke="#7cc4ec" stroke-width="1.5"/>'+
-   '<path d="M240 210 L340 90 L470 230 Z" fill="#1a3a54" opacity=".6"/>'+
-   '<path d="M340 90 L300 130 L380 130 Z" fill="#4a7ba0" opacity=".4"/>'+
-   '<text x="140" y="112" text-anchor="middle" fill="#f3f9ff" font-size="13" font-weight="700">চূড়া</text>'+
-   '<text x="330" y="252" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">খাল (Khal) ★</text>'+
-   '<text x="330" y="272" text-anchor="middle" fill="#a9c4da" font-size="12">নিম্নচাপ উপত্যকা</text>'+
-   '<path class="flow" d="M150 140 C190 190 250 220 310 250" fill="none" stroke="#7cc4ec" stroke-width="4" filter="url(#softGlow)"/>'+
-   '<path d="M300 236 L322 254 L296 258 Z" fill="#7cc4ec"/>'+
-   '<text x="60" y="60" fill="#7cc4ec" font-size="13">রাতে ঠান্ডা বাতাস চূড়া → উপত্যকা</text>'+
-   '<path class="flow" d="M330 250 C300 200 240 170 170 160" fill="none" stroke="#ff7a6b" stroke-width="4" filter="url(#softGlow)"/>'+
-   '<path d="M182 150 L158 158 L176 172 Z" fill="#ff7a6b"/>'+
-   '<text x="430" y="70" fill="#ff7a6b" font-size="13">দিনে উপত্যকার গরম বাতাস ↑</text>'+
-   '<text x="400" y="328" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">০.৫°C পার্থক্য → ১০ মি উচ্চতায় ৫ মি/সে বাতাস · প্রায় ১৩৫টি খাল ★</text>'+
-   '</svg>'},
+/* ---- 31. KHALS ---- */
+{t:"স্থান নির্বাচন ও খাল (Wind Sites & Khals)",
+ s:"Site-specific · roughness class I · 0.5°C → 5 m/s · 135 Khals",
+ d:44, mcq:true,
+ c:`<span class="mcq-inline">MCQ</span> বায়ুশক্তি অত্যন্ত <i>সাইট-নির্দিষ্ট (site specific)</i> — ক্ষমতা V³ অনুপাতে। সেরা জায়গা — <b>উঁচু পাহাড়ের চূড়া, offshore, সমান উপকূলরেখা, সামান্য বাধাযুক্ত ভূমি (roughness class I)</b>। বাতাস যেন <i>দমকা (gusty)</i> বা <i>অশান্ত (turbulent)</i> না হয়। উত্তর গাড়োয়াল হিমালয়ে ছোট জলবিভাজক ও নিম্নচাপের জায়গাকে স্থানীয় ভাষায় <span class="num">খাল (Khals)</span> বলে। মাত্র <span class="num">০.৫°C</span> তাপমাত্রার পার্থক্যই <span class="num">১০ মি</span> উচ্চতায় <span class="num">৫ মি/সে</span> বাতাস তৈরি করতে পারে। আলকানন্দা ও রামগঙ্গা অববাহিকার মাঝে প্রায় <span class="num">১৩৫টি খাল</span> চিহ্নিত।`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect width="800" height="340" fill="url(#skyDay)"/>
+   <path d="M0 300 L140 130 L230 200 L340 80 L470 220 L600 150 L800 300 Z" fill="url(#mnt)" stroke="#7cc4ec" stroke-width="1.5" filter="url(#dropShadow)"/>
+   <path d="M230 200 L340 80 L470 220 Z" fill="#1a3a54" opacity=".5"/>
+   <path d="M340 80 L325 105 L355 105 Z" fill="#e8f2f8" opacity=".7"/>
+   <text x="140" y="122" text-anchor="middle" fill="#f3f9ff" font-size="12" font-weight="700">চূড়া</text>
+   <text x="330" y="284" text-anchor="middle" fill="#ffd24a" font-size="14" font-weight="700">খাল (Khal) ★</text>
+   <text x="330" y="302" text-anchor="middle" fill="#a9c4da" font-size="11">নিম্নচাপ উপত্যকা</text>
+   <path class="flow" d="M150 152 C190 200 250 230 310 254" fill="none" stroke="#7cc4ec" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M298 244 L322 256 L296 264 Z" fill="#7cc4ec"/>
+   <text x="60" y="60" fill="#7cc4ec" font-size="12" font-weight="700">🌙 রাতে ঠান্ডা বাতাস</text>
+   <text x="60" y="76" fill="#7cc4ec" font-size="12" font-weight="700">চূড়া → উপত্যকা</text>
+   <path class="flow" d="M330 254 C300 200 240 168 170 156" fill="none" stroke="#ff7a6b" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+   <path d="M182 148 L156 154 L176 168 Z" fill="#ff7a6b"/>
+   <text x="440" y="70" fill="#ff7a6b" font-size="12" font-weight="700">☀ দিনে উপত্যকার</text>
+   <text x="440" y="86" fill="#ff7a6b" font-size="12" font-weight="700">গরম বাতাস ↑</text>
+   <rect x="440" y="240" width="340" height="72" rx="10" fill="#0e2540" stroke="#ffd24a" stroke-width="1.5"/>
+   <text x="610" y="264" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">কেন খাল গুরুত্বপূর্ণ?</text>
+   <text x="610" y="284" text-anchor="middle" fill="#f3f9ff" font-size="12">০.৫°C পার্থক্য → ১০ মি উচ্চতায় ৫ মি/সে</text>
+   <text x="610" y="302" text-anchor="middle" fill="#6fcf8a" font-size="12" font-weight="700">~১৩৫টি খাল (আলকানন্দা–রামগঙ্গা) ★</text>
+ </svg>`},
 
-/* 25 */
+/* ---- 32. PROS & CONS ---- */
 {t:"সুবিধা ও অসুবিধা (Advantages & Disadvantages)",
  s:"Pros and cons — summary",
- d:44, mcq:false,
- c:"<b>সুবিধা —</b> জ্বালানি বিনা খরচে পাওয়া যায় (কোনো জ্বালানি পোড়াতে হয় না), <b>পরিবেশ-বান্ধব</b> (কোনো দহন বা কার্বন নিঃসরণ নেই), <b>দুর্গম পাহাড়ি ও উপকূলীয় এলাকায়</b> বিদ্যুৎ পৌঁছে দেওয়া যায়, অন্যান্য নবায়নযোগ্য উৎসের সঙ্গে খরচে প্রতিযোগিতা করে। <b>অসুবিধা —</b> বাতাসের <b>ঘনত্ব কম</b> (তাই বড় রোটর দরকার), গতি <b>পরিবর্তনশীল ও অনিয়মিত</b>, ভালো বাতাসের জায়গা প্রায়ই <b>শহর ও গ্রিড থেকে দূরে</b>, শুরুতে <b>মূলধন বিনিয়োগ বেশি</b>, ফলে সরকারি সহায়তা দরকার। ধন্যবাদ — এই ছিল বায়ু শক্তি অধ্যায়ের সম্পূর্ণ সারকথা।",
+ d:42, mcq:false,
+ c:`<b>সুবিধা —</b> জ্বালানি বিনা খরচে পাওয়া যায়, <b>পরিবেশ-বান্ধব</b> (দহন বা কার্বন নিঃসরণ নেই), <b>দুর্গম পাহাড়ি ও উপকূলীয় এলাকায়</b> বিদ্যুৎ পৌঁছে দেওয়া যায়, অন্যান্য উৎসের সঙ্গে খরচে প্রতিযোগিতা করে।<br><br><b>অসুবিধা —</b> বাতাসের <b>ঘনত্ব কম</b> (বড় রোটর দরকার), গতি <b>পরিবর্তনশীল ও অনিয়মিত</b>, ভালো সাইট শহর ও গ্রিড থেকে <b>দূরে</b>, শুরুতে <b>মূলধন বিনিয়োগ বেশি</b>, সরকারি সহায়তা দরকার। ধন্যবাদ — এই ছিল সম্পূর্ণ সারকথা।`,
  v:cards([
-   ["সুবিধা — জ্বালানি খরচ নেই","বাতাস বিনামূল্যে; কোনো জ্বালানি পোড়াতে হয় না","g"],
-   ["সুবিধা — পরিবেশ-বান্ধব","দহন নেই, কার্বন নিঃসরণ নেই","g"],
-   ["সুবিধা — দুর্গম এলাকায় বিদ্যুৎ","পাহাড়ি ও উপকূলীয় অঞ্চলে বিদ্যুতায়ন সম্ভব","g"],
-   ["সুবিধা — খরচে প্রতিযোগিতামূলক","অন্যান্য নবায়নযোগ্য উৎসের সঙ্গে তুলনীয় খরচ","g"],
-   ["অসুবিধা — ঘনত্ব কম","কম ঘনত্বের কারণে বড় রোটর ও বড় টাওয়ার দরকার","r"],
-   ["অসুবিধা — অনিয়মিত গতি","বাতাস সব সময় একই গতিতে বয় না","r"],
-   ["অসুবিধা — বেশি মূলধন","শুরুতে বিনিয়োগ বেশি, সরকারি সহায়তা দরকার","r"],
-   ["অসুবিধা — দূরত্ব ও গ্রিড","ভালো সাইট শহর থেকে দূরে, গ্রিড সংযোগ লাগে","r"]
+   ["✓ সুবিধা — জ্বালানি খরচ নেই","বাতাস বিনামূল্যে","g"],
+   ["✓ সুবিধা — পরিবেশ-বান্ধব","দহন নেই, কার্বন নিঃসরণ নেই","g"],
+   ["✓ সুবিধা — দুর্গম এলাকায় বিদ্যুৎ","পাহাড়ি ও উপকূলীয় অঞ্চলে বিদ্যুতায়ন","g"],
+   ["✓ সুবিধা — খরচে প্রতিযোগিতামূলক","অন্যান্য নবায়নযোগ্য উৎসের সঙ্গে তুলনীয়","g"],
+   ["✗ অসুবিধা — ঘনত্ব কম","বড় রোটর ও টাওয়ার দরকার","r"],
+   ["✗ অসুবিধা — অনিয়মিত গতি","বাতাস সব সময় একই গতিতে বয় না","r"],
+   ["✗ অসুবিধা — বেশি মূলধন","শুরুতে বিনিয়োগ বেশি, সরকারি সহায়তা দরকার","r"],
+   ["✗ অসুবিধা — দূরত্ব ও গ্রিড","ভালো সাইট শহর থেকে দূরে","r"]
  ])},
 
-/* 26 */
-{t:"সূত্র সারসংক্ষেপ (Formula Sheet)",
- s:"All the key equations of wind energy at a glance",
+/* ---- 33. FORMULA SHEET ---- */
+{part:"PART 7 — রিভিউ ও MCQ",
+ t:"সূত্র সারসংক্ষেপ (Formula Sheet)",
+ s:"All key equations at a glance",
  d:48, mcq:true,
- c:"<span class=\"mcq-inline\">MCQ</span> পুরো অধ্যায়ের মূল সূত্র একসাথে — <b>Ptotal = ½ρAV³</b> · <b>A = (π/4)D²</b> · <b>KE = ½ρAVb³</b> · <b>F = (Pu−Pd)A = ṁ(Vu−Vd)</b> · <b>Pu−Pd = ½ρ(Vu²−Vd²)</b> · <b>Vb = (Vu+Vd)/2</b> · <b>Pmax = 8/27 ρAVu³ = 0.593 Ptotal</b> · <b>Cp = 0.593</b> · <b>ηa ≈ 35.5%</b> · <b>ρ = P/(RT), R=287</b> · <b>ρ = 1.226 kg/m³ (15°C, 1 atm)</b> · <b>Fx = (π/8)ρD²(Vu²−Vd²)</b>।",
+ c:`<span class="mcq-inline">MCQ</span> পুরো অধ্যায়ের মূল সূত্র একসাথে। <b>Ptotal = ½ρAV³</b> · <b>A = (π/4)D²</b> · <b>KE = ½ρAVb³</b> · <b>F = (Pu−Pd)A = ṁ(Vu−Vd)</b> · <b>Pu−Pd = ½ρ(Vu²−Vd²)</b> · <b>Vb = (Vu+Vd)/2</b> · <b>Pmax = 8/27 ρAVu³ = 0.593 Ptotal</b> · <b>Cp = 0.593 = 16/27</b> · <b>ηa ≈ 35.5%</b> · <b>ρ = P/(RT), R=287</b> · <b>ρ = 1.226 kg/m³</b> · <b>Fx = (π/8)ρD²(Vu²−Vd²)</b>।`,
  v:ftable([
    ["মোট ক্ষমতা","Ptotal = ½ ρ A V³","hot"],
-   ["রোটর ক্ষেত্রফল","A = (π/4) D²",""],
-   ["গতিশক্তি","KE = ½ ρ A Vb³",""],
-   ["ভরপ্রবাহ","ṁ = ρ A Vb",""],
-   ["বল (চাপ)","F = (Pu − Pd) A",""],
-   ["বল (ভরবেগ)","F = ṁ (Vu − Vd)",""],
-   ["বার্নোলি ফল","Pu − Pd = ½ρ(Vu² − Vd²)",""],
+   ["রোটর ক্ষেত্রফল","A = (π/4) D²"],
+   ["গতিশক্তি","KE = ½ ρ A Vb³"],
+   ["ভরপ্রবাহ","ṁ = ρ A Vb"],
+   ["বল (চাপ)","F = (Pu − Pd) A"],
+   ["বল (ভরবেগ)","F = ṁ (Vu − Vd)"],
+   ["বার্নোলি ফল","Pu − Pd = ½ρ(Vu² − Vd²)"],
    ["ব্লেডে গতি","Vb = (Vu + Vd) / 2","hot"],
    ["সর্বোচ্চ ক্ষমতা","Pmax = 8/27 ρ A Vu³","hot"],
    ["বেটজ সীমা","Cp = Pmax / Ptotal = 0.593","hot"],
    ["উপলব্ধ দক্ষতা","ηa = 0.6 × 0.593 = 35.5%","hot"],
-   ["বায়ুর ঘনত্ব","ρ = P / (R T),  R = 287 J/kg·K",""],
+   ["বায়ুর ঘনত্ব","ρ = P / (R T),  R = 287 J/kg·K"],
    ["প্রমাণ ঘনত্ব","ρ = 1.226 kg/m³ (15°C, 1 atm)","hot"],
    ["অক্ষীয় থ্রাস্ট","Fx = (π/8) ρ D² (Vu² − Vd²)","hot"]
  ])},
 
-/* 27 - NEW MCQ rapid review */
-{t:"★ MCQ র‍্যাপিড রিভিউ (Rapid Review)",
- s:"All must-know facts from Chapter 7 in one place",
+/* ---- 34. RAPID REVIEW ---- */
+{t:"★ MCQ র‍্যাপিড রিভিউ — সব সংখ্যা একনজরে",
+ s:"Cheat sheet of every must-know fact from Wind.pdf + Chapter 7",
  d:60, mcq:true,
- c:"<b>★ পরীক্ষায় আসার মতো সব তথ্য একনজরে —</b> <br>• সৌর ফ্লাক্সের <b>২%</b> → বায়ুশক্তি · <b>4000 BC</b> মিসরীয় নীল নদে পালতোলা <br>• <b>1920 Savonius</b> (Finland, ড্র্যাগ, স্ব-চালু, পানি তোলা) · <b>1925 Darrieus</b> (France, লিফট, egg-beater) <br>• ভালো এয়ারফয়েলে <b>লিফট : ড্র্যাগ ≈ ৩০ : ১</b> <br>• <b>Vb = (Vu+Vd)/2</b> · সর্বোচ্চে <b>Vd = Vu/3</b> <br>• <b>Pmax = 8/27 ρAV³ = 0.593 Ptotal</b> · <b>Cp = 0.593 = 16/27</b> <br>• বাস্তবে <b>ηa ≈ 35.5%</b> · গতি ×২ → ক্ষমতা ×৮ · ব্যাস ×২ → ক্ষমতা ×৪ <br>• <b>ρ = P/(RT), R=287</b> · <b>ρ = 1.226 kg/m³</b> (15°C, 1 atm) <br>• <b>কাট-ইন ~৪ মি/সে · কাট-আউট ~২৫ মি/সে (furling)</b> <br>• <b>সলিডিটি = ব্লেড ক্ষেত্রফল ÷ সুইপ্ট এরিয়া</b> · <b>ক্যাম্বার = মিন লাইন ও কর্ডের সর্বোচ্চ দূরত্ব</b> <br>• <b>নাসেল</b>ে জেনারেটর+গিয়ারবক্স+হাইড্রলিক+ইয়ো · গিয়ারবক্স <b>১৫০০ rpm</b> · ব্লেড <b>glass fibre reinforced polyester</b> <br>• গাড়োয়াল হিমালয়ে <b>খাল (Khal)</b> — মাত্র <b>০.৫°C</b> পার্থক্যেই ১০ মি উচ্চতায় <b>৫ মি/সে</b> · প্রায় <b>১৩৫টি খাল</b>",
- v:'<svg viewBox="0 0 800 340">'+
-   '<rect x="10" y="10" width="780" height="320" rx="14" fill="#0e2540" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="6 4" opacity=".95"/>'+
-   '<text x="400" y="42" text-anchor="middle" fill="#ffd24a" font-size="20" font-weight="700">★ EXAM FLASH CARDS — সব সংখ্যা একনজরে</text>'+
-   '<g font-size="14" fill="#f3f9ff">'+
-   '<text x="40" y="80">• 2% solar flux → wind</text>'+
-   '<text x="40" y="104">• 4000 BC Egyptians (Nile)</text>'+
-   '<text x="40" y="128">• 10th c. windmills</text>'+
-   '<text x="40" y="152">• Savonius 1920 Finland · drag · self-start · water</text>'+
-   '<text x="40" y="176">• Darrieus 1925 France · lift · egg-beater · ground-mounted</text>'+
-   '<text x="40" y="200">• Lift : Drag ≈ 30 : 1</text>'+
-   '<text x="40" y="224">• Vb = (Vu+Vd)/2 · Vd = Vu/3</text>'+
-   '<text x="40" y="248">• Pmax = 8/27 ρAV³ = 0.593 Ptotal · Cp = 16/27</text>'+
-   '<text x="40" y="272">• ηa = 35.5% · V×2 → 8P · D×2 → 4P</text>'+
-   '<text x="40" y="296">• ρ = 1.226 kg/m³ · R = 287 · ρ = P/RT</text>'+
-   '<text x="420" y="80">• Cut-in ~4 m/s · Rated speed · Cut-out ~25 m/s</text>'+
-   '<text x="420" y="104">• Solidity = blade area ÷ swept area</text>'+
-   '<text x="420" y="128">• Camber = max dist (mean line ↔ chord)</text>'+
-   '<text x="420" y="152">• Nacelle: gen + gearbox + hydraulic + yaw</text>'+
-   '<text x="420" y="176">• Gearbox → 1500 rpm · 225 kW</text>'+
-   '<text x="420" y="200">• Blades: glass fibre reinforced polyester</text>'+
-   '<text x="420" y="224">• Three uses: standalone / wind-diesel / grid</text>'+
-   '<text x="420" y="248">• 400 V → 11 kV transformer</text>'+
-   '<text x="420" y="272">• Khals (Garhwal) — 0.5°C → 5 m/s · 135 Khals</text>'+
-   '<text x="420" y="296">• Axial thrust Fx = (π/8)ρD²(Vu²−Vd²)</text>'+
-   '</g>'+
-   '<g fill="#a9c4da" font-size="11">'+
-   '<text x="400" y="326" text-anchor="middle">সব তথ্য Chapter 7 (Wind Energy) থেকে · শুভকামনা!</text>'+
-   '</g></svg>'}
+ c:`<b>★ পরীক্ষায় আসার মতো সব তথ্য একনজরে —</b><br>• সৌর ফ্লাক্সের <b>২%</b> → বায়ুশক্তি · <b>4000 BC</b> মিসর · <b>১০ম শতক</b> উইন্ডমিল<br>• <b>1920 Savonius</b> (Finland, drag, self-start) · <b>1925 Darrieus</b> (France, lift)<br>• HAWT: অক্ষ ∥, <b>~৫০%</b>, জেনারেটর মাথায় · VAWT: ⊥, <b>~৩০%</b>, মাটিতে<br>• <b>Small ≤২ kW</b> · <b>Medium ২–১০০ kW</b> · Large >১০০ kW<br>• HAWT-এ <b>৩টি ব্লেড</b> · উপাদান <b>fiberglass/carbon fiber + resin</b><br>• <b>Low-speed shaft: ৪০–৪০০ rpm</b> · <b>Generator: ১২০০–১৮০০ rpm</b><br>• Generator types: <b>IG · PMSG · DFIG</b> · Controller = <b>brain</b><br>• Anemometer = <b>গতি</b> · Wind vane = <b>দিক</b><br>• Yaw ৬ অংশ · Tower height ≈ <b>২–৩ × ব্লেড</b> · hub ~<b>১০০–১৫০ m</b><br>• <b>Vb = (Vu+Vd)/2</b> · <b>Vd = Vu/3</b> সর্বোচ্চে<br>• <b>Pmax = 8/27 ρAV³ = 0.593 Ptotal</b> · <b>Cp = 16/27</b> · <b>ηa ≈ 35.5%</b><br>• <b>ρ = 1.226 kg/m³</b> · <b>R = 287</b> · <b>Gearbox → 1500 rpm</b><br>• <b>Cut-in ~৪ মি/সে · Cut-out ~২৫ মি/সে</b> · V×২→৮P · D×২→৪P<br>• ৪ অঞ্চল: (Patm,Vu) → (Pu,Vb) → (Pd,Vd) → (Patm,Vd)<br>• <b>Khals</b>: ০.৫°C → ৫ মি/সে · ~১৩৫টি · ৪০০ V → ১১ kV`,
+ v:`<svg viewBox="0 0 800 340">
+   <rect x="10" y="10" width="780" height="320" rx="14" fill="#0e2540" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="6 4"/>
+   <text x="400" y="38" text-anchor="middle" fill="#ffd24a" font-size="18" font-weight="700">★ EXAM FLASH CARDS</text>
+   <g font-size="12" fill="#f3f9ff">
+     <text x="25" y="70">• 2% solar flux → wind</text>
+     <text x="25" y="90">• 4000 BC Egypt · 10th c. windmills</text>
+     <text x="25" y="110">• Savonius 1920 · Finland · drag</text>
+     <text x="25" y="130">• Darrieus 1925 · France · lift</text>
+     <text x="25" y="150">• HAWT ~50% ∥ · VAWT ~30% ⊥</text>
+     <text x="25" y="170">• Small ≤2 kW · Medium 2–100 kW</text>
+     <text x="25" y="190">• 3 blades · fiberglass/carbon + resin</text>
+     <text x="25" y="210">• Low-speed shaft 40–400 rpm</text>
+     <text x="25" y="230">• Generator 1200–1800 rpm</text>
+     <text x="25" y="250">• IG · PMSG · DFIG</text>
+     <text x="25" y="270">• Anemometer=speed · Vane=direction</text>
+     <text x="25" y="290">• Controller = brain · Yaw 6 parts</text>
+     <text x="25" y="310">• Tower 2–3× blade · hub 100–150m</text>
+     <text x="405" y="70">• Vb = (Vu+Vd)/2 · Vd = Vu/3</text>
+     <text x="405" y="90">• Pmax = 8/27 ρAV³ = 0.593 Ptotal</text>
+     <text x="405" y="110">• Cp = 16/27 · ηa = 35.5%</text>
+     <text x="405" y="130">• ρ = 1.226 kg/m³ · R = 287</text>
+     <text x="405" y="150">• Gearbox → 1500 rpm</text>
+     <text x="405" y="170">• Cut-in ~4 m/s · Cut-out ~25 m/s</text>
+     <text x="405" y="190">• V×2 → 8P · D×2 → 4P</text>
+     <text x="405" y="210">• 4 regions: (Patm,Vu)(Pu,Vb)(Pd,Vd)(Patm,Vd)</text>
+     <text x="405" y="230">• Khals: 0.5°C → 5 m/s · 135 Khals</text>
+     <text x="405" y="250">• 400 V → 11 kV · 225 kW example</text>
+     <text x="405" y="270">• Wake recovery: momentum from surroundings</text>
+     <text x="405" y="290">• Thrust: Fx = (π/8)ρD²(Vu²−Vd²)</text>
+     <text x="405" y="310">• Wind shear: v = v₀(h/h₀)^α</text>
+   </g>
+ </svg>`},
+
+/* ---- 35. 15 SAMPLE MCQs ---- */
+{t:"★★ ১৫টি নমুনা MCQ উত্তরসহ (15 Sample MCQs)",
+ s:"সম্পূর্ণ অধ্যায় কভার করে ১৫টি MCQ — ১৫/১৫ পাওয়ার জন্য",
+ d:120, mcq:true,
+ c:`<b>১৫টি নমুনা MCQ — উত্তরসহ।</b> প্রতিটি প্রশ্নের সঠিক উত্তর ✓ চিহ্ন দিয়ে দেখানো। প্রথমে নিজে ভাবার চেষ্টা করুন, তারপর উত্তর মিলিয়ে নিন। পরীক্ষায় এই ধরনের প্রশ্নই আসবে।<br><br><b>পড়ার পরামর্শ:</b> স্লাইডটি ৩ বার রিভিশন করুন — ভুল হলে সংশ্লিষ্ট স্লাইডে ফিরে যান।`,
+ v:mcql([
+   {q:"বাতাসে সৌর ফ্লাক্সের কত শতাংশ বায়ুশক্তিতে রূপান্তরিত হয়?",o:"A) ১% · B) ২% · C) ৫% · D) ১০%",a:"B) ২%"},
+   {q:"Wind Turbine-এ যান্ত্রিক শক্তি সরাসরি যন্ত্রপাতিতে ব্যবহার হলে তাকে কী বলে?",o:"A) Wind generator · B) WPU · C) Windmill · D) Aero-generator",a:"C) Windmill"},
+   {q:"HAWT-এর অক্ষ বাতাসের সাপেক্ষে কেমন থাকে?",o:"A) লম্ব · B) ৪৫° · C) সমান্তরাল · D) যেকোনো",a:"C) সমান্তরাল (parallel)"},
+   {q:"HAWT ও VAWT-এর দক্ষতা যথাক্রমে কত?",o:"A) ~৩০% ও ~৫০% · B) ~৫০% ও ~৩০% · C) ~৪০% ও ~৪০% · D) ~৬০% ও ~৫০%",a:"B) ~৫০% ও ~৩০%"},
+   {q:"Small ও Medium উইন্ড টারবাইনের আউটপুট সীমা কত?",o:"A) ≤১ kW ও ১–১০০ kW · B) ≤২ kW ও ২–১০০ kW · C) ≤৫ kW ও ৫–২০০ kW · D) ≤১০ kW ও ১০–৫০০ kW",a:"B) ≤২ kW ও ২–১০০ kW"},
+   {q:"HAWT-এ লো-স্পিড শ্যাফটের ঘূর্ণন গতি সাধারণত কত?",o:"A) ৪০–৪০০ rpm · B) ৪০০–৮০০ rpm · C) ১২০০–১৮০০ rpm · D) ২০০০–৩০০০ rpm",a:"A) ৪০–৪০০ rpm"},
+   {q:"উইন্ড টারবাইনের জেনারেটর সাধারণত কত rpm-এ ঘোরে?",o:"A) ৪০–৪০০ · B) ৪০০–৮০০ · C) ১২০০–১৮০০ · D) ৩০০০–৫০০০",a:"C) ১২০০–১৮০০"},
+   {q:"উইন্ড টারবাইনে ব্যবহৃত জেনারেটরের ধরন কোনগুলো?",o:"A) IG, PMSG, DFIG · B) DC, AC, BLDC · C) PMSM, SRM, BLDC · D) শুধু IG",a:"A) IG, PMSG, DFIG"},
+   {q:"Anemometer ও Wind Vane কী মাপে?",o:"A) তাপমাত্রা ও চাপ · B) বাতাসের গতি ও দিক · C) আর্দ্রতা ও চাপ · D) বিদ্যুৎ ও ভোল্টেজ",a:"B) বাতাসের গতি ও দিক"},
+   {q:"HAWT-এর টাওয়ারের উচ্চতা সাধারণত ব্লেডের দৈর্ঘ্যের কত গুণ?",o:"A) ১–২ · B) ২–৩ · C) ৩–৫ · D) ৫–১০",a:"B) ২–৩"},
+   {q:"সর্বোচ্চ ক্ষমতার জন্য বেটজ সীমা অনুযায়ী ভাটিতে বাতাসের গতি (Vd) কত?",o:"A) Vd = Vu · B) Vd = Vu/2 · C) Vd = Vu/3 · D) Vd = Vu/4",a:"C) Vd = Vu/3"},
+   {q:"বেটজ সীমা (Cp)-এর মান কত?",o:"A) 0.4 · B) 0.5 · C) 0.593 (=16/27) · D) 0.7",a:"C) 0.593 (=16/27)"},
+   {q:"বাস্তবে উপলব্ধ দক্ষতা (ηa) প্রায় কত?",o:"A) ~২৫% · B) ~৩৫.৫% · C) ~৫০% · D) ~৬০%",a:"B) ~৩৫.৫%"},
+   {q:"বাতাসের ঘনত্বের সূত্র ও মান (১৫°C, ১ atm)?",o:"A) ρ = RT/P, ০.৯ · B) ρ = P/(RT), ১.২২৬ kg/m³ · C) ρ = PT/R, ২.৫ · D) ρ = R/(PT), ৩.০",a:"B) ρ = P/(RT), ১.২২৬ kg/m³, R = 287"},
+   {q:"উইন্ড টারবাইনের কাট-ইন ও কাট-আউট গতি প্রায় কত?",o:"A) ২ ও ১৫ মি/সে · B) ৪ ও ২৫ মি/সে · C) ৫ ও ৩০ মি/সে · D) ১০ ও ৫০ মি/সে",a:"B) ~৪ মি/সে ও ~২৫ মি/সে (furling)"}
+ ])}
 ];
 
-/* ---------- player ---------- */
-var i=0, timer=null, playing=true;
+/* ============================================================
+   PLAYER
+   ============================================================ */
+var i = 0, timer = null, playing = true;
 function el(id){return document.getElementById(id)}
 
 function show(n){
-  i=Math.max(0,Math.min(S.length-1,n));
-  var s=S[i];
-  el('t').textContent=s.t;
-  el('s').textContent=s.s;
+  i = Math.max(0, Math.min(S.length - 1, n));
+  var s = S[i];
+  el('t').textContent = s.t;
+  el('s').textContent = s.s;
   el('mcqBadge').style.display = s.mcq ? 'inline-flex' : 'none';
-  el('vis').innerHTML=s.v;
-  el('cap').innerHTML=s.c;
-  el('cap').scrollTop=0;
-  el('cnt').textContent=(i+1)+' / '+S.length;
-  var f=el('fill');
-  f.style.transition='none'; f.style.width='0'; void f.offsetWidth;
+  if(s.part){ el('partBadge').style.display = 'inline-flex'; el('partBadge').textContent = s.part; }
+  else { el('partBadge').style.display = 'none'; }
+  // render SVG — append zoom button after
+  el('vis').innerHTML = s.v + '<button id="zoomBtn" title="বড় করুন">🔍</button>';
+  el('cap').innerHTML = s.c;
+  el('cap').scrollTop = 0;
+  el('cnt').textContent = (i+1) + ' / ' + S.length;
+  // bind zoom
+  var zb = el('zoomBtn');
+  if(zb) zb.onclick = openZoom;
+  // progress
+  var f = el('fill');
+  f.style.transition = 'none'; f.style.width = '0'; void f.offsetWidth;
   clearTimeout(timer);
   if(playing){
-    f.style.transition='width '+s.d+'s linear';
-    f.style.width='100%';
-    timer=setTimeout(function(){
-      if(i<S.length-1){show(i+1)}
-      else{playing=false;el('pp').textContent='আবার চালান'}
-    }, s.d*1000);
+    f.style.transition = 'width ' + s.d + 's linear';
+    f.style.width = '100%';
+    timer = setTimeout(function(){
+      if(i < S.length - 1) show(i+1);
+      else { playing = false; el('pp').textContent = 'আবার চালান'; }
+    }, s.d * 1000);
   }
 }
 
-el('prev').onclick=function(){show(i-1)};
-el('next').onclick=function(){show(i+1)};
-el('rs').onclick=function(){playing=true;el('pp').textContent='থামান';show(0)};
-el('pp').onclick=function(){
-  playing=!playing;
+function openZoom(){
+  el('zoomContent').innerHTML = S[i].v;
+  el('zoomModal').classList.add('on');
+}
+function closeZoom(){ el('zoomModal').classList.remove('on'); }
+
+el('zoomClose').onclick = closeZoom;
+el('zoomModal').onclick = function(e){ if(e.target === this) closeZoom(); };
+
+el('prev').onclick = function(){ show(i-1); };
+el('next').onclick = function(){ show(i+1); };
+el('rs').onclick = function(){ playing = true; el('pp').textContent = 'থামান'; show(0); };
+el('pp').onclick = function(){
+  playing = !playing;
   el('pp').textContent = playing ? 'থামান' : 'চালান';
   show(i);
 };
 
-/* ---------- TOC ---------- */
-var grid=el('tocGrid');
-grid.innerHTML=S.map(function(s,k){
-  return '<div class="tocitem '+(s.mcq?'mcq-row':'')+'" data-i="'+k+'"><em>'+(k+1)+'</em><div>'+s.t+'<small>'+s.s+'</small></div></div>';
-}).join('');
-grid.addEventListener('click',function(e){
-  var it=e.target.closest('.tocitem');
+/* ---- TOC ---- */
+var groups = {};
+S.forEach(function(s,k){
+  var p = s.part || 'শুরু (Intro)';
+  if(!groups[p]) groups[p] = [];
+  groups[p].push({i:k, t:s.t, s:s.s, mcq:s.mcq});
+});
+var html = '';
+Object.keys(groups).forEach(function(p){
+  html += '<div class="tocsec">' + p + '</div><div class="tocgrid">';
+  html += groups[p].map(function(it){
+    return '<div class="tocitem ' + (it.mcq ? 'mcq-row' : '') + '" data-i="' + it.i + '"><em>' + (it.i+1) + '</em><div>' + it.t + '<small>' + it.s + '</small></div></div>';
+  }).join('');
+  html += '</div>';
+});
+el('tocGrid').innerHTML = html;
+el('tocGrid').addEventListener('click', function(e){
+  var it = e.target.closest('.tocitem');
   if(!it) return;
   el('toc').classList.remove('on');
-  show(parseInt(it.getAttribute('data-i'),10));
+  show(parseInt(it.getAttribute('data-i'), 10));
 });
-el('tocBtn').onclick=function(){el('toc').classList.add('on')};
-el('tocClose').onclick=function(){el('toc').classList.remove('on')};
+el('tocBtn').onclick = function(){ el('toc').classList.add('on'); };
+el('tocClose').onclick = function(){ el('toc').classList.remove('on'); };
 
-/* ---------- keyboard ---------- */
-document.addEventListener('keydown',function(e){
-  if(e.key==='ArrowRight'){show(i+1)}
-  else if(e.key==='ArrowLeft'){show(i-1)}
-  else if(e.key===' '){e.preventDefault();el('pp').click()}
-  else if(e.key==='Escape'){el('toc').classList.remove('on')}
+/* ---- Keyboard ---- */
+document.addEventListener('keydown', function(e){
+  if(el('zoomModal').classList.contains('on')){
+    if(e.key === 'Escape') closeZoom();
+    return;
+  }
+  if(e.key === 'ArrowRight') show(i+1);
+  else if(e.key === 'ArrowLeft') show(i-1);
+  else if(e.key === ' '){ e.preventDefault(); el('pp').click(); }
+  else if(e.key === 'Escape') el('toc').classList.remove('on');
 });
+
+/* ---- Swipe on mobile ---- */
+var touchStartX = 0, touchStartY = 0;
+el('vis').addEventListener('touchstart', function(e){
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, {passive: true});
+el('vis').addEventListener('touchend', function(e){
+  var dx = e.changedTouches[0].clientX - touchStartX;
+  var dy = e.changedTouches[0].clientY - touchStartY;
+  if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)){
+    if(dx < 0) show(i+1); else show(i-1);
+  }
+}, {passive: true});
 
 show(0);
 </script>
